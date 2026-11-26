@@ -7,6 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/game"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
@@ -29,6 +30,11 @@ const (
 	actFlee
 	actAuto
 	actMove
+	// What run29 adds: a stance (defence among them) and the fate of one
+	// who begs for mercy.
+	actStance
+	actSpare
+	actExecute
 )
 
 const (
@@ -38,7 +44,20 @@ const (
 	choiceWindow = 5
 )
 
-var actionNames = []string{"Atak", "Moc", "Przedmiot", "Ucieczka", "Auto", "Ruch"}
+var actionNames = []string{"Atak", "Moc", "Przedmiot", "Ucieczka", "Auto", "Ruch", "Postawa", "Oszczędź", "Dobij"}
+
+// combatNames are the names the menu uses with the features of run29 on.
+var combatNames = map[int]string{actPower: "Zaklęcie", actItem: "Mikstura"}
+
+// stances are what the stance menu offers, in order.
+var stances = []struct {
+	stance      combat.Stance
+	label, note string
+}{
+	{combat.StanceDefend, "Obrona", "Garda: obrażenia o połowę mniejsze, twoje o ćwierć słabsze."},
+	{combat.StanceAttack, "Natarcie", "O ćwierć mocniej, ale i o ćwierć mocniej obrywasz."},
+	{combat.StanceDodge, "Unik", "Zwinni czasem całkiem unikają ciosu."},
+}
 
 // choice is one entry of the last column of the fight menu.
 type choice struct {
@@ -59,7 +78,17 @@ func (g Game) menu() []int {
 		ids = append(ids, actMove)
 	}
 
-	ids = append(ids, actAttack, actPower, actItem, actFlee)
+	ids = append(ids, actAttack, actPower, actItem)
+
+	if combatView := g.view.Combat; combatView != nil && combatView.Features.Stances {
+		ids = append(ids, actStance)
+	}
+
+	ids = append(ids, actFlee)
+
+	if combatView := g.view.Combat; combatView != nil && len(combatView.Yielded) > 0 {
+		ids = append(ids, actSpare, actExecute)
+	}
 
 	if actor := g.view.Fight.Actor; actor != nil && actor.Companion >= 0 {
 		ids = append(ids, actAuto)
@@ -74,7 +103,12 @@ func (g Game) actions() []string {
 	names := make([]string, 0, len(ids))
 
 	for _, id := range ids {
-		names = append(names, actionNames[id])
+		name := actionNames[id]
+		if renamed, ok := combatNames[id]; ok && g.view.Combat != nil {
+			name = renamed
+		}
+
+		names = append(names, name)
 	}
 
 	return names
@@ -104,8 +138,13 @@ func (g Game) choices() []choice {
 				cost = 0
 			}
 
+			label := fmt.Sprintf("%s (%d)", power.Name, cost)
+			if g.view.Combat != nil {
+				label += elementLabel(power, g.view.Combat.Elements)
+			}
+
 			list = append(list, choice{
-				label:  fmt.Sprintf("%s (%d)", power.Name, cost),
+				label:  label,
 				note:   game.SpellEffect(power),
 				index:  index,
 				usable: actor.Mana >= cost,
@@ -115,6 +154,16 @@ func (g Game) choices() []choice {
 		for index, item := range actor.Bag {
 			if item.Kind == world.KindPotion {
 				list = append(list, choice{label: item.Name, note: game.Effect(item), index: index, usable: true})
+			}
+		}
+	case actStance:
+		for index, offered := range stances {
+			list = append(list, choice{label: offered.label, note: offered.note, index: index, usable: true})
+		}
+	case actSpare, actExecute:
+		if g.view.Combat != nil {
+			for index, name := range g.view.Combat.Yielded {
+				list = append(list, choice{label: name, note: "Prosi o litość.", index: index, usable: true})
 			}
 		}
 	}
@@ -223,6 +272,12 @@ func (g *Game) confirm(options []choice) {
 		g.step, g.choice = stepChoice, 0
 	case g.act() == actPower:
 		g.realm.Cast(g.name, options[g.choice].index, g.target)
+		g.step = stepAction
+	case g.act() == actStance:
+		g.realm.Stance(g.name, stances[options[g.choice].index].stance)
+		g.step = stepAction
+	case g.act() == actSpare || g.act() == actExecute:
+		g.realm.Judge(g.name, options[g.choice].index, g.act() == actSpare)
 		g.step = stepAction
 	default:
 		g.realm.Use(g.name, options[g.choice].index)

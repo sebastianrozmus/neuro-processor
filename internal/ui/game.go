@@ -103,6 +103,12 @@ type Game struct {
 	// pause is the menu Escape opens; pauser what it can do.
 	pause  pauseMenu
 	pauser Pause
+	// arena acts fights out with the features of run29 on; mercyPick,
+	// mercyFinish and mercyHidden are the mercy menu after a won fight.
+	arena       arena
+	mercyPick   int
+	mercyFinish bool
+	mercyHidden bool
 }
 
 // NewGame builds the interface of the named player, who must have joined
@@ -118,7 +124,7 @@ func NewGame(realm *game.Realm, name string, brain game.Brain, library *avatars.
 	input.CharLimit = 120
 	input.Focus()
 
-	scene := Game{realm: realm, name: name, brain: brain, library: library, save: save, voice: voice, ear: ear, record: record, input: input, shop: newShop(), shown: -1}
+	scene := Game{realm: realm, name: name, brain: brain, library: library, save: save, voice: voice, ear: ear, record: record, input: input, shop: newShop(), shown: -1, arena: newArena()}
 	scene.refresh()
 
 	// Blows from before the screen opened are never replayed; everything
@@ -165,6 +171,10 @@ func (g Game) listen() tea.Cmd {
 // Update handles input, world changes and resizes, and keeps the blows
 // animated while there are any to show.
 func (g Game) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	if tick, ok := msg.(arenaTickMsg); ok {
+		return g, g.arena.advance(tick)
+	}
+
 	if frame, ok := msg.(frameMsg); ok {
 		if g.advance(frame) {
 			return g, g.nextFrame()
@@ -178,6 +188,13 @@ func (g Game) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	if next, ok := model.(Game); ok && next.animating() && (!running || next.frame == 0 && next.shown != g.shown) {
 		cmd = tea.Batch(cmd, next.nextFrame())
+	}
+
+	// The arena plays on ticks of its own, started whenever a step arrives.
+	if next, ok := model.(Game); ok {
+		if kick := next.arena.kick(); kick != nil {
+			return next, tea.Batch(cmd, kick)
+		}
 	}
 
 	return model, cmd
@@ -384,6 +401,13 @@ func (g *Game) refresh() {
 	heard := g.view.Told
 	g.view = g.realm.View(g.name)
 	g.collect()
+	g.arena.take(g.view)
+
+	if g.view.Combat == nil || len(g.view.Combat.Yielded) == 0 {
+		g.mercyHidden, g.mercyPick = false, 0
+	} else {
+		g.mercyPick = min(g.mercyPick, len(g.view.Combat.Yielded)-1)
+	}
 
 	if g.named != g.view.World {
 		g.names, g.named = newNamer(g.view.World), g.view.World
@@ -395,6 +419,12 @@ func (g *Game) refresh() {
 	for _, line := range g.view.Log[len(g.view.Log)-fresh:] {
 		if strings.HasPrefix(line, game.MasterMark) {
 			g.narrate(strings.TrimPrefix(line, game.MasterMark))
+
+			// The master's moment streams into the arena's panel whenever
+			// it is ready; the animation never waited for it.
+			if g.view.Combat != nil {
+				g.arena.say(strings.TrimPrefix(line, game.MasterMark), true)
+			}
 		}
 	}
 	bag := g.view.Me.Bag
@@ -566,6 +596,13 @@ func (g *Game) dictate(text string) {
 
 func (g Game) mapKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	typing := g.input.Value() != ""
+
+	// Somebody kneeling after a won fight: the arrows decide their fate.
+	if g.mercyOpen() && !typing && g.mercyKey(msg) {
+		g.refresh()
+
+		return g, nil
+	}
 
 	// While nothing is being typed, a fight is steered through its menu.
 	if g.view.Fight != nil && !typing && msg.Type != tea.KeyTab && msg.Type != tea.KeyF1 && msg.Type != tea.KeyF2 && msg.Type != tea.KeyF3 && g.fightKey(msg) {
