@@ -640,6 +640,10 @@ func (r *Realm) victory(current *fight) {
 		r.tellFight(current, "Na ziemi leży: "+join(itemNames(lying))+".")
 	}
 
+	if line := r.mercyLine(current.pos); line != "" {
+		r.tellFight(current, line)
+	}
+
 	if boss {
 		r.won = true
 

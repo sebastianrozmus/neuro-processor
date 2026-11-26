@@ -41,6 +41,8 @@ func (r *Realm) Execute(name string, command Command) {
 		r.heal(actor)
 	case VerbFlee:
 		r.flee(actor)
+	case VerbSpare, VerbExecute:
+		r.judge(actor, command.Arg, command.Verb == VerbSpare)
 	case VerbUse:
 		r.use(actor, command.Arg)
 	case VerbSay:

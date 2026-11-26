@@ -299,11 +299,16 @@ func (r *Realm) tellCombat(current *fight, snap *snapshot, events []combat.Event
 			if foe != nil {
 				r.fell(current, foe)
 			}
-		case combat.EvRout, combat.EvSurrender:
-			// A monster that ran or threw down its weapon leaves the
-			// tile; who spares or finishes it is not up to the realm yet.
+		case combat.EvRout:
 			if gone := snap.monsters[event.ActorID]; gone != nil {
 				r.dismissFoe(current, gone)
+			}
+		case combat.EvSurrender:
+			// One who begs for mercy leaves the fight and waits for the
+			// heroes to spare or finish them (oszczędź / dobij).
+			if beaten := snap.monsters[event.ActorID]; beaten != nil {
+				r.dismissFoe(current, beaten)
+				r.yield(current.pos, beaten)
 			}
 		}
 

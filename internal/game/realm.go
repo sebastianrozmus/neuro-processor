@@ -127,6 +127,9 @@ type Realm struct {
 	tactics        bool
 	elements       *combat.Elements
 	presets        combat.Presets
+	// yielded are the monsters of each tile that threw down their weapons
+	// and wait for the heroes to spare or finish them.
+	yielded map[world.Point][]*monster
 }
 
 // SetLegacyCombatRNG makes fights roll the world's shared dice instead of

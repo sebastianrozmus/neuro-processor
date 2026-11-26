@@ -42,11 +42,15 @@ const (
 	VerbSave
 	VerbHelp
 	VerbQuit
+	// VerbSpare and VerbExecute decide the fate of an enemy who begged for
+	// mercy (run29).
+	VerbSpare
+	VerbExecute
 )
 
 // Help lists the commands the game understands.
 const Help = "Polecenia: idź na północ / południe / wschód / zachód (albo n, s, e, w) · rozejrzyj się · podnieś X · upuść X · " +
-	"użyj X (załóż, wypij, naucz się) · atakuj X · rzuć X na Y · ulecz (najsilniejsze leczenie, jakie znasz) · uciekaj · odpocznij · idź do X (budynek w osadzie; w środku także «sprzedam X za N») · najmij X · rozmawiaj z X (najemnik w karczmie: targ o cenę, albo towarzysz) · odpraw X · " +
+	"użyj X (załóż, wypij, naucz się) · atakuj X · rzuć X na Y · ulecz (najsilniejsze leczenie, jakie znasz) · uciekaj · oszczędź X / dobij X (wróg, który prosi o litość) · odpocznij · idź do X (budynek w osadzie; w środku także «sprzedam X za N») · najmij X · rozmawiaj z X (najemnik w karczmie: targ o cenę, albo towarzysz) · odpraw X · " +
 	"daj X Y (rzecz towarzyszowi) · odbierz X od Y · pokaż Y (karta towarzysza, także F1-F3) · autowalka · " +
 	"Imię, ulecz / rzuć X / atakuj X / wypij X (rozkaz dla towarzysza, np. «Lyrasa, ulecz załogę») · " +
 	"powiedz X · plecak · bestiariusz (także F4) · dziennik (co wiesz) · zlecenia · przyjmij (zlecenie kupca, u którego jesteś) · handluj z karawaną (gdy stoi obok) · zapisz · pomoc · wyjdź. Strzałki też chodzą, Tab otwiera plecak, a pusty Enter powtarza ostatnie polecenie."
@@ -79,6 +83,8 @@ var verbWords = []verbWord{
 	{"atak", VerbAttack}, {"bij", VerbAttack}, {"walcz", VerbAttack}, {"uderz", VerbAttack}, {"zabij", VerbAttack}, {"tnij", VerbAttack}, {"a", VerbAttack},
 	{"rzuc", VerbCast}, {"czaruj", VerbCast}, {"zaklecie", VerbCast}, {"wyczaruj", VerbCast},
 	{"ulecz", VerbHeal}, {"wylecz", VerbHeal}, {"lecz", VerbHeal}, {"uzdrow", VerbHeal}, {"opatrz", VerbHeal}, {"uleczyc", VerbHeal},
+	{"oszczedz", VerbSpare}, {"daruj", VerbSpare}, {"pusc", VerbSpare}, {"wypusc", VerbSpare}, {"litosc", VerbSpare}, {"ulituj", VerbSpare}, {"zlituj", VerbSpare},
+	{"dobij", VerbExecute}, {"wykoncz", VerbExecute}, {"zgladz", VerbExecute}, {"stracic", VerbExecute}, {"stracenie", VerbExecute}, {"egzekuc", VerbExecute},
 	{"uciek", VerbFlee}, {"wiej", VerbFlee}, {"zwiewaj", VerbFlee}, {"ucieczka", VerbFlee},
 	{"odpocz", VerbRest}, {"spij", VerbRest}, {"przespij", VerbRest}, {"nocuj", VerbRest}, {"karczma", VerbRest},
 	{"rozmawiaj", VerbVisit}, {"porozmawiaj", VerbVisit}, {"pogadaj", VerbVisit}, {"handluj", VerbVisit}, {"kup", VerbVisit}, {"targuj", VerbVisit}, {"wejdz", VerbVisit}, {"odwiedz", VerbVisit},
