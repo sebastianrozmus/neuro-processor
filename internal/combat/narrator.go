@@ -40,11 +40,18 @@ type CombatNarrator interface {
 	Line(ctx context.Context, moment Moment) (string, error)
 }
 
-// Templates is the narrator that never fails: for now the rules' own line
-// of the moment, later a bank of templates with slots (F3n).
-type Templates struct{}
+// Templates is the narrator that never fails: a variant from its bank of
+// templates with slots, or the rules' own line of the moment when the bank
+// has none that fits (or there is no bank).
+type Templates struct {
+	Bank Bank
+}
 
-// Line is the rules' line of the moment.
-func (Templates) Line(_ context.Context, moment Moment) (string, error) {
-	return moment.Event.Text(), nil
+// Line is a line of the moment.
+func (t Templates) Line(_ context.Context, moment Moment) (string, error) {
+	if t.Bank == nil {
+		return moment.Event.Text(), nil
+	}
+
+	return t.Bank.Line(moment), nil
 }

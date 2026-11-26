@@ -1,0 +1,53 @@
+{
+  "cios": [
+    "{kto} {tnie|tnie|tnie|tną} {kogo:B}: {ile} zdrowia mniej.",
+    "Cios {kto:D} dosięga celu: {kogo} traci {ile} zdrowia.",
+    "{kto} {trafia|trafia|trafia|trafiają} {kogo:B} za {ile} zdrowia.",
+    "{kto} {uderza|uderza|uderza|uderzają} z rozmachem: {kogo} traci {ile} zdrowia."
+  ],
+  "moc": [
+    "{kto} {ciska|ciska|ciska|ciskają} {czym:N} w {kogo:B}: {ile} zdrowia mniej.",
+    "{czym} spada na {kogo:B}, zabierając {ile} zdrowia.",
+    "{kto} {rzuca|rzuca|rzuca|rzucają}: {czym}. {kogo} traci {ile} zdrowia."
+  ],
+  "pudlo": [
+    "{kto} {chybia|chybia|chybia|chybiają}: {kogo} {>uskakuje|uskakuje|uskakuje|uskakują} w ostatniej chwili.",
+    "Cios {kto:D} trafia w próżnię.",
+    "{kto} {atakuje|atakuje|atakuje|atakują} {kogo:B}, ale bez skutku."
+  ],
+  "rana": [
+    "{kto} {dopada|dopada|dopada|dopadają} {kogo:B}: {ile} zdrowia mniej.",
+    "{kto} {rani|rani|rani|ranią} {kogo:B} na {ile} zdrowia.",
+    "{kogo} {>obrywa|obrywa|obrywa|obrywają} od {kto:D}: {ile} zdrowia.",
+    "{kogo} {>dostaje|dostaje|dostaje|dostają} cios: {ile} zdrowia mniej."
+  ],
+  "upadek": [
+    "{kogo} {>pada|pada|pada|padają} i już się nie {>podnosi|podnosi|podnosi|podnoszą}.",
+    "{kogo} {>wali|wali|wali|walą} się na ziemię.",
+    "Koniec z {kogo:N}."
+  ],
+  "status": [
+    "{kogo}: {status}.",
+    "{status} dopada {kogo:B}."
+  ],
+  "zapowiedz": [
+    "{kto} {bierze|bierze|bierze|biorą} zamach na {kogo:B} — w następnej turze uderzy z całej siły.",
+    "{kto} {nabiera|nabiera|nabiera|nabierają} sił, patrząc na {kogo:B}. Zaraz uderzy."
+  ],
+  "kapitulacja": [
+    "{kto} {rzuca|rzuca|rzuca|rzucają} broń i {prosi|prosi|prosi|proszą} o litość.",
+    "{kto} {pada|pada|pada|padają} na kolana i {błaga|błaga|błaga|błagają} o życie."
+  ],
+  "ucieczka_wroga": [
+    "{kto} {ucieka|ucieka|ucieka|uciekają} w popłochu.",
+    "{kto} {rzuca|rzuca|rzuca|rzucają} się do ucieczki."
+  ],
+  "oszczedzenie": [
+    "{kto} {oszczędza|oszczędza|oszczędza|oszczędzają} {kogo:B}.",
+    "{kto} {puszcza|puszcza|puszcza|puszczają} {kogo:B} wolno."
+  ],
+  "dobicie": [
+    "{kto} {dobija|dobija|dobija|dobijają} {kogo:B}.",
+    "{kto} nie {zna|zna|zna|znają} litości: {kogo} już nie wstanie."
+  ]
+}
