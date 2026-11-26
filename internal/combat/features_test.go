@@ -391,3 +391,30 @@ func TestTacticianPicksTargetsByCharacter(t *testing.T) {
 		t.Errorf("a knight aims at %d, not the strongest", act.Target)
 	}
 }
+
+func TestWorldNamesItsElementsAndTemperaments(t *testing.T) {
+	spec := &world.Spec{
+		Monsters:     []world.MonsterSpec{{Name: "Herszt", Shape: "humanoid", Tier: 2, Temperament: "herszt", Element: "ogien"}},
+		Elements:     defaultElements,
+		Temperaments: []byte(`{"herszt": {"agresja": 0.8, "honor": 0.2}}`),
+	}
+
+	elements, presets, err := Dictionaries(spec)
+	if err != nil || elements == nil {
+		t.Fatal(err)
+	}
+
+	if unit := MonsterOf(1, spec.Monsters[0], presets); unit.Preset != "herszt" || unit.Temper.Aggression != 0.8 || unit.Element != "ogien" {
+		t.Errorf("monster: %+v", unit)
+	}
+
+	// A world without a dictionary fights as before.
+	if elements, _, err := Dictionaries(&world.Spec{}); elements != nil || err != nil {
+		t.Errorf("elements of a world without them: %v %v", elements, err)
+	}
+
+	spec.Monsters[0].Element = "plazma"
+	if _, _, err := Dictionaries(spec); err == nil {
+		t.Error("an unknown element accepted")
+	}
+}

@@ -4,6 +4,7 @@
 package world
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -150,6 +151,10 @@ type MonsterSpec struct {
 	Description string `json:"description"`
 	Shape       Shape  `json:"shape"`
 	Tier        int    `json:"tier"`
+	// Temperament names a preset of how it fights and Element what its
+	// blow is made of (run29); both optional, read by internal/combat.
+	Temperament string `json:"temperament,omitempty"`
+	Element     string `json:"element,omitempty"`
 }
 
 // BossSpec is the monster whose defeat wins the game.
@@ -157,6 +162,8 @@ type BossSpec struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	Shape       Shape  `json:"shape"`
+	Temperament string `json:"temperament,omitempty"`
+	Element     string `json:"element,omitempty"`
 }
 
 // CompanionSpec is a hero for hire, waiting in a settlement's inn. A legend
@@ -372,6 +379,12 @@ type Spec struct {
 	Case     *CaseSpec `json:"case,omitempty"`
 	Deadline int       `json:"deadline,omitempty"`
 	Loss     string    `json:"loss,omitempty"`
+
+	// Elements is the world's dictionary of elements and Temperaments its
+	// presets of fighting (run29), as internal/combat reads them; a world
+	// without them fights as before.
+	Elements     json.RawMessage `json:"elementy,omitempty"`
+	Temperaments json.RawMessage `json:"temperamenty,omitempty"`
 }
 
 // Sells reports whether a shop of this kind trades in items of the given kind.

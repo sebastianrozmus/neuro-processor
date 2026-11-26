@@ -104,6 +104,14 @@ const (
 	EventWageUnpaid Event = "dlug"
 	// EventGenerous: the player paid the price asked, without haggling.
 	EventGenerous Event = "hojna_zaplata"
+	// EventSpared and EventExecuted: the player spared a beaten enemy who
+	// begged for mercy, or finished them (run29). EventShielded: the
+	// player covered a companion; EventAbandoned: ran, leaving one
+	// knocked out.
+	EventSpared    Event = "oszczedzenie"
+	EventExecuted  Event = "dobicie"
+	EventShielded  Event = "oslona"
+	EventAbandoned Event = "porzucenie"
 )
 
 // Knowledge is how a character knows of a deed.
@@ -233,6 +241,17 @@ func react(t temper, rel Relation, event Event) response {
 		out = response{Relation{-0.1 * t.greed, -0.1, -0.3}, stanceOffended}
 	case EventGenerous:
 		out = response{Relation{0.1 * t.greed, 0.02, 0.03}, stancePleased}
+	case EventSpared:
+		// The honourable respect mercy; the cruel think it weak.
+		out = response{Relation{0.05 * t.honor, 0.2*t.honor - 0.1*(1-t.honor), 0.05}, stanceNone}
+	case EventExecuted:
+		// Killing one who begged shakes the honourable's trust; the hard
+		// respect it.
+		out = response{Relation{-0.1 * t.honor, 0.15*(1-t.honor) - 0.1*t.honor, -0.35 * t.honor}, stanceNone}
+	case EventShielded:
+		out = response{Relation{0.15, 0.15, 0.25}, stancePleased}
+	case EventAbandoned:
+		out = response{Relation{-0.2, -0.2 - 0.1*t.honor, -0.4}, stanceOffended}
 	}
 
 	return out
@@ -577,6 +596,22 @@ func deedLine(event Event, how Knowledge, t temper, feminine bool) string {
 		if t.greed >= 0.6 {
 			return "Gracz zapłacił bez targowania — lubisz takich klientów."
 		}
+	case EventSpared:
+		if t.honor >= 0.6 {
+			return seen("gracz oszczędził pokonanego, który prosił o litość", "gracz puścił wolno pokonanego") + " — szanujesz go za to."
+		}
+
+		return seen("gracz oszczędził pokonanego, który prosił o litość", "gracz puścił wolno pokonanego") + " — masz to za słabość."
+	case EventExecuted:
+		if t.honor >= 0.6 {
+			return seen("gracz dobił bezbronnego, który prosił o litość", "gracz dobił bezbronnego") + " — nie ufasz mu."
+		}
+
+		return seen("gracz dobił pokonanego", "gracz dobił pokonanego") + " — twardy, to się ceni."
+	case EventShielded:
+		return seen("gracz osłonił cię w walce własnym ciałem", "gracz osłaniał towarzyszy") + " — jesteś mu " + grateful + "."
+	case EventAbandoned:
+		return seen("gracz uciekł i zostawił cię "+gendered(feminine, "nieprzytomnego", "nieprzytomną"), "gracz porzucił towarzysza w walce") + " — nie wybaczysz mu tego łatwo."
 	}
 
 	return ""
