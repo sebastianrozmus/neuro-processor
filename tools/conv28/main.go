@@ -23,6 +23,7 @@ import (
 	"github.com/sebastianrozmus/neuro-processor/internal/game"
 	"github.com/sebastianrozmus/neuro-processor/internal/llm"
 	"github.com/sebastianrozmus/neuro-processor/internal/plural"
+	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -74,6 +75,14 @@ type input struct {
 	Forbidden []int    `json:"forbidden"`
 	Sentences []int    `json:"sentences"`
 	Reply     string   `json:"reply"`
+
+	// A character's traits, relation, the event of the player's words and
+	// the deeds they know: given any, the rules work out the feeling and
+	// mood of the brief (game.React), in place of decision.feeling/mood.
+	Traits   world.Traits     `json:"traits"`
+	Relation game.Relation    `json:"relation"`
+	Event    string           `json:"event"`
+	Deeds    []game.KnownDeed `json:"deeds"`
 }
 
 type slotOut struct {
@@ -94,6 +103,26 @@ type output struct {
 	Offered  []string            `json:"offered"`
 	Forms    []string            `json:"forms"`
 	Error    string              `json:"error,omitempty"`
+	Reaction *game.Reaction      `json:"reaction,omitempty"`
+}
+
+// personal reports whether a request asks the rules for the character's
+// reaction.
+func personal(in input) bool {
+	return in.Traits != nil || in.Event != "" || len(in.Deeds) > 0
+}
+
+// react puts the rules' reaction of the character in the request's
+// decision.
+func react(in *input) *game.Reaction {
+	if !personal(*in) {
+		return nil
+	}
+
+	reaction := game.React(in.Traits, in.Relation, game.Event(in.Event), in.Deeds, speech.Feminine(in.Name), game.Mood(in.Decision.Mood))
+	in.Decision.Feeling, in.Decision.Mood = reaction.Feeling, string(reaction.Mood)
+
+	return &reaction
 }
 
 // fixed is a narrator that always writes the same line.
@@ -168,8 +197,9 @@ func request(in input) game.NarrateRequest {
 }
 
 func convert(in input) output {
+	reaction := react(&in)
 	req := request(in)
-	out := output{ID: in.ID, Messages: llm.Transcript(req, in.Reply)}
+	out := output{ID: in.ID, Messages: llm.Transcript(req, in.Reply), Reaction: reaction}
 
 	forms := plural.Of(in.Decision.Currency)
 	if known, ok := plural.Lookup(in.Decision.Currency); ok {

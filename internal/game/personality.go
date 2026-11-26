@@ -442,6 +442,54 @@ func (r *Realm) personal(hero *player, session *Session, intent Intent, folded s
 	return turn
 }
 
+// KnownDeed is a deed of the player a character knows of, and how.
+type KnownDeed struct {
+	Event Event     `json:"event"`
+	How   Knowledge `json:"how"`
+}
+
+// Reaction is how a character takes a turn, as the rules decide it.
+type Reaction struct {
+	Mood    Mood   `json:"mood"`
+	Feeling string `json:"feeling"`
+	Refused bool   `json:"refused"`
+	// Lean is how much dearer, in percent, the character prices now.
+	Lean   int    `json:"lean"`
+	Stance string `json:"stance"`
+}
+
+// React is the rules' reaction of a character with these traits, thinking
+// this of the player and knowing these deeds, to an event of the player's
+// words (or none): what a realm does on a turn of talk, for tools that set
+// up a situation without playing it (tools/conv28). The deeds move the
+// relation as witnessing them did; had is the mood before the turn.
+func React(traits world.Traits, rel Relation, event Event, deeds []KnownDeed, feminine bool, had Mood) Reaction {
+	t := temperFrom(traits)
+	known := &relation{Relation: rel}
+
+	for _, d := range deeds {
+		known.Relation = moved(known.Relation, react(t, known.Relation, d.Event).delta)
+		known.deeds = append(known.deeds, deed{event: d.Event, how: d.How})
+	}
+
+	var mood stance
+	if event != "" {
+		taken := react(t, known.Relation, event)
+		known.Relation = moved(known.Relation, taken.delta)
+		mood = taken.stance
+	}
+
+	refused := refuses(t, known.Relation, mood)
+
+	return Reaction{
+		Mood:    moodOf(mood, had),
+		Feeling: feeling(known, event, mood, t, refused, feminine),
+		Refused: refused,
+		Lean:    priceLean(t, known.Relation, mood, 0),
+		Stance:  string(mood),
+	}
+}
+
 // moodOf is the rules' mood for a stance, or the mood they had.
 func moodOf(mood stance, had Mood) Mood {
 	switch mood {

@@ -442,6 +442,25 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 		allowed = nil
 	}
 
+	// In v28 the hint keeps the numbers that are no money, such as the hour
+	// a witness saw something ("o 22:15"): the speaker may say them. Money
+	// goes through slots all the same.
+	if v28 {
+		currency := request.Merchant.Currency + " " + request.Decision.Currency
+		money := request.Decision.Numbers()
+		for _, slot := range slots {
+			if slot.Money {
+				money = append(money, numbersIn(slot.Text)...)
+			}
+		}
+
+		for _, number := range hintNumbers(request.Hint, currency, money) {
+			if !slices.Contains(request.Forbidden, number) {
+				allowed = append(allowed, number)
+			}
+		}
+	}
+
 	// An anchored reply may name what it was told and what the world has.
 	var vocabulary []string
 	if request.Anchored {
@@ -722,31 +741,66 @@ func echoN(text string, history []Line, n int) string {
 }
 
 // phrases lists the runs of n words in a line, folded, with at most one
-// capitalised word besides the first of the line.
+// capitalised word besides the first of the line. Slots are no words: a
+// run stops at one, so "{cena:miecz}" said twice is no parroting.
 func phrases(text string, n int) []string {
 	if _, rest, tagged := strings.Cut(text, "] "); tagged && strings.HasPrefix(text, "[") {
 		text = rest
 	}
 
-	words := strings.FieldsFunc(text, func(char rune) bool { return !unicode.IsLetter(char) })
-
 	var out []string
 
-	for start := 0; start+n <= len(words); start++ {
-		capitals := 0
+	offset := 0
+	for _, piece := range slotPattern.Split(text, -1) {
+		words := strings.FieldsFunc(piece, func(char rune) bool { return !unicode.IsLetter(char) })
 
-		for k, word := range words[start : start+n] {
-			if start+k > 0 && unicode.IsUpper([]rune(word)[0]) {
-				capitals++
+		for start := 0; start+n <= len(words); start++ {
+			capitals := 0
+
+			for k, word := range words[start : start+n] {
+				if offset+start+k > 0 && unicode.IsUpper([]rune(word)[0]) {
+					capitals++
+				}
+			}
+
+			if capitals < 2 {
+				out = append(out, Fold(strings.Join(words[start:start+n], " ")))
 			}
 		}
 
-		if capitals < 2 {
-			out = append(out, Fold(strings.Join(words[start:start+n], " ")))
-		}
+		offset += len(words)
 	}
 
 	return out
+}
+
+// hintNumbers lists the numbers of a hint that are no money: the hour or
+// the day a witness speaks of. A number next to the currency or after "za"
+// or "po" is money, and so is one of the decision's sums.
+func hintNumbers(hint, currency string, money []int) []int {
+	units := strings.Fields(Fold(currency))
+	words := strings.Fields(Fold(slotPattern.ReplaceAllString(hint, " ")))
+
+	var numbers []int
+
+	for index, word := range words {
+		number, err := strconv.Atoi(word)
+		if err != nil || !isDigits(word) || slices.Contains(money, number) {
+			continue
+		}
+
+		if index > 0 && (words[index-1] == "za" || words[index-1] == "po") {
+			continue
+		}
+
+		if index+1 < len(words) && slices.ContainsFunc(units, func(unit string) bool { return len(unit) >= minQueryWord && formOf(words[index+1], unit) }) {
+			continue
+		}
+
+		numbers = append(numbers, number)
+	}
+
+	return numbers
 }
 
 // namesOnly reports attempts that were all refused for a name alone.

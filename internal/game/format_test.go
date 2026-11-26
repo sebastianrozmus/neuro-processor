@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -282,6 +283,78 @@ func TestV28LengthBudget(t *testing.T) {
 	ten := five + " Sześć. Siedem. Osiem. Dziewięć. Dziesięć."
 	if got := tidy28(ten, "Kowal", nil); got != "Raz. Dwa. Trzy. Cztery. Pięć. Sześć. Siedem. Osiem. Dziewięć." {
 		t.Errorf("tidy28 = %q", got)
+	}
+}
+
+func TestV28SlotsAreNoRepeatedWords(t *testing.T) {
+	// The same ware's price said twice is no parroting: slots are no words.
+	wares := Decision{Outcome: OutcomeChat, Format: FormatV28, Currency: "złotych"}
+	slots := WareSlots([]Ware{{Name: "Miecz", Price: 30}, {Name: "Tarcza", Price: 20}}, plural.Of("złotych"))
+	history := []Line{{Player: true, Text: "co masz?"}, {Text: "Miecz po {cena:miecz}, dobra stal."}, {Player: true, Text: "a tarcza?"}}
+	request := NarrateRequest{Decision: wares, History: history, Slots: slots, Text: "a tarcza?"}
+
+	narrator := &scriptedNarrator{replies: []string{"Tarcza {cena:tarcza}, a miecz nadal {cena:miecz}."}}
+	if reply, err := NarrateReply(context.Background(), narrator, request, nil); err != nil || narrator.calls != 1 {
+		t.Errorf("a slot said again counted as a repeat: %q, %v after %d calls", reply.Raw, err, narrator.calls)
+	}
+
+	if got := phrases("Miecz po {cena:miecz} dobra stal", 4); len(got) != 0 {
+		t.Errorf("a run of words through a slot: %q", got)
+	}
+
+	// Four words of the speaker's own around a slot still are.
+	narrator = &scriptedNarrator{replies: []string{"Miecz po {cena:miecz}, dobra stal z kuźni.", "Tarcza {cena:tarcza}."}}
+	history[1].Text = "Mówię ci, dobra stal z kuźni, miecz {cena:miecz}."
+	if _, err := NarrateReply(context.Background(), narrator, request, nil); err != nil || narrator.calls != 2 || !strings.Contains(narrator.corrections[1], "dobra stal z kuzni") {
+		t.Errorf("a real repeat let through: %v after %d calls, %q", err, narrator.calls, narrator.corrections)
+	}
+}
+
+func TestV28HintNumbersThatAreNoMoney(t *testing.T) {
+	// A witness may tell the hour the hint gives.
+	witness := NarrateRequest{
+		Decision: Decision{Outcome: OutcomeChat, Format: FormatV28, Currency: "talarów"}, Role: RoleWitness,
+		Hint: "Widziałeś, jak ktoś wychodził o 22:15 tylnymi drzwiami.",
+	}
+	if reply, err := NarrateReply(context.Background(), &scriptedNarrator{replies: []string{"Około 22:15 ktoś wyszedł tyłem."}}, witness, nil); err != nil {
+		t.Errorf("the hour of the hint refused: %q, %v", reply.Text, err)
+	}
+
+	// A number not in the hint is still refused.
+	narrator := &scriptedNarrator{replies: []string{"Około 23:40 ktoś wyszedł.", "Ktoś wyszedł tyłem."}}
+	if _, err := NarrateReply(context.Background(), narrator, witness, nil); err != nil || narrator.calls != 2 {
+		t.Errorf("a made-up hour let through: %v after %d calls", err, narrator.calls)
+	}
+
+	// Money in a hint stays a slot: next to the currency, after "za", or a
+	// sum of the decision.
+	for hint, want := range map[string][]int{
+		"Kowal wziął za to 40 talarów, o 7 rano.": {7},
+		"Słyszałeś, że płacą po 15 za skórę.":     nil,
+		"Ma 3 dzieci i dług 50 talarów.":          {3},
+		"Cena {cena}, a sklep otwierają o 8.":     {8},
+		"Gracz zaproponował 22.":                  nil,
+	} {
+		got := hintNumbers(hint, "talarów", []int{22, 112})
+		if !slices.Equal(got, want) {
+			t.Errorf("hintNumbers(%q) = %v, want %v", hint, got, want)
+		}
+	}
+
+	// A ware's price in a hint is money too, though nothing marks it.
+	chat := NarrateRequest{
+		Decision: Decision{Outcome: OutcomeChat, Format: FormatV28, Currency: "kapsli"}, Hint: "Na zatrucie masz Wywar z Szaleju 15 (mocny).",
+		Slots: WareSlots([]Ware{{Name: "Wywar z Szaleju", Price: 15}}, plural.Of("kapsli")),
+	}
+	narrator = &scriptedNarrator{replies: []string{"Wywar z Szaleju, 15 i twój.", "Wywar z Szaleju, {cena:wywar_z_szaleju} i twój."}}
+	if _, err := NarrateReply(context.Background(), narrator, chat, nil); err != nil || narrator.calls != 2 {
+		t.Errorf("a ware's price of the hint in digits let through: %v after %d calls", err, narrator.calls)
+	}
+
+	shop := NarrateRequest{Decision: counter28(), Hint: "Płacą tu po 40 za bosak."}
+	narrator = &scriptedNarrator{replies: []string{"Za mało, po 40 to na targu. Chcę {cena}.", "Za mało. Chcę {cena}."}}
+	if _, err := NarrateReply(context.Background(), narrator, shop, nil); err != nil || narrator.calls != 2 {
+		t.Errorf("money of the hint in digits let through: %v after %d calls", err, narrator.calls)
 	}
 }
 

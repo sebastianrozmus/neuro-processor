@@ -256,3 +256,26 @@ func TestRelationsAreSaved(t *testing.T) {
 		t.Error("empty relations are saved")
 	}
 }
+
+func TestReactForToolsMatchesTheRealm(t *testing.T) {
+	// The same insult in three tempers, as tools/conv28 asks for it.
+	for traits, want := range map[*world.Traits]string{&jester: "odpyskuje", &proud: "uraziła twoją dumę", &coward: "Boisz się"} {
+		got := React(*traits, Relation{Sympathy: 0.2}, EventInsult, nil, false, MoodCalm)
+		if !strings.Contains(got.Feeling, want) || got.Stance == "" {
+			t.Errorf("%v: %+v", *traits, got)
+		}
+	}
+
+	// A deed the character saw is told once, in their gender, with no event.
+	got := React(coward, Relation{}, "", []KnownDeed{{Event: EventCleared, How: KnownTraces}}, true, MoodCalm)
+	if got.Feeling != "Widziałaś ślady: gracz przegonił potwory spod osady — jesteś mu wdzięczna, ale trochę się go boisz." || got.Mood != MoodCalm {
+		t.Errorf("a deed: %+v", got)
+	}
+
+	// The honourable despise a runner; it is in the relation, so dearer.
+	honest := world.Traits{world.TraitHonor: 0.9}
+	fled := React(honest, Relation{}, "", []KnownDeed{{Event: EventFled, How: KnownSeen}}, false, MoodCalm)
+	if !strings.Contains(fled.Feeling, "masz go za tchórza") || fled.Lean <= React(honest, Relation{}, "", nil, false, MoodCalm).Lean {
+		t.Errorf("a runner: %+v", fled)
+	}
+}
