@@ -101,3 +101,68 @@ func TestRun29SentencesFollowTheirBlow(t *testing.T) {
 		t.Errorf("events: %q", events)
 	}
 }
+
+func TestTemplatesTellRoutineAndTheMasterOnlyMoments(t *testing.T) {
+	// Templates: the players read a template, the master's record keeps
+	// the rules' line.
+	realm := partyRealm(t)
+	realm.SetRoundTimeout(time.Hour)
+	realm.SetCombatNarration(NarrationTemplates)
+
+	var rules []string
+	realm.fightTap = func(line string) { rules = append(rules, line) }
+
+	hero := enlist(realm, "Ala")
+	realm.players[hero].hp = 999
+	do(realm, hero, "e")
+	win(t, realm, hero)
+
+	log := strings.Join(realm.View(hero).Log, "\n")
+	if strings.Contains(log, "Ala atakuje: Szczur Polny traci") || !strings.Contains(strings.Join(rules, "\n"), "Ala atakuje: Szczur Polny traci") {
+		t.Errorf("templates mode:\nlog %s\nrules %v", log, rules)
+	}
+
+	// The big model: one call, for the plea for mercy, none for the blows.
+	realm, ala, _ := beggar(t)
+	master := &echoNarrator{line: "Bandyta drży i błaga o życie."}
+	realm.SetMaster(master, nil)
+	realm.SetCombatNarration(NarrationLLM)
+	do(realm, ala.name, "e")
+
+	current := realm.fightOf(ala)
+	current.carried = map[any]*carried{realm.monsters[realm.world.Index(eastTile)][0]: {morale: 0.1}}
+
+	for range 10 {
+		if realm.fightOf(ala) == nil {
+			break
+		}
+
+		realm.Attack(ala.name, 0)
+	}
+
+	deadline := time.After(2 * time.Second)
+	for !logged(realm, ala.name, MasterMark+"Bandyta drży i błaga o życie.") {
+		select {
+		case <-realm.Updates(ala.name):
+		case <-deadline:
+			t.Fatalf("the master never told the moment: %v", realm.View(ala.name).Log)
+		}
+	}
+
+	master.mu.Lock()
+	defer master.mu.Unlock()
+
+	if len(master.requests) != 1 || master.requests[0].Decision.Scene != "Bandyta rzuca broń i prosi o litość." {
+		t.Errorf("requests: %d, %+v", len(master.requests), master.requests)
+	}
+
+	// The small model is not there yet: the templates stand alone.
+	realm, ala, _ = beggar(t)
+	realm.SetCombatNarration(NarrationSmall)
+	do(realm, ala.name, "e")
+	win(t, realm, ala.name)
+
+	if logged(realm, ala.name, MasterMark) {
+		t.Error("the small model spoke")
+	}
+}

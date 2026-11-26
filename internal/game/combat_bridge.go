@@ -292,7 +292,7 @@ func (r *Realm) tellCombat(current *fight, snap *snapshot, events []combat.Event
 			continue
 		}
 
-		r.tellFight(current, event.Text())
+		r.tellFightShown(current, event.Text(), r.shown(current, snap, event))
 
 		switch event.Kind {
 		case combat.EvFalls:

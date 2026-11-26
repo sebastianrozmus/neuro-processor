@@ -130,6 +130,9 @@ type Realm struct {
 	// yielded are the monsters of each tile that threw down their weapons
 	// and wait for the heroes to spare or finish them.
 	yielded map[world.Point][]*monster
+	// narration is how fights are told and bank the templates it uses.
+	narration CombatNarration
+	bank      combat.Bank
 }
 
 // SetLegacyCombatRNG makes fights roll the world's shared dice instead of

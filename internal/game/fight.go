@@ -54,6 +54,10 @@ type fight struct {
 	// carried is what units have in the fight beyond the realm's own
 	// fields (statuses, stances, announced blows, morale: run29).
 	carried map[any]*carried
+	// moments are the round's events for the choice of its moment of
+	// character; used the templates the fight already used.
+	moments []moment
+	used    map[string]bool
 }
 
 // dice is the stream the rolls of a fight come from: its own, unless the
@@ -746,15 +750,21 @@ func (r *Realm) fightOf(member *player) *fight {
 // tellFight records a line of the fight for the master, numbers and all,
 // and shows it to the fighters without the numbers.
 func (r *Realm) tellFight(current *fight, text string) {
+	r.tellFightShown(current, text, text)
+}
+
+// tellFightShown records a rules' line for the master and shows the
+// fighters another wording of it (a template), without the numbers of twins.
+func (r *Realm) tellFightShown(current *fight, text, shown string) {
 	current.events = append(current.events, text)
 	if r.fightTap != nil {
 		r.fightTap(text)
 	}
 
-	text = r.plainNames(current, text)
+	shown = r.plainNames(current, shown)
 
 	for _, name := range current.members {
-		r.tell(r.players[name], text)
+		r.tell(r.players[name], shown)
 	}
 }
 

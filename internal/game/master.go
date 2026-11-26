@@ -53,6 +53,12 @@ func (r *Realm) SetMaster(narrator Narrator, record func(NarrateRequest, string)
 // in a fight. While one description is still being written, the next
 // rounds go unnarrated rather than queue up.
 func (r *Realm) narrateRound(current *fight, members []string) {
+	if r.narration != NarrationStory {
+		r.narrateMoment(current, members)
+
+		return
+	}
+
 	if r.master == nil || len(current.events) == 0 || current.narrating {
 		// A round lost to a description still being written is counted:
 		// how often it happens is what the latency of the master costs.
