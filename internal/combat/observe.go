@@ -136,7 +136,7 @@ func (v *View) Living(side Side) []*UnitView {
 // occupied reports whether somebody alive stands on a cell.
 func (v *View) occupied(at world.Point) bool {
 	for index := range v.Units {
-		if unit := &v.Units[index]; unit.Seated && unit.Alive && unit.Pos == at {
+		if unit := &v.Units[index]; unit.Seated && unit.Alive && !unit.Surrendered && unit.Pos == at {
 			return true
 		}
 	}

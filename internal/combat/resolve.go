@@ -309,10 +309,11 @@ func (r *resolver) freeCell(column int) world.Point {
 	return world.Point{}
 }
 
-// occupied reports whether somebody still in the fight stands on a cell.
+// occupied reports whether somebody still in the fight stands on a cell;
+// one who surrendered steps aside.
 func (s *State) occupied(at world.Point) bool {
 	for index := range s.Units {
-		if unit := &s.Units[index]; unit.Seated && unit.Alive() && unit.Pos == at {
+		if unit := &s.Units[index]; unit.Seated && unit.Active() && unit.Pos == at {
 			return true
 		}
 	}

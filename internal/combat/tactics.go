@@ -178,9 +178,10 @@ func (t Tactician) against(view *View, me, enemy *UnitView, damage float64, orde
 		near = 1 - float64(distance(me.Pos, enemy.Pos))/float64(BoardWidth)
 	}
 
-	worth := temper.Aggression * (w.Damage*dealt + w.Kill*kill)
-	worth += temper.Cunning * (w.Focus*weak*(1-temper.Honor) + w.Role*role + w.Edge*edge + w.Threat*threat*0.5)
-	worth += temper.Honor * w.Threat * threat * 0.5 // the honourable take on the strongest
+	// The honourable do not finish off the beaten.
+	worth := temper.Aggression * (w.Damage*dealt + w.Kill*kill*(1-0.7*temper.Honor))
+	worth += temper.Cunning * (w.Focus*weak*(1-temper.Honor) + w.Role*role*(1-0.5*temper.Honor) + w.Edge*edge + w.Threat*threat*0.5)
+	worth += temper.Honor * w.Threat * threat // the honourable take on the strongest
 	worth += (1 - temper.Cunning) * w.Near * near
 
 	return worth
