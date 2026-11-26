@@ -353,6 +353,7 @@ func (r *Realm) payQuest(hero *player, job *quest) {
 	hero.gold += job.reward
 	keeper := r.shopSpec(job.keeper).Keeper
 	r.tell(hero, fmt.Sprintf("%s płaci za zlecenie: %d %s.", keeper, job.reward, r.world.Currency))
+	r.witness(hero, EventQuestDone, KnownSeen, keeper)
 
 	if item, ok := r.item(job.item); ok {
 		hero.bag = append(hero.bag, item)

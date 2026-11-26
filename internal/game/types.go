@@ -108,6 +108,10 @@ const (
 	MoodImpatient Mood = "zniecierpliwiona"
 	MoodAnnoyed   Mood = "poirytowana"
 	MoodOffended  Mood = "obrażona"
+	// MoodAmused and MoodAfraid come only from a character's personality
+	// (v28): a gibe that amused, a threat that frightened.
+	MoodAmused Mood = "rozbawiona"
+	MoodAfraid Mood = "przestraszona"
 )
 
 // moodTags are, for each mood, the voice tags that would contradict it and
@@ -124,6 +128,8 @@ var moodTags = map[Mood]struct {
 	MoodImpatient: {[]string{"radość", "czułość"}, "kpina"},
 	MoodAnnoyed:   {[]string{"radość", "czułość"}, "gniew"},
 	MoodOffended:  {[]string{"radość", "czułość", "spokój"}, "gniew"},
+	MoodAmused:    {[]string{"gniew", "smutek", "strach"}, "kpina"},
+	MoodAfraid:    {[]string{"radość", "kpina", "czułość"}, "strach"},
 }
 
 // FitTag returns the voice tag a line spoken in this mood should carry:

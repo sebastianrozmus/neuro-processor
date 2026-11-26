@@ -110,6 +110,29 @@ func TestV28Prompt(t *testing.T) {
 		t.Errorf("[GRA] gives a number: %q", gra)
 	}
 
+	// What the character feels is told in v28 and never in v27.
+	feeling := "Lubisz, gdy ktoś ci odpyskuje — odpłać się tym samym, ze śmiechem."
+	request.Decision.Feeling = feeling
+	if last := narrateMessages(request); !strings.Contains(last[len(last)-1].Content, feeling) {
+		t.Errorf("v28 [GRA] lacks the feeling: %q", last[len(last)-1].Content)
+	}
+
+	request.Decision.Format = game.FormatV27
+	if last := narrateMessages(request); strings.Contains(last[len(last)-1].Content, feeling) {
+		t.Errorf("v27 [GRA] got the feeling: %q", last[len(last)-1].Content)
+	}
+
+	// The narrator sees its past lines with slots in v28, filled in v27.
+	request.History = []game.Line{{Player: true, Text: "ile?"}, {Text: "Kij za 12 kapsli.", Raw: "Kij za {cena:kij}."}}
+	if messages := narrateMessages(request); messages[2].Content != "Kij za 12 kapsli." {
+		t.Errorf("v27 history = %q", messages[2].Content)
+	}
+
+	request.Decision.Format = game.FormatV28
+	if messages := narrateMessages(request); messages[2].Content != "Kij za {cena:kij}." {
+		t.Errorf("v28 history = %q", messages[2].Content)
+	}
+
 	// A fight is told the same in both formats.
 	scene := goldenRequests()["scene"]
 	before := narrateMessages(scene)

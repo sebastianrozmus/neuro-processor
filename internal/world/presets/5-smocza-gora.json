@@ -251,6 +251,7 @@
    "name": "Kuźnia Pod Kowadłem",
    "kind": "armory",
    "keeper": "Thorin Żelazna Broda",
+   "cechy": {"drazliwosc": 0.6, "lubi_docinki": 0.3, "duma": 0.9, "chciwosc": 0.7, "ufnosc": 0.4, "gadatliwosc": 0.2, "humor": 0.3, "honor": 0.8, "lek": 0.1},
    "persona": "Krasnoludzki kowal, dumny i małomówny. Każdą broń nazywa po imieniu i nie znosi targowania, choć sam się targuje. Mówi krótko, z pogardą dla elfich mieczy.",
    "greeting": "Stal mówi sama za siebie. Czego trzeba?"
   },
@@ -258,6 +259,7 @@
    "name": "Apteka Siostry Agnes",
    "kind": "alchemist",
    "keeper": "Siostra Agnes",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.2, "duma": 0.5, "chciwosc": 0.2, "ufnosc": 0.6, "gadatliwosc": 0.6, "humor": 0.4, "honor": 0.9, "lek": 0.2},
    "persona": "Zakonnica-zielarka o surowym spojrzeniu i dobrym sercu. Każdemu rannemu robi wykład o nieostrożności, a potem daje rabat. Mówi jak nauczycielka.",
    "greeting": "Znowu ranny? Siadaj, pokaż. Co ci sprzedać, żebyś tu nie wracał?"
   },
@@ -265,6 +267,7 @@
    "name": "Wieża Maga Ozryka",
    "kind": "magic",
    "keeper": "Ozryk z Akademii",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.4, "duma": 0.6, "chciwosc": 0.5, "ufnosc": 0.4, "gadatliwosc": 0.9, "humor": 0.5, "honor": 0.4, "lek": 0.6},
    "persona": "Wygnany z Akademii mag o rozbieganych oczach i teoriach na każdy temat. Zaklęcia sprzedaje jak sekrety, szeptem. Lubi łacińskie wtręty.",
    "greeting": "Ach, klient! Powiedz mi, czy wierzysz, że ogień ma pamięć?"
   }
@@ -272,24 +275,28 @@
  "companions": [
   {
    "name": "Borin Kamienna Pięść",
+   "cechy": {"drazliwosc": 0.6, "lubi_docinki": 0.3, "duma": 0.8, "chciwosc": 0.3, "ufnosc": 0.4, "gadatliwosc": 0.1, "humor": 0.3, "honor": 0.9, "lek": 0.1},
    "description": "Krasnoludzki wojownik z Przystani, który przysiągł zemstę za kopalnię. Mówi mało, bije dużo.",
    "role": "fighter",
    "tier": 1
   },
   {
    "name": "Siostra Mira",
+   "cechy": {"drazliwosc": 0.2, "lubi_docinki": 0.6, "duma": 0.3, "chciwosc": 0.1, "ufnosc": 0.8, "gadatliwosc": 0.6, "humor": 0.8, "honor": 0.8, "lek": 0.2},
    "description": "Młoda kapłanka Światła, uparta i wesoła. Leczy wszystkich, nawet goblinów.",
    "role": "healer",
    "tier": 2
   },
   {
    "name": "Elira Cieniokrąg",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.4, "duma": 0.7, "chciwosc": 0.3, "ufnosc": 0.4, "gadatliwosc": 0.4, "humor": 0.4, "honor": 0.6, "lek": 0.3},
    "description": "Elfia czarodziejka, która przyszła do doliny badać smoka, a została, bo nikt inny nie umie rzucać ognia.",
    "role": "mage",
    "tier": 2
   },
   {
    "name": "Sir Aldric Smokobójca",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.4, "duma": 0.95, "chciwosc": 0.7, "ufnosc": 0.5, "gadatliwosc": 0.7, "humor": 0.5, "honor": 0.6, "lek": 0.1},
    "description": "Rycerz, który zabił już jednego smoka i nie da nikomu o tym zapomnieć. Żąda żołdu, wina i pierwszego ciosu.",
    "role": "fighter",
    "tier": 3,

@@ -154,6 +154,9 @@ type player struct {
 	// following names the person of a town the hero shadows.
 	following string
 	updates   chan struct{}
+	// relations are what each character, by name, thinks of the hero and
+	// which of the hero's deeds they know (v28).
+	relations map[string]*relation
 }
 
 // talk is a hero's conversation with one shopkeeper.

@@ -243,6 +243,7 @@
    "name": "Magazyn Kwatermistrza",
    "kind": "armory",
    "keeper": "Kwatermistrz Vey",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.4, "duma": 0.5, "chciwosc": 0.8, "ufnosc": 0.3, "gadatliwosc": 0.3, "humor": 0.4, "honor": 0.5, "lek": 0.6},
    "persona": "Vey był kwatermistrzem stacji Erebus i wciąż trzyma klucze do magazynu. Jest rzeczowy, zmęczony i cyniczny, a sprzęt wydaje wyłącznie za kredyty, bo zamierza kupić sobie miejsce na pierwszym promie ratunkowym. Szanuje ludzi, którzy wiedzą, czego chcą.",
    "greeting": "Stan magazynu jest, jaki jest. Mów, czego potrzebujesz, i pokaż, czym płacisz."
   },
@@ -250,6 +251,7 @@
    "name": "Punkt Sanitarny",
    "kind": "alchemist",
    "keeper": "Sanitariuszka Mira",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.2, "duma": 0.5, "chciwosc": 0.2, "ufnosc": 0.6, "gadatliwosc": 0.4, "humor": 0.4, "honor": 0.8, "lek": 0.3},
    "persona": "Mira była pielęgniarką pokładową, a teraz prowadzi jedyny punkt medyczny ocalałych. Jest ciepła, ale stanowcza, i każdą dawkę leku zapisuje w zeszycie. Nie znosi brawury.",
    "greeting": "Usiądź, zaraz cię obejrzę. A jeśli {przyszedłeś|przyszłaś} po zapasy, mów ile, bo muszę to zapisać."
   },
@@ -257,6 +259,7 @@
    "name": "Pracownia Zera",
    "kind": "magic",
    "keeper": "Zero",
+   "cechy": {"drazliwosc": 0.6, "lubi_docinki": 0.6, "duma": 0.6, "chciwosc": 0.5, "ufnosc": 0.1, "gadatliwosc": 0.4, "humor": 0.7, "honor": 0.4, "lek": 0.8},
    "persona": "Zero to haker, który jako jedyny rozumie, co dzieje się w sieci stacji. Jest paranoiczny, sarkastyczny i mówi półgłosem, jakby ktoś podsłuchiwał. Sprzedaje programy i implanty, a ludzi ocenia po tym, czy zadają mądre pytania.",
    "greeting": "Zamknij drzwi. Stacja słucha. Programy czy implanty?"
   }
@@ -264,24 +267,28 @@
  "companions": [
   {
    "name": "Sierżant Okoye",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.2, "duma": 0.6, "chciwosc": 0.6, "ufnosc": 0.4, "gadatliwosc": 0.2, "humor": 0.2, "honor": 0.8, "lek": 0.2},
    "description": "Ostatnia z ochrony stacji, która nie została zainfekowana. Słucha rozkazów, jeśli płacisz.",
    "role": "fighter",
    "tier": 2
   },
   {
    "name": "Medyk Tarn",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.2, "duma": 0.3, "chciwosc": 0.3, "ufnosc": 0.5, "gadatliwosc": 0.4, "humor": 0.3, "honor": 0.6, "lek": 0.8},
    "description": "Pokładowy lekarz z drżącymi rękami i działającą apteczką.",
    "role": "healer",
    "tier": 2
   },
   {
    "name": "Pixel",
+   "cechy": {"drazliwosc": 0.8, "lubi_docinki": 0.6, "duma": 0.7, "chciwosc": 0.3, "ufnosc": 0.3, "gadatliwosc": 0.6, "humor": 0.6, "honor": 0.4, "lek": 0.3},
    "description": "Nastoletnia hakerka, która przeciąża drony jednym poleceniem. Nie znosi, gdy mówi się jej, co ma robić.",
    "role": "mage",
    "tier": 1
   },
   {
    "name": "Jednostka ARES-9",
+   "cechy": {"drazliwosc": 0.1, "lubi_docinki": 0, "duma": 0.2, "chciwosc": 0.7, "ufnosc": 0.5, "gadatliwosc": 0.2, "humor": 0, "honor": 0.7, "lek": 0},
    "description": "Bojowy android ochrony z własnym kontraktem. Wymaga dziennej opłaty za energię i amunicję; bez niej wraca do doku.",
    "role": "mage",
    "tier": 3,

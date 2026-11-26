@@ -35,6 +35,54 @@ func worlds(t *testing.T) []Spec {
 	return fighting
 }
 
+// Every character of the presets has a full profile of traits, and every
+// preset with a currency of its own lists its forms.
+func TestPresetsHaveTraitsAndCurrencyForms(t *testing.T) {
+	check := func(world, who string, traits Traits) {
+		if len(traits) != len(TraitNames) {
+			t.Errorf("%s: %s has %d traits, want %d", world, who, len(traits), len(TraitNames))
+		}
+
+		for name, value := range traits {
+			if value < 0 || value > 1 || !slicesContains(TraitNames, name) {
+				t.Errorf("%s: %s has trait %s = %v", world, who, name, value)
+			}
+		}
+	}
+
+	for _, spec := range presets(t) {
+		for _, shop := range spec.Shops {
+			check(spec.Name, shop.Keeper, shop.Traits)
+		}
+
+		for _, mate := range spec.Companions {
+			check(spec.Name, mate.Name, mate.Traits)
+		}
+
+		for _, person := range spec.People {
+			check(spec.Name, person.Name, person.Traits)
+		}
+
+		if len(spec.Shops)+len(spec.Companions) > 0 && len(spec.CurrencyForms) != 4 {
+			t.Errorf("%s: currency forms %q", spec.Name, spec.CurrencyForms)
+		}
+	}
+
+	if (Traits{}).Of(TraitPride) != NeutralTrait || (Traits{TraitPride: 2}).Of(TraitPride) != 1 {
+		t.Error("traits are not neutral by default or not clamped")
+	}
+}
+
+func slicesContains(list []string, word string) bool {
+	for _, item := range list {
+		if item == word {
+			return true
+		}
+	}
+
+	return false
+}
+
 func TestPresetsBuildPlayableWorlds(t *testing.T) {
 	for _, spec := range worlds(t) {
 		built, err := Build(spec)

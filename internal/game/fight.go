@@ -198,6 +198,7 @@ func (r *Realm) flee(runner *player) {
 	}
 
 	r.tellFight(current, runner.label()+" ucieka z walki.")
+	r.witness(runner, EventFled, KnownSeen, partyNames(runner)...)
 	current.stopTimer()
 	r.cure(runner)
 	r.leaveFight(current, runner)
@@ -843,6 +844,10 @@ func (r *Realm) victory(current *fight) {
 	r.tellFight(current, fmt.Sprintf("Zwycięstwo! Łup na głowę: %d %s, doświadczenie: %d.", share, r.world.Currency, xp))
 
 	for _, name := range current.members {
+		// Companions saw the fight; the keepers of a settlement close by
+		// see what is left of the monsters.
+		r.witness(r.players[name], EventFightWon, KnownSeen, partyNames(r.players[name])...)
+		r.witness(r.players[name], EventCleared, KnownTraces, r.townKeepers(current.pos)...)
 		r.players[name].gold += share
 		r.cure(r.players[name])
 		r.forget(r.players[name])

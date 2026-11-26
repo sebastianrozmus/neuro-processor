@@ -234,6 +234,19 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 		intent = Intent{Action: ActionChat, Persuasion: -2}
 	}
 
+	// A character takes what the player says by their personality (v28):
+	// it moves what they think of the player, their prices, and whether
+	// they deal at all.
+	var turn personalTurn
+	if r.format == FormatV28 {
+		early := Fold(text)
+		turn = r.personal(customer, session, intent, early, threatening(early), rude(early) || stung)
+
+		if turn.refused && (intent.Action == ActionOffer || intent.Action == ActionAccept || intent.Action == ActionSell || intent.Action == ActionAsk) {
+			intent = Intent{Action: ActionChat, Persuasion: intent.Persuasion}
+		}
+	}
+
 	decision := session.Apply(intent)
 	town := r.townOf(customer)
 
@@ -259,6 +272,17 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 	// occasion to recommend wares.
 	if _, quiet := aside(text); decision.Outcome == OutcomeChat && (quiet || threat || insult) {
 		decision.Aside = true
+	}
+
+	// The personality has the last word on the mood, and tells the model
+	// what the character feels and knows.
+	if turn.stance != stanceNone {
+		decision.Mood = moodOf(turn.stance, decision.Mood)
+	}
+
+	decision.Feeling = turn.feeling
+	if decision.Outcome == OutcomeSold && (decision.Offer == 0 || decision.Offer >= decision.Price) {
+		r.witness(customer, EventGenerous, KnownSeen, r.keeperName(customer.shop))
 	}
 
 	switch decision.Outcome {
@@ -340,7 +364,13 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 		}
 	}
 
+	// A threat that frightened or a gibe that amused is told by the
+	// personality, not by the stock answer to it.
+	personal := turn.stance == stanceAfraid || turn.stance == stanceAmused
+
 	switch {
+	case personal && (threat || insult):
+		request.Hint = "Gracz " + map[bool]string{true: "ci grozi", false: "ci docina"}[threat] + ". " + request.Hint
 	case threat && decision.Outcome == OutcomeChat:
 		request.Hint = "Gracz ci grozi. Nie dajesz się zastraszyć: odpowiedz twardo, z gniewem albo z kpiną, i niczego mu nie dajesz ani nie sprzedajesz. " + request.Hint
 	case insult && (decision.Outcome == OutcomeChat || decision.Outcome == OutcomeFarewell):

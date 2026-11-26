@@ -187,6 +187,7 @@
  "people": [
   {
    "name": "Halina Sowa",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.1, "duma": 0.6, "chciwosc": 0.2, "ufnosc": 0.3, "gadatliwosc": 0.2, "humor": 0.2, "honor": 0.7, "lek": 0.6},
    "description": "Kobieta po pięćdziesiątce, w płaszczu zapiętym pod szyję, z torebką na kolanach. Mówi cicho i nie płacze, choć widać, że chce.",
    "room": "Rynek",
    "talk": "Mój mąż wraca po północy i pachnie jeziorem. Nie chcę domysłów, chcę wiedzieć.",
@@ -200,6 +201,7 @@
   },
   {
    "name": "Marek Sowa",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.2, "duma": 0.4, "chciwosc": 0.4, "ufnosc": 0.2, "gadatliwosc": 0.3, "humor": 0.3, "honor": 0.3, "lek": 0.7},
    "description": "Kelner z przedziałkiem i uśmiechem do klientów, który gaśnie, gdy nikt nie patrzy. Odpowiada wymijająco i patrzy na zegar.",
    "room": "Pod Sumem",
    "talk": "Ja tu pracuję, proszę. Ryba albo schabowy?",
@@ -218,6 +220,7 @@
   },
   {
    "name": "Basia",
+   "cechy": {"drazliwosc": 0.3, "lubi_docinki": 0.6, "duma": 0.3, "chciwosc": 0.5, "ufnosc": 0.6, "gadatliwosc": 0.9, "humor": 0.6, "honor": 0.4, "lek": 0.3},
    "description": "Kelnerka z kokiem i długopisem za uchem. Wie wszystko o wszystkich i mówi, jakby to były ceny z karty.",
    "room": "Pod Sumem",
    "talk": "Kawa, herbata? Szef nie lubi, jak się gada przy stolikach.",
@@ -241,6 +244,7 @@
   },
   {
    "name": "Zenon Kruk",
+   "cechy": {"drazliwosc": 0.7, "lubi_docinki": 0.2, "duma": 0.5, "chciwosc": 0.4, "ufnosc": 0.1, "gadatliwosc": 0.1, "humor": 0.2, "honor": 0.6, "lek": 0.3},
    "description": "Grabarz w gumowcach, małomówny, z rękami jak łopaty. Nie lubi obcych i nie lubi pytań.",
    "room": "Cmentarz",
    "talk": "Groby kopię, nie plotki.",
@@ -264,6 +268,7 @@
   },
   {
    "name": "Rysiek",
+   "cechy": {"drazliwosc": 0.3, "lubi_docinki": 0.5, "duma": 0.4, "chciwosc": 0.4, "ufnosc": 0.6, "gadatliwosc": 0.8, "humor": 0.6, "honor": 0.5, "lek": 0.3},
    "description": "Technik Kanału 7 w polarze, z lutownicą w kieszeni. Gada chętnie, byle o sprzęcie.",
    "room": "Kanał 7",
    "talk": "Nośna szumi, bo antena jest z 1987. Reszta to nie moja działka.",
@@ -287,6 +292,7 @@
   },
   {
    "name": "Iwona Malec",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.3, "duma": 0.8, "chciwosc": 0.4, "ufnosc": 0.2, "gadatliwosc": 0.2, "humor": 0.3, "honor": 0.4, "lek": 0.4},
    "description": "Prezenterka Kanału 7 z lat, kiedy stacja miała widzów. Chłodna, uprzejma, z zapachem papierosów i jeziora.",
    "room": "Kanał 7",
    "talk": "Wywiadów nie udzielam. Zwłaszcza ludziom, którzy nie są z telewizji.",

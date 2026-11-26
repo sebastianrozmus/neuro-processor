@@ -168,6 +168,41 @@ type CompanionSpec struct {
 	Tier        int       `json:"tier"`
 	Legend      bool      `json:"legend,omitempty"`
 	Sentences   Sentences `json:"zdania,omitempty"`
+	Traits      Traits    `json:"cechy,omitempty"`
+}
+
+// Traits is a character's personality, each trait from 0 to 1; a trait
+// left out is neutral (NeutralTrait). It decides how the character takes
+// what the player says and does (v28).
+type Traits map[string]float64
+
+// The traits a character may have.
+const (
+	TraitIrritable = "drazliwosc"   // takes offence easily
+	TraitBanter    = "lubi_docinki" // takes a gibe as a game
+	TraitPride     = "duma"
+	TraitGreed     = "chciwosc"
+	TraitTrusting  = "ufnosc"
+	TraitTalkative = "gadatliwosc"
+	TraitHumor     = "humor"
+	TraitHonor     = "honor"
+	TraitFear      = "lek"
+)
+
+// TraitNames are every trait, in the order they are listed.
+var TraitNames = []string{TraitIrritable, TraitBanter, TraitPride, TraitGreed, TraitTrusting, TraitTalkative, TraitHumor, TraitHonor, TraitFear}
+
+// NeutralTrait is the value of a trait a character has no word on.
+const NeutralTrait = 0.5
+
+// Of is a trait's value, neutral when unknown, clamped to 0..1.
+func (t Traits) Of(name string) float64 {
+	value, ok := t[name]
+	if !ok {
+		return NeutralTrait
+	}
+
+	return min(max(value, 0), 1)
 }
 
 // Sentences is how long a character talks: at least and at most so many
@@ -218,6 +253,8 @@ type ShopSpec struct {
 	Greeting string   `json:"greeting"`
 	// Sentences is how long the keeper talks (v28); empty means the default.
 	Sentences Sentences `json:"zdania,omitempty"`
+	// Traits is the keeper's personality (v28).
+	Traits Traits `json:"cechy,omitempty"`
 }
 
 // OriginSpec is the record of a world's generation.
