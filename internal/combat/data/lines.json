@@ -1,53 +1,112 @@
 {
   "cios": [
-    "{kto} {tnie|tnie|tnie|tną} {kogo:B}: {ile} zdrowia mniej.",
+    "{kto} {uderza|uderza|uderza|uderzają} z rozmachem: {kogo} traci {ile} zdrowia.",
+    "{kto} {tnie|tnie|tnie|tną} szybko i celnie, a {kogo} traci {ile} zdrowia.",
     "Cios {kto:D} dosięga celu: {kogo} traci {ile} zdrowia.",
     "{kto} {trafia|trafia|trafia|trafiają} {kogo:B} za {ile} zdrowia.",
-    "{kto} {uderza|uderza|uderza|uderzają} z rozmachem: {kogo} traci {ile} zdrowia."
+    "{kto} {wpada|wpada|wpada|wpadają} w zwarcie; {kogo} {>zostaje|zostaje|zostaje|zostają} {>ranny|ranna|ranne|ranni} na {ile} zdrowia.",
+    "Ostrze {kto:D} znajduje lukę: {ile} zdrowia mniej dla {kogo:D}.",
+    "{kto} nie {daje|daje|daje|dają} chwili wytchnienia: {kogo} traci {ile} zdrowia.",
+    "{kogo} nie {>zdąża|zdąża|zdąża|zdążają} z obroną i traci {ile} zdrowia od ciosu, który {kto} {wyprowadza|wyprowadza|wyprowadza|wyprowadzają}."
   ],
   "moc": [
-    "{kto} {ciska|ciska|ciska|ciskają} {czym:N} w {kogo:B}: {ile} zdrowia mniej.",
+    "{kto} {rzuca|rzuca|rzuca|rzucają}: {czym}. {kogo} traci {ile} zdrowia.",
     "{czym} spada na {kogo:B}, zabierając {ile} zdrowia.",
-    "{kto} {rzuca|rzuca|rzuca|rzucają}: {czym}. {kogo} traci {ile} zdrowia."
+    "{kto} {splata|splata|splata|splatają} moc: {czym}. {kogo} traci {ile} zdrowia.",
+    "Powietrze drży, gdy {kto} {uwalnia|uwalnia|uwalnia|uwalniają} moc ({czym}): {kogo} traci {ile} zdrowia.",
+    "{czym} rozbłyska w dłoniach {kto:D} i rani {kogo:B} na {ile} zdrowia.",
+    "{kogo} {>dostaje|dostaje|dostaje|dostają} pełną siłą: {czym}, {ile} zdrowia mniej.",
+    "{kto} {wypowiada|wypowiada|wypowiada|wypowiadają} słowa mocy; {czym} kosztuje {kogo:B} {ile} zdrowia.",
+    "Z rąk {kto:D} wylatuje {czym}, a {kogo} traci {ile} zdrowia."
   ],
   "pudlo": [
-    "{kto} {chybia|chybia|chybia|chybiają}: {kogo} {>uskakuje|uskakuje|uskakuje|uskakują} w ostatniej chwili.",
+    "{kto} {chybia|chybia|chybia|chybiają}, a {kogo} {>uskakuje|uskakuje|uskakuje|uskakują} w ostatniej chwili.",
     "Cios {kto:D} trafia w próżnię.",
-    "{kto} {atakuje|atakuje|atakuje|atakują} {kogo:B}, ale bez skutku."
+    "{kto} {atakuje|atakuje|atakuje|atakują}, ale {kogo} {>pozostaje|pozostaje|pozostaje|pozostają} {>nietknięty|nietknięta|nietknięte|nietknięci}.",
+    "{kogo} {>odbija|odbija|odbija|odbijają} cios, który {kto} {wyprowadza|wyprowadza|wyprowadza|wyprowadzają}.",
+    "{kto} {sięga|sięga|sięga|sięgają} po {kogo:B}, lecz bez skutku.",
+    "{kto} {pudłuje|pudłuje|pudłuje|pudłują}; {kogo} {>wychodzi|wychodzi|wychodzi|wychodzą} z tego bez szwanku.",
+    "Zamach, który {kto} {bierze|bierze|bierze|biorą}, nie dosięga celu.",
+    "{kogo} {>schodzi|schodzi|schodzi|schodzą} z linii ciosu i {kto} {trafia|trafia|trafia|trafiają} w pustkę."
   ],
   "rana": [
     "{kto} {dopada|dopada|dopada|dopadają} {kogo:B}: {ile} zdrowia mniej.",
     "{kto} {rani|rani|rani|ranią} {kogo:B} na {ile} zdrowia.",
     "{kogo} {>obrywa|obrywa|obrywa|obrywają} od {kto:D}: {ile} zdrowia.",
-    "{kogo} {>dostaje|dostaje|dostaje|dostają} cios: {ile} zdrowia mniej."
+    "{kogo} {>dostaje|dostaje|dostaje|dostają} cios: {ile} zdrowia mniej.",
+    "{kto} {rzuca|rzuca|rzuca|rzucają} się do ataku, a {kogo} traci {ile} zdrowia.",
+    "Atak, który {kto} {przypuszcza|przypuszcza|przypuszcza|przypuszczają}, kosztuje {kogo:B} {ile} zdrowia.",
+    "{kogo} {>zatacza|zatacza|zatacza|zataczają} się po ciosie: {ile} zdrowia mniej.",
+    "{kto} nie {odpuszcza|odpuszcza|odpuszcza|odpuszczają}; {kogo} {>krwawi|krwawi|krwawi|krwawią} i traci {ile} zdrowia."
   ],
   "upadek": [
     "{kogo} {>pada|pada|pada|padają} i już się nie {>podnosi|podnosi|podnosi|podnoszą}.",
     "{kogo} {>wali|wali|wali|walą} się na ziemię.",
-    "Koniec z {kogo:N}."
+    "Koniec z {kogo:N}.",
+    "{kogo} {>osuwa|osuwa|osuwa|osuwają} się bez życia.",
+    "Po {kogo:Ms} zostaje tylko cisza.",
+    "{kogo} {>nieruchomieje|nieruchomieje|nieruchomieje|nieruchomieją} na dobre.",
+    "{kogo} {>pada|pada|pada|padają} {>pokonany|pokonana|pokonane|pokonani}.",
+    "Ostatni cios kładzie {kogo:B} na ziemi."
   ],
   "status": [
     "{kogo}: {status}.",
-    "{status} dopada {kogo:B}."
+    "{status} dopada {kogo:B}.",
+    "{kogo} {>czuje|czuje|czuje|czują} to od razu: {status}.",
+    "Na {kogo:B} spada {status}.",
+    "{kogo} {>zostaje|zostaje|zostaje|zostają} {>naznaczony|naznaczona|naznaczone|naznaczeni}: {status}.",
+    "Teraz {kogo} {>ma|ma|ma|mają} kłopot: {status}.",
+    "Skutek nie każe na siebie czekać — {kogo}: {status}.",
+    "{kogo} nie {>zdoła|zdoła|zdoła|zdołają} się otrząsnąć: {status}."
   ],
   "zapowiedz": [
     "{kto} {bierze|bierze|bierze|biorą} zamach na {kogo:B} — w następnej turze uderzy z całej siły.",
-    "{kto} {nabiera|nabiera|nabiera|nabierają} sił, patrząc na {kogo:B}. Zaraz uderzy."
+    "{kto} {nabiera|nabiera|nabiera|nabierają} sił, patrząc na {kogo:B}. Zaraz uderzy.",
+    "{kto} {mierzy|mierzy|mierzy|mierzą} w: {kogo}. Następny cios będzie potężny.",
+    "{kto} {cofa|cofa|cofa|cofają} się o krok i {szykuje|szykuje|szykuje|szykują} straszliwy cios w: {kogo}.",
+    "Powietrze gęstnieje: {kto} {gromadzi|gromadzi|gromadzi|gromadzą} siłę na następną turę, a cel to {kogo}.",
+    "{kto} {unosi|unosi|unosi|unoszą} broń wysoko nad głowę — {kogo} ma jedną turę, by się osłonić.",
+    "Widać, co się święci: {kto} zaraz uderzy z całej siły w: {kogo}.",
+    "{kto} {zapiera|zapiera|zapiera|zapierają} się nogami i {szykuje|szykuje|szykuje|szykują} cios dla: {kogo}."
   ],
   "kapitulacja": [
     "{kto} {rzuca|rzuca|rzuca|rzucają} broń i {prosi|prosi|prosi|proszą} o litość.",
-    "{kto} {pada|pada|pada|padają} na kolana i {błaga|błaga|błaga|błagają} o życie."
+    "{kto} {pada|pada|pada|padają} na kolana i {błaga|błaga|błaga|błagają} o życie.",
+    "{kto} {unosi|unosi|unosi|unoszą} ręce: {poddaje|poddaje|poddaje|poddają} się.",
+    "{kto} {odrzuca|odrzuca|odrzuca|odrzucają} oręż i {cofa|cofa|cofa|cofają} się, prosząc o darowanie życia.",
+    "{kto} {skomle|skomle|skomle|skomlą} o litość, {złamany|złamana|złamane|złamani}.",
+    "{kto} nie {chce|chce|chce|chcą} już walczyć i {czeka|czeka|czeka|czekają} na wyrok.",
+    "Broń wypada z rąk: {kto} {jest|jest|jest|są} {pokonany|pokonana|pokonane|pokonani} i {prosi|prosi|prosi|proszą} o łaskę.",
+    "{kto} {kuli|kuli|kuli|kulą} się na ziemi i {błaga|błaga|błaga|błagają} o oszczędzenie."
   ],
   "ucieczka_wroga": [
     "{kto} {ucieka|ucieka|ucieka|uciekają} w popłochu.",
-    "{kto} {rzuca|rzuca|rzuca|rzucają} się do ucieczki."
+    "{kto} {rzuca|rzuca|rzuca|rzucają} się do ucieczki.",
+    "{kto} {odwraca|odwraca|odwraca|odwracają} się i {pierzcha|pierzcha|pierzcha|pierzchają}.",
+    "{kto} nie {wytrzymuje|wytrzymuje|wytrzymuje|wytrzymują} i {znika|znika|znika|znikają} w mroku.",
+    "{kto} {umyka|umyka|umyka|umykają}, ile sił w nogach.",
+    "{złamany|złamana|złamane|złamani} strachem, {kto} {zmyka|zmyka|zmyka|zmykają} z pola walki.",
+    "{kto} {porzuca|porzuca|porzuca|porzucają} walkę i {ucieka|ucieka|ucieka|uciekają}.",
+    "Już po odwadze: {kto} {wieje|wieje|wieje|wieją}, gdzie pieprz rośnie."
   ],
   "oszczedzenie": [
     "{kto} {oszczędza|oszczędza|oszczędza|oszczędzają} {kogo:B}.",
-    "{kto} {puszcza|puszcza|puszcza|puszczają} {kogo:B} wolno."
+    "{kto} {puszcza|puszcza|puszcza|puszczają} {kogo:B} wolno.",
+    "{kto} {opuszcza|opuszcza|opuszcza|opuszczają} broń: {kogo} może odejść.",
+    "{kto} {darowuje|darowuje|darowuje|darowują} życie, a {kogo} {>odchodzi|odchodzi|odchodzi|odchodzą} chwiejnym krokiem.",
+    "Litość zwycięża: {kto} {pozwala|pozwala|pozwala|pozwalają} odejść, a {kogo} {>znika|znika|znika|znikają}.",
+    "{kto} {kiwa|kiwa|kiwa|kiwają} głową; {kogo} {>ucieka|ucieka|ucieka|uciekają}, {>wdzięczny|wdzięczna|wdzięczne|wdzięczni} za życie.",
+    "{kogo} {>dostaje|dostaje|dostaje|dostają} drugą szansę, bo {kto} {okazuje|okazuje|okazuje|okazują} łaskę.",
+    "{kto} nie {podnosi|podnosi|podnosi|podnoszą} ręki na bezbronnego: {kogo} {>jest|jest|jest|są} {>wolny|wolna|wolne|wolni}."
   ],
   "dobicie": [
     "{kto} {dobija|dobija|dobija|dobijają} {kogo:B}.",
-    "{kto} nie {zna|zna|zna|znają} litości: {kogo} już nie wstanie."
+    "{kto} nie {zna|zna|zna|znają} litości: {kogo} już nie wstanie.",
+    "{kto} {kończy|kończy|kończy|kończą} sprawę jednym ciosem; {kogo} nie {>żyje|żyje|żyje|żyją}.",
+    "Prośby na nic: {kto} {zadaje|zadaje|zadaje|zadają} ostatni cios, a {kogo} {>milknie|milknie|milknie|milkną}.",
+    "{kto} {odwraca|odwraca|odwraca|odwracają} wzrok dopiero po wszystkim; {kogo} {>leży|leży|leży|leżą} bez ruchu.",
+    "Bez słowa {kto} {dobija|dobija|dobija|dobijają} pokonanego: {kogo}.",
+    "{kogo} {>błaga|błaga|błaga|błagają} na próżno — {kto} {zadaje|zadaje|zadaje|zadają} cios.",
+    "{kto} {zostawia|zostawia|zostawia|zostawiają} za sobą tylko ciało: {kogo} nie {>dostaje|dostaje|dostaje|dostają} litości."
   ]
 }

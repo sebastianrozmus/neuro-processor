@@ -533,7 +533,7 @@ func (r *resolver) hit(who, foe *Unit, damage int, account Event, element string
 		return
 	}
 
-	damage, extra := r.modify(who, foe, damage, element)
+	damage, extra, combo := r.modify(who, foe, damage, element)
 
 	switch {
 	case foe.Shape == "spirit" && blow && !r.s.Features.Elements:
@@ -549,7 +549,7 @@ func (r *resolver) hit(who, foe *Unit, damage int, account Event, element string
 
 	account.Kind, account.Actor, account.Target = EvHit, who.Ref.Name, foe.Ref.Name
 	account.ActorID, account.TargetID, account.Amount = who.ID, foe.ID, damage
-	account.Element, account.Note = element, note+extra
+	account.Element, account.Note, account.Combo = element, note+extra, combo
 	r.emit(account)
 	r.shaken(foe, damage)
 
@@ -997,7 +997,7 @@ func (r *resolver) maul(foe, struck *Unit, share int, heavy bool) {
 		element = Physical
 	}
 
-	damage, extra := r.modify(foe, struck, damage, element)
+	damage, extra, combo := r.modify(foe, struck, damage, element)
 	damage = max(1, damage)
 	struck.HP -= damage
 
@@ -1010,7 +1010,7 @@ func (r *resolver) maul(foe, struck *Unit, share int, heavy bool) {
 		}
 	}
 
-	r.emit(Event{Kind: EvMaul, Actor: foe.Ref.Name, Target: struck.Ref.Name, ActorID: foe.ID, TargetID: struck.ID, Amount: damage, Note: extra + note, Element: element})
+	r.emit(Event{Kind: EvMaul, Actor: foe.Ref.Name, Target: struck.Ref.Name, ActorID: foe.ID, TargetID: struck.ID, Amount: damage, Note: extra + note, Element: element, Combo: combo})
 
 	if struck.HP <= 0 {
 		r.down(struck)
@@ -1173,7 +1173,7 @@ func (r *resolver) rooted(u *Unit) bool {
 // modify is what stances, elements, terrain and combinations do to a
 // blow, with the words it adds to the account. With every feature off it
 // changes nothing and draws no dice.
-func (r *resolver) modify(attacker, target *Unit, damage int, element string) (int, string) {
+func (r *resolver) modify(attacker, target *Unit, damage int, element string) (int, string, string) {
 	s := r.s
 	note := ""
 
@@ -1194,7 +1194,7 @@ func (r *resolver) modify(attacker, target *Unit, damage int, element string) (i
 	}
 
 	if !s.Features.Elements || s.Elements == nil {
-		return damage, note
+		return damage, note, ""
 	}
 
 	elements := s.Elements
@@ -1214,7 +1214,11 @@ func (r *resolver) modify(attacker, target *Unit, damage int, element string) (i
 		note = " — odporny na " + accusative(spec, element)
 	}
 
+	combined := ""
+
 	if combo, ok := elements.Combo(target, element); ok && s.Features.Statuses {
+		combined = combo.Text
+
 		if combo.Factor > 0 {
 			factor *= combo.Factor
 		}
@@ -1232,7 +1236,7 @@ func (r *resolver) modify(attacker, target *Unit, damage int, element string) (i
 		}
 	}
 
-	return int(math.Round(float64(damage) * factor)), note
+	return int(math.Round(float64(damage) * factor)), note, combined
 }
 
 func accusative(spec ElementSpec, id string) string {

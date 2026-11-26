@@ -65,3 +65,70 @@ func TestBankCoversTheMomentsAndFallsBack(t *testing.T) {
 		}
 	}
 }
+
+func TestBankNeverRepeatsInAFight(t *testing.T) {
+	bank := DefaultBank()
+	used := map[string]bool{}
+	hero, rat := Ref{Name: "Ala", Gender: Feminine}, Ref{Name: "Szczur"}
+	seen := map[string]bool{}
+
+	// Names without forms: every nominative variant once before any again.
+	fitting := 0
+	for _, template := range bank["cios"] {
+		if _, err := Fill(template, MomentOf(Event{Kind: EvHit, Amount: 1}, hero, rat)); err == nil {
+			fitting++
+		}
+	}
+
+	for blow := range fitting {
+		line := bank.Line(Moment{Actor: hero, Target: rat, Amount: 3, Used: used, Event: Event{Kind: EvHit, Amount: 3, ActorID: blow}})
+		shape := strings.ReplaceAll(line, "3", "")
+		if seen[shape] {
+			t.Fatalf("blow %d repeats %q", blow, line)
+		}
+
+		seen[shape] = true
+	}
+
+	if fitting < 4 {
+		t.Errorf("only %d variants of a blow fit names without forms", fitting)
+	}
+
+	// Past them all, the bank starts over instead of failing.
+	if line := bank.Line(Moment{Actor: hero, Target: rat, Amount: 3, Used: used, Event: Event{Kind: EvHit, Amount: 3}}); strings.Contains(line, "atakuje:") {
+		t.Errorf("fell back to the rules: %q", line)
+	}
+
+	for key, variants := range bank {
+		if len(variants) < 8 {
+			t.Errorf("%s: %d variants, want 8", key, len(variants))
+		}
+	}
+}
+
+func TestMomentTriggers(t *testing.T) {
+	events := []Event{
+		{Kind: EvHit, ActorID: 1, Amount: 4},
+		{Kind: EvKnockedOut, TargetID: 2},
+		{Kind: EvHit, ActorID: 1, Crit: true},
+		{Kind: EvFalls, TargetID: 10},
+		{Kind: EvSurrender, ActorID: 11},
+	}
+
+	elite := func(id int) bool { return id == 10 }
+	if index, kind, ok := Trigger(events, elite); !ok || index != 4 || kind != MomentSurrender {
+		t.Errorf("trigger %d %v %v", index, kind, ok)
+	}
+
+	if index, kind, _ := Trigger(events[:4], elite); index != 3 || kind != MomentFall {
+		t.Errorf("boss fall: %d %v", index, kind)
+	}
+
+	if _, _, ok := Trigger(events[:1], elite); ok {
+		t.Error("a plain blow is a moment")
+	}
+
+	if _, err := (Small{}).Line(context.Background(), Moment{}); err != ErrUnavailable {
+		t.Error("the small model answers")
+	}
+}

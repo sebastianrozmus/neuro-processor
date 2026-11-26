@@ -164,9 +164,10 @@ func MomentOf(event Event, actor, target Ref) Moment {
 	return Moment{Actor: actor, Target: target, Amount: event.Amount, Status: event.Status, Element: event.Element, Event: event}
 }
 
-// Line picks a variant of the moment's kind, the same for the same moment
-// and different from moment to moment, skipping those the names have no
-// forms for; with none that fits, the rules' own line.
+// Line picks a variant of the moment's kind, the same for the same moment,
+// never one the fight already used (Moment.Used) while another fits,
+// skipping those the names have no forms for; with none that fits, the
+// rules' own line.
 func (b Bank) Line(moment Moment) string {
 	variants := b[momentKey(moment.Event)]
 	if len(variants) == 0 {
@@ -174,25 +175,36 @@ func (b Bank) Line(moment Moment) string {
 	}
 
 	hash := fnv.New32a()
-	fmt.Fprintf(hash, "%s|%s|%d|%d|%d", moment.Actor.Name, moment.Target.Name, moment.Amount, moment.Event.Kind, len(moment.Recent))
+	fmt.Fprintf(hash, "%s|%s|%d|%d|%d", moment.Actor.Name, moment.Target.Name, moment.Amount, moment.Event.Kind, len(moment.Used))
 	first := int(hash.Sum32() % uint32(len(variants)))
 
-	for offset := range variants {
-		line, err := Fill(variants[(first+offset)%len(variants)], moment)
-		if err == nil && !recent(line, moment.Recent) {
+	// A variant used in this fight waits until every other that fits
+	// was used too.
+	for _, fresh := range []bool{true, false} {
+		for offset := range variants {
+			template := variants[(first+offset)%len(variants)]
+			if fresh && moment.Used[template] {
+				continue
+			}
+
+			line, err := Fill(template, moment)
+			if err != nil {
+				continue
+			}
+
+			if moment.Used != nil {
+				if !fresh {
+					for _, other := range variants {
+						delete(moment.Used, other)
+					}
+				}
+
+				moment.Used[template] = true
+			}
+
 			return line
 		}
 	}
 
 	return moment.Event.Text()
-}
-
-func recent(line string, lines []string) bool {
-	for _, said := range lines {
-		if said == line {
-			return true
-		}
-	}
-
-	return false
 }

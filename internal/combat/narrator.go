@@ -1,6 +1,9 @@
 package combat
 
-import "context"
+import (
+	"context"
+	"errors"
+)
 
 // MomentKind is what kind of moment of a fight is to be told.
 type MomentKind int
@@ -31,6 +34,8 @@ type Moment struct {
 	Temper  string
 	Style   string
 	Recent  []string
+	// Used are the templates the fight already used; Line adds to it.
+	Used map[string]bool
 	// Event is the rules' account of the moment.
 	Event Event
 }
@@ -54,4 +59,66 @@ func (t Templates) Line(_ context.Context, moment Moment) (string, error) {
 	}
 
 	return t.Bank.Line(moment), nil
+}
+
+// ErrUnavailable is what a narrator without a model behind it answers.
+var ErrUnavailable = errors.New("narrator walki niedostępny")
+
+// Small is the small model of §6b (llama-server or wllama): not trained
+// yet, so it is always unavailable and the templates speak.
+type Small struct{}
+
+// Line is never there yet.
+func (Small) Line(context.Context, Moment) (string, error) {
+	return "", ErrUnavailable
+}
+
+// momentRank is how much each moment deserves a line of its own (§6a):
+// the lower, the more.
+var momentRank = map[MomentKind]int{
+	MomentSurrender: 1, MomentRout: 2, MomentFall: 3, MomentCombo: 4, MomentCrit: 5, MomentAnnounce: 6, MomentKnockedOut: 7,
+}
+
+// MomentFor is the moment of character an event is, if it is one: a plea
+// for mercy and its answer, a rout, a boss or elite falling, a combination
+// of elements, a critical hit, a boss's announced blow, a companion down.
+// Plain blows are routine and go to the templates.
+func MomentFor(event Event, elite bool) (MomentKind, bool) {
+	switch {
+	case event.Kind == EvSurrender || event.Kind == EvSpare || event.Kind == EvExecute:
+		return MomentSurrender, true
+	case event.Kind == EvRout:
+		return MomentRout, true
+	case event.Kind == EvFalls && elite:
+		return MomentFall, true
+	case (event.Kind == EvHit || event.Kind == EvMaul) && event.Combo != "":
+		return MomentCombo, true
+	case event.Kind == EvHit && event.Crit:
+		return MomentCrit, true
+	case event.Kind == EvAnnounce && elite:
+		return MomentAnnounce, true
+	case event.Kind == EvKnockedOut:
+		return MomentKnockedOut, true
+	}
+
+	return MomentLine, false
+}
+
+// Trigger is the event of a round most worth a line of its own, if any:
+// at most one a round goes to a model.
+func Trigger(events []Event, elite func(id int) bool) (int, MomentKind, bool) {
+	best, kind, rank := -1, MomentLine, 99
+
+	for index, event := range events {
+		id := event.ActorID
+		if event.Kind == EvFalls {
+			id = event.TargetID
+		}
+
+		if moment, ok := MomentFor(event, elite(id)); ok && momentRank[moment] < rank {
+			best, kind, rank = index, moment, momentRank[moment]
+		}
+	}
+
+	return best, kind, best >= 0
 }

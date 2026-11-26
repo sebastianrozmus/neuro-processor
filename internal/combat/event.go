@@ -113,7 +113,9 @@ type Event struct {
 	// Note is what follows the account: the trait that softened a blow,
 	// the venom, a weakness.
 	Note string
-	Deed Deed
+	// Combo names the combination of elements the hit was, if any.
+	Combo string
+	Deed  Deed
 	// Text overrides the account, for lines a world words itself (a
 	// status's own words).
 	Line string
