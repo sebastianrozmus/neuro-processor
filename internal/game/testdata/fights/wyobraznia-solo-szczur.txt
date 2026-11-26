@@ -1,0 +1,13 @@
+Szczur Polny atakuje: Ala traci 7 zdrowia.
+Ala atakuje: Szczur Polny traci 4 zdrowia.
+Szczur Polny atakuje: Ala traci 5 zdrowia.
+Ala atakuje: Szczur Polny traci 4 zdrowia.
+Szczur Polny atakuje: Ala traci 5 zdrowia.
+Ala atakuje: Szczur Polny traci 4 zdrowia.
+Szczur Polny atakuje: Ala traci 6 zdrowia.
+Szczur Polny atakuje: Ala traci 6 zdrowia.
+Ala atakuje: Szczur Polny traci 4 zdrowia.
+Szczur Polny atakuje: Ala traci 6 zdrowia.
+Szczur Polny atakuje: Ala traci 5 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 20/40

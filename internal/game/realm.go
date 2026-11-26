@@ -107,6 +107,10 @@ type Realm struct {
 	format Format
 	// director, when set, gives v28 lines their voice direction.
 	director speech.Director
+
+	// fightTap, when set, receives every rules' line of every fight as it
+	// is told, numbers and all: the golden fight logs record through it.
+	fightTap func(string)
 }
 
 type player struct {

@@ -922,26 +922,32 @@ func (r *Realm) armTimer(current *fight) {
 			return
 		}
 
-		now := current.queue[current.turn]
-		if now.unit != nil && now.unit.health() > 0 && len(r.foes(current.pos)) > 0 {
-			foe := r.foes(current.pos)[0]
-
-			if r.dnd() {
-				foe = r.nearestFoe(current, now.unit)
-				r.approach(current, now.unit, foe)
-			}
-
-			if r.dnd() && !r.adjacent(current, now.unit, foe) {
-				r.tellFight(current, "Czas na decyzję minął: "+now.unit.label()+" podchodzi.")
-			} else {
-				r.tellFight(current, "Czas na decyzję minął: "+now.unit.label()+" atakuje.")
-				r.strike(current, now.unit, foe)
-			}
-		}
-
-		r.next(current)
+		r.timeUp(current)
 		r.notify()
 	})
+}
+
+// timeUp ends a turn nobody decided on: the unit walks up to the nearest
+// monster on the board, strikes if it can, and the fight goes on.
+func (r *Realm) timeUp(current *fight) {
+	now := current.queue[current.turn]
+	if now.unit != nil && now.unit.health() > 0 && len(r.foes(current.pos)) > 0 {
+		foe := r.foes(current.pos)[0]
+
+		if r.dnd() {
+			foe = r.nearestFoe(current, now.unit)
+			r.approach(current, now.unit, foe)
+		}
+
+		if r.dnd() && !r.adjacent(current, now.unit, foe) {
+			r.tellFight(current, "Czas na decyzję minął: "+now.unit.label()+" podchodzi.")
+		} else {
+			r.tellFight(current, "Czas na decyzję minął: "+now.unit.label()+" atakuje.")
+			r.strike(current, now.unit, foe)
+		}
+	}
+
+	r.next(current)
 }
 
 func (r *Realm) roll(base int) int {
@@ -960,6 +966,10 @@ func (r *Realm) fightOf(member *player) *fight {
 // and shows it to the fighters without the numbers.
 func (r *Realm) tellFight(current *fight, text string) {
 	current.events = append(current.events, text)
+	if r.fightTap != nil {
+		r.fightTap(text)
+	}
+
 	text = r.plainNames(current, text)
 
 	for _, name := range current.members {

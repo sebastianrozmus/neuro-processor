@@ -1,0 +1,21 @@
+Szczur Polny 3 atakuje: Ala traci 6 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 7 zdrowia.
+Szczur Polny 2 atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Ala rzuca: Księga Fali.
+Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
+Szczur Polny 2 traci 6 zdrowia.
+Rzut obronny udany, Szczur Polny 3 traci 3 zdrowia.
+Szczur Polny 3 atakuje: Ala traci 10 zdrowia. Trafienie krytyczne!
+Szczur Polny 1 atakuje: Ala traci 6 zdrowia.
+Szczur Polny 2 atakuje: Ala. Pudło (k20: 6 przeciw KP 10).
+Ala rzuca: Księga Fali.
+Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
+Rzut obronny udany, Szczur Polny 2 traci 3 zdrowia.
+Szczur Polny 3 traci 6 zdrowia.
+Szczur Polny 3 atakuje: Ala traci 3 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 7 zdrowia.
+Szczur Polny 2 atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
+Ala atakuje: Szczur Polny 1. Pudło (k20: 3 przeciw KP 12).
+Szczur Polny 3 atakuje: Ala traci 4 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 20/40

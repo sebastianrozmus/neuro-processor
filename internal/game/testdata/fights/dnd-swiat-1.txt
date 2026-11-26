@@ -1,0 +1,47 @@
+Bagienny Szczur atakuje: Ala traci 6 zdrowia.
+Topielec zbliża się.
+Błędny Ognik atakuje: Ala. Pudło (k20: 5 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje (k20: 20, trafienie krytyczne!): Bagienny Szczur traci 4 zdrowia.
+Bagienny Szczur atakuje: Ala traci 6 zdrowia.
+Topielec zbliża się.
+Błędny Ognik atakuje: Ala. Pudło (k20: 6 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje (k20: 9): Bagienny Szczur traci 3 zdrowia.
+Bagienny Szczur atakuje: Ala traci 8 zdrowia.
+Topielec zbliża się.
+Błędny Ognik atakuje: Ala. Pudło (k20: 6 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje (k20: 17): Bagienny Szczur traci 3 zdrowia.
+Bagienny Szczur atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
+Bagienny Szczur atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Topielec atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Błędny Ognik atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje (k20: 19): Bagienny Szczur traci 4 zdrowia.
+Bagienny Szczur atakuje: Ala traci 4 zdrowia.
+Bagienny Szczur atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Topielec atakuje: Ala traci 5 zdrowia.
+Błędny Ognik atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje (k20: 20, trafienie krytyczne!): Bagienny Szczur traci 6 zdrowia.
+Bagienny Szczur pada.
+Topielec atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
+Błędny Ognik atakuje: Ala traci 3 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje: Błędny Ognik. Pudło (k20: 8 przeciw KP 12).
+Topielec atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Błędny Ognik atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje: Błędny Ognik. Pudło (k20: 6 przeciw KP 12).
+Topielec atakuje: Ala traci 11 zdrowia.
+Błędny Ognik atakuje: Ala traci 8 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje (k20: 11): Błędny Ognik traci 1 zdrowia (widmo).
+Topielec atakuje: Ala traci 4 zdrowia.
+Błędny Ognik atakuje: Ala traci 4 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje: Błędny Ognik. Pudło (k20: 3 przeciw KP 12).
+Topielec atakuje: Ala traci 7 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 32/64, Bogna Topór 30/30

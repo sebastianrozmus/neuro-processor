@@ -1,0 +1,27 @@
+Szef atakuje: Ala traci 12 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje: Szef. Pudło (k20: 8 przeciw KP 18).
+Szef atakuje: Ala traci 16 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje (k20: 18): Szef traci 2 zdrowia.
+Szef atakuje: Ala traci 13 zdrowia. Trafienie krytyczne!
+Bogna Topór podchodzi.
+Ala atakuje: Szef. Pudło (k20: 4 przeciw KP 18).
+Szef atakuje: Ala traci 19 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje (k20: 17): Szef traci 7 zdrowia.
+Szef atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje: Szef. Pudło (k20: 3 przeciw KP 18).
+Szef atakuje: Ala traci 11 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje: Szef. Pudło (k20: 3 przeciw KP 18).
+Szef atakuje: Ala traci 15 zdrowia.
+Bogna Topór podchodzi.
+Ala atakuje: Szef. Pudło (k20: 4 przeciw KP 18).
+Szef atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Bogna Topór podchodzi.
+Ala atakuje: Szef. Pudło (k20: 4 przeciw KP 18).
+Szef atakuje: Ala traci 14 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 47/94, Bogna Topór 30/30

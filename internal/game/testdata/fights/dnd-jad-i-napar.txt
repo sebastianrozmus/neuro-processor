@@ -1,0 +1,27 @@
+Okaz zbliża się.
+Ala atakuje: Okaz. Pudło (k20: 10 przeciw KP 14).
+Okaz atakuje: Ala traci 11 zdrowia. Jad działa!
+Ala atakuje: Okaz. Pudło (k20: 7 przeciw KP 14).
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia. Jad działa!
+Ala używa: Napar (+15 zdrowia). Jad przestaje działać.
+Okaz atakuje: Ala traci 10 zdrowia. Jad działa!
+Ala atakuje (k20: 20, trafienie krytyczne!): Okaz traci 4 zdrowia.
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala traci 11 zdrowia. Jad działa!
+Ala używa: Napar (+15 zdrowia). Jad przestaje działać.
+Okaz atakuje: Ala traci 6 zdrowia. Jad działa!
+Ala atakuje (k20: 16): Okaz traci 4 zdrowia.
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala traci 8 zdrowia. Jad działa!
+Ala atakuje: Okaz. Pudło (k20: 9 przeciw KP 14).
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
+Ala atakuje: Okaz. Pudło (k20: 4 przeciw KP 14).
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Ala atakuje (k20: 17): Okaz traci 3 zdrowia.
+Jad działa: Ala traci 2 zdrowia.
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 20/40
