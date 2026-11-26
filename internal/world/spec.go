@@ -249,6 +249,9 @@ type ItemSpec struct {
 	// Strength, when set, is the item's power instead of the one its tier
 	// gives: an artifact's, or one made by hand in the inspector.
 	Strength int `json:"strength,omitempty"`
+	// Element is what a weapon's blow or a spell is made of (run29), one
+	// of the world's elements; empty is plain.
+	Element string `json:"element,omitempty"`
 }
 
 // ShopSpec is a building found in every settlement, with its keeper.

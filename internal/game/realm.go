@@ -7,6 +7,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
@@ -118,6 +119,14 @@ type Realm struct {
 	seed        int64
 	fightSerial int
 	legacyRNG   bool
+
+	// combatFeatures are the features of run29 the fights play with and
+	// tactics whether monsters choose by the utility AI (SetCombat);
+	// elements and presets are the world's dictionaries, read once.
+	combatFeatures combat.Features
+	tactics        bool
+	elements       *combat.Elements
+	presets        combat.Presets
 }
 
 // SetLegacyCombatRNG makes fights roll the world's shared dice instead of

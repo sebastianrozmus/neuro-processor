@@ -121,26 +121,6 @@ func monsterDice(foe *monster) (count, sides, bonus int) {
 	return dice[0], dice[1], dice[2]
 }
 
-// attackRoll rolls a d20 against a class and reports whether it hits and
-// whether it is a critical hit.
-func (r *Realm) attackRoll(current *fight, bonus, class int) (hit, crit bool, roll int) {
-	roll = r.d(current, 20)
-
-	switch roll {
-	case 1:
-		return false, false, roll
-	case 20:
-		return true, true, roll
-	}
-
-	return roll+bonus >= class, false, roll
-}
-
-// save rolls a saving throw against a difficulty.
-func (r *Realm) save(current *fight, bonus, difficulty int) bool {
-	return r.d(current, 20)+bonus >= difficulty
-}
-
 // cellsOf is how far somebody walks in a turn.
 func (r *Realm) cellsOf(who any) int {
 	switch who := who.(type) {

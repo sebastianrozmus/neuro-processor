@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -245,6 +246,9 @@ func presetFoes(index int) func(*testing.T, *Realm, *player) world.Point {
 type goldenRun struct {
 	legacy bool
 	drain  int
+	// features and tactics play the fight with run29 switched on.
+	features combat.Features
+	tactics  bool
 }
 
 // playGolden plays one scripted fight and returns its log.
@@ -255,6 +259,7 @@ func playGolden(t *testing.T, script goldenFight, mode world.Mode, run goldenRun
 	realm.world.Mode = mode
 	realm.SetRoundTimeout(time.Hour)
 	realm.SetLegacyCombatRNG(run.legacy)
+	realm.SetCombat(run.features, run.tactics)
 
 	var log strings.Builder
 	realm.fightTap = func(line string) { log.WriteString(line + "\n") }
@@ -456,5 +461,28 @@ func TestFightSerialIsSaved(t *testing.T) {
 
 	if restored.fightSerial != 1 {
 		t.Errorf("fight serial after loading = %d", restored.fightSerial)
+	}
+}
+
+// TestRun29FightsThroughTheRealm plays the golden fights with every
+// feature of run29 and the utility AI on: each ends, and the new rules
+// show in the lines (announced blows, stances, statuses).
+func TestRun29FightsThroughTheRealm(t *testing.T) {
+	seen := map[string]bool{}
+
+	for _, mode := range []world.Mode{world.ModeImagination, world.ModeDnD} {
+		for _, script := range goldenFights() {
+			log := playGolden(t, script, mode, goldenRun{features: combat.All(), tactics: true})
+
+			for _, mark := range []string{"bierze zamach", "przyjmuje gardę", "rusza do natarcia", "Jad działa"} {
+				seen[mark] = seen[mark] || strings.Contains(log, mark)
+			}
+		}
+	}
+
+	for _, mark := range []string{"bierze zamach", "Jad działa"} {
+		if !seen[mark] {
+			t.Errorf("no fight showed %q: %v", mark, seen)
+		}
 	}
 }
