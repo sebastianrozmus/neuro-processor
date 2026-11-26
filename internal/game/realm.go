@@ -133,6 +133,11 @@ type Realm struct {
 	// narration is how fights are told and bank the templates it uses.
 	narration CombatNarration
 	bank      combat.Bank
+	// steps are the latest steps of fights, kept for the screens that act
+	// them out (§6c) while the features of run29 are on; stepSerial numbers
+	// them.
+	steps      []CombatStepView
+	stepSerial int
 }
 
 // SetLegacyCombatRNG makes fights roll the world's shared dice instead of

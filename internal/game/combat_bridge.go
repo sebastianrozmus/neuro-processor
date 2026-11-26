@@ -38,6 +38,9 @@ type snapshot struct {
 	units    map[int]unit
 	monsters map[int]*monster
 	ids      map[any]int
+	// before is how the fighters stood when the snapshot was taken, kept
+	// only for the screens that act the fight out.
+	before []combat.Fighter
 }
 
 // dictionaries are the world's elements and presets, read once.
@@ -101,6 +104,10 @@ func (r *Realm) snapshot(current *fight) *snapshot {
 	}
 
 	snap.state = state
+
+	if r.acted() {
+		snap.before = r.onScreen(snap)
+	}
 
 	return snap
 }
@@ -255,6 +262,15 @@ func (r *Realm) carryOver(current *fight, key any, out *combat.Unit) {
 // tellCombat tells the events of a fight's step, with the blows the
 // screens show, in the order they happened.
 func (r *Realm) tellCombat(current *fight, snap *snapshot, events []combat.Event) {
+	var lines []string
+	if r.acted() && len(events) > 0 {
+		// The step is kept before anything leaves the tile, with the
+		// fighters as the snapshot ended; the lines follow as they are told.
+		defer func(after []combat.Fighter) {
+			r.keepStep(current.pos, current.round, events, lines, snap.before, after)
+		}(r.onScreen(snap))
+	}
+
 	for _, event := range events {
 		foe := snap.monsters[event.TargetID]
 		foeID := -1
@@ -285,6 +301,8 @@ func (r *Realm) tellCombat(current *fight, snap *snapshot, events []combat.Event
 		}
 
 		if event.Kind == combat.EvHeroFalls {
+			lines = append(lines, event.Text())
+
 			if hero, ok := snap.units[event.TargetID].(*player); ok {
 				r.fall(current, hero)
 			}
@@ -292,7 +310,9 @@ func (r *Realm) tellCombat(current *fight, snap *snapshot, events []combat.Event
 			continue
 		}
 
-		r.tellFightShown(current, event.Text(), r.shown(current, snap, event))
+		shown := r.shown(current, snap, event)
+		lines = append(lines, r.plainNames(current, shown))
+		r.tellFightShown(current, event.Text(), shown)
 
 		switch event.Kind {
 		case combat.EvFalls:

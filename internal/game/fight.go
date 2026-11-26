@@ -191,14 +191,22 @@ func (r *Realm) flee(runner *player) {
 		}
 	}
 
+	// The screens act the flight out from how everybody stands before it.
+	var standing []combat.Fighter
+	if r.acted() {
+		standing = r.onScreen(r.snapshot(current))
+	}
+
 	// Nimble heroes slip away more often.
 	if r.dice(current).Intn(100) >= fleePercent+5*Modifier(runner.abilities[Dexterity]) {
+		r.keepDeed(current, current.pos, combat.Event{Kind: combat.EvFleeFailed, Actor: runner.label()}, standing)
 		r.tellFight(current, runner.label()+" próbuje uciec, bez skutku.")
 		r.next(current)
 
 		return
 	}
 
+	r.keepDeed(current, current.pos, combat.Event{Kind: combat.EvFled, Actor: runner.label()}, standing)
 	r.tellFight(current, runner.label()+" ucieka z walki.")
 	// Running from a companion knocked out is abandoning them too.
 	deed := combat.DeedFled

@@ -54,6 +54,17 @@ func (r *Realm) judge(hero *player, what string, spare bool) {
 		}
 	}
 
+	r.judgeAt(hero, chosen, spare)
+}
+
+// judgeAt spares or finishes the one at a position among those begging
+// for mercy on the hero's tile.
+func (r *Realm) judgeAt(hero *player, chosen int, spare bool) {
+	waiting := r.yielded[hero.pos]
+	if chosen < 0 || chosen >= len(waiting) {
+		return
+	}
+
 	beaten := waiting[chosen]
 	r.yielded[hero.pos] = append(waiting[:chosen:chosen], waiting[chosen+1:]...)
 
@@ -72,6 +83,11 @@ func (r *Realm) judge(hero *player, what string, spare bool) {
 	}
 
 	line := event.Text()
+
+	// The screens act the moment out: the hero and the one on their knees.
+	beggar := combat.Fighter{Name: marked(beaten), Side: combat.Foes, Kind: combat.KindMonster, Shape: beaten.shape, Boss: beaten.boss, HP: max(beaten.hp, 0), MaxHP: beaten.maxHP, Surrendered: true}
+	event.ActorID, event.TargetID = 1, 2
+	r.keepDeed(r.fightOf(hero), hero.pos, event, []combat.Fighter{heroFighter(hero), beggar})
 
 	if current := r.fightOf(hero); current != nil {
 		r.tellFight(current, line)
