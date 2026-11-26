@@ -88,6 +88,7 @@ func TestMercyCommandsParse(t *testing.T) {
 	for text, verb := range map[string]Verb{
 		"oszczędź bandytę": VerbSpare, "daruj mu życie": VerbSpare, "puść go wolno": VerbSpare, "zlituj się": VerbSpare,
 		"dobij go": VerbExecute, "wykończ bandytę": VerbExecute, "zgładź go": VerbExecute,
+		"fatality": VerbExecute, "Fatality!": VerbExecute, "mercy": VerbSpare,
 	} {
 		if got := Parse(text).Verb; got != verb {
 			t.Errorf("%q: %v, want %v", text, got, verb)

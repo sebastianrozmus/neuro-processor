@@ -34,6 +34,14 @@ func (r *Realm) Execute(name string, command Command) {
 	case VerbLook:
 		r.look(actor)
 	case VerbAttack:
+		// "zabij go" after a won fight, with someone begging for mercy here,
+		// means finishing them, not starting a new fight.
+		if !fighting && len(r.yielded[actor.pos]) > 0 {
+			r.judge(actor, command.Arg, false)
+
+			break
+		}
+
 		r.attack(actor, command.Arg, command.Index)
 	case VerbCast:
 		r.cast(actor, command)
