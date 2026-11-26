@@ -26,6 +26,10 @@ type ElementSpec struct {
 	Accusative   string `json:"biernik"`
 	// Status is what a hit of the element leaves on its target.
 	Status string `json:"status,omitempty"`
+	// Colour is how a screen paints the element (a spell's projectile, the
+	// icon of its status), as an index of the terminal's 256 colours; zero
+	// leaves it to the screen.
+	Colour uint8 `json:"kolor,omitempty"`
 }
 
 // Combo is what an element does to a target with a status on it.

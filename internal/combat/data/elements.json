@@ -1,11 +1,11 @@
 {
   "lista": [
-    {"id": "ogien", "nazwa": "ogień", "narzednik": "ogniem", "biernik": "ogień", "status": "podpalenie"},
-    {"id": "woda", "nazwa": "woda", "narzednik": "wodą", "biernik": "wodę", "status": "mokry"},
-    {"id": "ziemia", "nazwa": "ziemia", "narzednik": "ziemią", "biernik": "ziemię"},
-    {"id": "blyskawica", "nazwa": "błyskawica", "narzednik": "błyskawicą", "biernik": "błyskawicę", "status": "porazenie"},
-    {"id": "lod", "nazwa": "lód", "narzednik": "lodem", "biernik": "lód", "status": "zamrozenie"},
-    {"id": "natura", "nazwa": "natura", "narzednik": "naturą", "biernik": "naturę", "status": "oplatanie"}
+    {"id": "ogien", "nazwa": "ogień", "narzednik": "ogniem", "biernik": "ogień", "status": "podpalenie", "kolor": 202},
+    {"id": "woda", "nazwa": "woda", "narzednik": "wodą", "biernik": "wodę", "status": "mokry", "kolor": 39},
+    {"id": "ziemia", "nazwa": "ziemia", "narzednik": "ziemią", "biernik": "ziemię", "kolor": 136},
+    {"id": "blyskawica", "nazwa": "błyskawica", "narzednik": "błyskawicą", "biernik": "błyskawicę", "status": "porazenie", "kolor": 226},
+    {"id": "lod", "nazwa": "lód", "narzednik": "lodem", "biernik": "lód", "status": "zamrozenie", "kolor": 123},
+    {"id": "natura", "nazwa": "natura", "narzednik": "naturą", "biernik": "naturę", "status": "oplatanie", "kolor": 70}
   ],
   "przewagi": {
     "ogien": ["lod", "natura"],
