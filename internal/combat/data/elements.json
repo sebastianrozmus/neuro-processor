@@ -1,0 +1,42 @@
+{
+  "lista": [
+    {"id": "ogien", "nazwa": "ogień", "narzednik": "ogniem", "biernik": "ogień", "status": "podpalenie"},
+    {"id": "woda", "nazwa": "woda", "narzednik": "wodą", "biernik": "wodę", "status": "mokry"},
+    {"id": "ziemia", "nazwa": "ziemia", "narzednik": "ziemią", "biernik": "ziemię"},
+    {"id": "blyskawica", "nazwa": "błyskawica", "narzednik": "błyskawicą", "biernik": "błyskawicę", "status": "porazenie"},
+    {"id": "lod", "nazwa": "lód", "narzednik": "lodem", "biernik": "lód", "status": "zamrozenie"},
+    {"id": "natura", "nazwa": "natura", "narzednik": "naturą", "biernik": "naturę", "status": "oplatanie"}
+  ],
+  "przewagi": {
+    "ogien": ["lod", "natura"],
+    "woda": ["ogien", "ziemia"],
+    "ziemia": ["blyskawica", "ogien"],
+    "blyskawica": ["woda"],
+    "lod": ["natura"],
+    "natura": ["woda", "ziemia"]
+  },
+  "mnozniki": {"przewaga": 1.5, "slabosc": 0.5},
+  "kombinacje": [
+    {"status": "mokry", "element": "blyskawica", "mnoznik": 2.0, "nadaje": "porazenie", "zdejmuje": true, "opis": "porażenie na mokrym"},
+    {"status": "mokry", "element": "lod", "nadaje": "zamrozenie", "zdejmuje": true, "opis": "mokry zamarza"},
+    {"status": "mokry", "element": "ogien", "mnoznik": 0.5, "zdejmuje": true, "opis": "ogień syczy na mokrym"},
+    {"status": "zamrozenie", "element": "ziemia", "mnoznik": 1.5, "zdejmuje": true, "opis": "roztrzaskanie"},
+    {"status": "zamrozenie", "element": "fizyczny", "mnoznik": 1.5, "zdejmuje": true, "opis": "roztrzaskanie"},
+    {"status": "zamrozenie", "element": "ogien", "zdejmuje": true, "opis": "ogień rozmraża"},
+    {"status": "podpalenie", "element": "woda", "zdejmuje": true, "opis": "woda gasi płomienie"}
+  ],
+  "statusy": {
+    "podpalenie": {"nazwa": "podpalenie", "stan": "płonie", "rundy": 2, "obrazenia": [2, 3]},
+    "mokry": {"nazwa": "mokry", "stan": "jest mokry", "rundy": 2},
+    "zamrozenie": {"nazwa": "zamrożenie", "stan": "zamarza", "rundy": 1, "traci_ture": true},
+    "porazenie": {"nazwa": "porażenie", "stan": "jest porażony", "rundy": 1, "utrata_akcji": 25, "kara_trafienia": 4},
+    "oplatanie": {"nazwa": "oplątanie", "stan": "zostaje oplątany", "rundy": 2, "unieruchamia": true},
+    "jad": {"nazwa": "jad", "stan": "jest zatruty", "rundy": 3, "obrazenia": [3, 3], "nie_zabija": true}
+  },
+  "odpornosci_ksztaltow": {
+    "machine": {"blyskawica": 1.5},
+    "undead": {"ogien": 1.5},
+    "spirit": {"fizyczny": 0.5},
+    "blob": {"fizyczny": 0.75, "ziemia": 0.5}
+  }
+}
