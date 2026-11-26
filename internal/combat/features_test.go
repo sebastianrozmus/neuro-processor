@@ -418,3 +418,33 @@ func TestWorldNamesItsElementsAndTemperaments(t *testing.T) {
 		t.Error("an unknown element accepted")
 	}
 }
+
+func TestStatusWordsFollowGender(t *testing.T) {
+	rule := DefaultElements().Statuses["mokry"]
+	if rule.For(Masculine) != "jest mokry" || rule.For(Feminine) != "jest mokra" || rule.For(Plural) != "są mokre" {
+		t.Errorf("forms: %q %q %q", rule.For(Masculine), rule.For(Feminine), rule.For(Plural))
+	}
+
+	if fire := DefaultElements().Statuses["podpalenie"]; fire.For(Feminine) != "płonie" {
+		t.Errorf("a form left out falls back: %q", fire.For(Feminine))
+	}
+
+	s := elemental("woda", "beast", "")
+	s.Units[1].Ref = Ref{Name: "Wilczyca", Gender: Feminine}
+	rng := NewRNG(1)
+	turnOf(t, s, rng, 1)
+
+	if lines := Lines(s.Apply(Action{Kind: Cast, Actor: 1, Target: 2}, rng)); len(lines) < 2 || lines[1] != "Wilczyca jest mokra." {
+		t.Errorf("lines: %v", lines)
+	}
+}
+
+func TestLoyaltyRefusesDanger(t *testing.T) {
+	if !Refuses(0, 0.3) || Refuses(0, 0.5) || Refuses(0.5, 0.2) || !Refuses(0.5, 0.05) || Refuses(0.7, 0.01) {
+		t.Error("refusal thresholds")
+	}
+
+	if RefusalLine("Bruno") != "Bruno odmawia: za duże ryzyko." {
+		t.Error(RefusalLine("Bruno"))
+	}
+}

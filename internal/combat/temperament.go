@@ -155,3 +155,15 @@ func Loyalty(honor, trust, respect float64) float64 {
 func (t Temperament) threshold() float64 {
 	return 0.2 + 0.4*t.Caution
 }
+
+// Refuses reports whether a companion of a loyalty, at a share of their
+// health, refuses an order to attack: the less loyal, the sooner danger
+// wins. One loyal past two thirds never refuses.
+func Refuses(loyalty, health float64) bool {
+	return 1-health > 0.6+0.6*loyalty
+}
+
+// RefusalLine is what the rules say of a refused order.
+func RefusalLine(name string) string {
+	return name + " odmawia: za duże ryzyko."
+}

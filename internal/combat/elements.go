@@ -43,8 +43,13 @@ type StatusRule struct {
 	Name string `json:"nazwa"`
 	// State words the status taking hold, after the name of who it holds
 	// ("jest mokry").
-	State  string `json:"stan"`
-	Rounds int    `json:"rundy"`
+	State string `json:"stan"`
+	// StateFeminine, StateNeuter and StatePlural are the same words for
+	// who is of another gender ("jest mokra"); empty ones fall back to State.
+	StateFeminine string `json:"stan_z,omitempty"`
+	StateNeuter   string `json:"stan_n,omitempty"`
+	StatePlural   string `json:"stan_mn,omitempty"`
+	Rounds        int    `json:"rundy"`
 	// Damage is the range of what it takes every round.
 	Damage [2]int `json:"obrazenia,omitempty"`
 	// SkipTurn loses the whole turn; FailPercent is the chance to lose
@@ -56,6 +61,16 @@ type StatusRule struct {
 	Root        bool `json:"unieruchamia,omitempty"`
 	// NotLethal leaves its victim at a point of health, as venom does.
 	NotLethal bool `json:"nie_zabija,omitempty"`
+}
+
+// For is the words of the status taking hold of one of a gender.
+func (rule StatusRule) For(gender Gender) string {
+	words := map[Gender]string{Feminine: rule.StateFeminine, Neuter: rule.StateNeuter, Plural: rule.StatePlural}[gender]
+	if words == "" {
+		return rule.State
+	}
+
+	return words
 }
 
 // Factors are the multipliers of the circle of elements.

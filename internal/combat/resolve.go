@@ -92,6 +92,78 @@ func (s *State) Apply(a Action, rng *rand.Rand) []Event {
 	return r.out
 }
 
+// Act carries out an action of any unit still fighting, outside the
+// state's own order of turns: for a realm that keeps the queue itself.
+// Stance, approach and everything the action does happen as in Apply.
+func (s *State) Act(a Action, rng *rand.Rand) []Event {
+	r := &resolver{s: s, rng: rng}
+
+	actor := s.Unit(a.Actor)
+	if actor == nil || !actor.Active() {
+		return nil
+	}
+
+	r.takeStance(actor, a.Stance)
+
+	if actor.Side == Foes {
+		r.monsterTurn(actor, a)
+	} else {
+		r.unitTurn(actor, a)
+	}
+
+	return r.out
+}
+
+// Maul is one blow of a monster at a unit, a share of its full force: an
+// attack of opportunity, outside the monster's turn.
+func (s *State) Maul(foe, struck, share int, rng *rand.Rand) []Event {
+	r := &resolver{s: s, rng: rng}
+
+	attacker, target := s.Unit(foe), s.Unit(struck)
+	if attacker == nil || target == nil || !attacker.Active() || !target.Alive() {
+		return nil
+	}
+
+	r.maul(attacker, target, share, false)
+
+	return r.out
+}
+
+// OpenRound is what the start of round s.Round does by itself: statuses
+// and venom work, the undead knit, the place soaks, the outnumbered waver.
+// The realm, which seats and orders the turns itself, calls it.
+func (s *State) OpenRound(rng *rand.Rand) []Event {
+	r := &resolver{s: s, rng: rng}
+	r.open()
+
+	return r.out
+}
+
+// TurnStart reports whether a unit loses the turn that just came to it:
+// stunned, or broken and giving up or running. It says so.
+func (s *State) TurnStart(id int, rng *rand.Rand) (bool, []Event) {
+	r := &resolver{s: s, rng: rng}
+
+	unit := s.Unit(id)
+	if unit == nil || !unit.Active() {
+		return false, nil
+	}
+
+	lost := r.lostTurn(unit)
+
+	return lost, r.out
+}
+
+// open is what the start of a round does by itself, before the turns.
+func (r *resolver) open() {
+	if r.s.Round > 1 {
+		r.tick()
+	}
+
+	r.soak()
+	r.shake()
+}
+
 // heroesPresent reports whether a hero is still in the fight.
 func (s *State) heroesPresent() bool {
 	for index := range s.Units {
@@ -110,13 +182,7 @@ func (r *resolver) startRound() {
 	s := r.s
 	s.Round++
 	s.Turn, s.Queue, s.Struck = 0, nil, 0
-
-	if s.Round > 1 {
-		r.tick()
-	}
-
-	r.soak()
-	r.shake()
+	r.open()
 
 	if s.Mode == DnD {
 		r.seat()
@@ -1212,7 +1278,7 @@ func (r *resolver) afflict(target *Unit, element string, spell bool) {
 	}
 
 	if fresh {
-		r.emit(Event{Kind: EvStatus, Target: target.Ref.Name, TargetID: target.ID, Status: rule.Name, Line: target.Ref.Name + " " + rule.State + "."})
+		r.emit(Event{Kind: EvStatus, Target: target.Ref.Name, TargetID: target.ID, Status: rule.Name, Line: target.Ref.Name + " " + rule.For(target.Ref.Gender) + "."})
 	}
 }
 

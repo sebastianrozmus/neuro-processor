@@ -212,11 +212,13 @@ type Features struct {
 	Stances  bool
 	Terrain  bool
 	Morale   bool
+	// Loyalty lets a companion refuse an order that puts them in danger.
+	Loyalty bool
 }
 
 // All are every feature of run29.
 func All() Features {
-	return Features{Elements: true, Statuses: true, Intents: true, Stances: true, Terrain: true, Morale: true}
+	return Features{Elements: true, Statuses: true, Intents: true, Stances: true, Terrain: true, Morale: true, Loyalty: true}
 }
 
 // State is a whole fight as a value.

@@ -26,12 +26,12 @@
     {"status": "podpalenie", "element": "woda", "zdejmuje": true, "opis": "woda gasi płomienie"}
   ],
   "statusy": {
-    "podpalenie": {"nazwa": "podpalenie", "stan": "płonie", "rundy": 2, "obrazenia": [2, 3]},
-    "mokry": {"nazwa": "mokry", "stan": "jest mokry", "rundy": 2},
-    "zamrozenie": {"nazwa": "zamrożenie", "stan": "zamarza", "rundy": 1, "traci_ture": true},
-    "porazenie": {"nazwa": "porażenie", "stan": "jest porażony", "rundy": 1, "utrata_akcji": 25, "kara_trafienia": 4},
-    "oplatanie": {"nazwa": "oplątanie", "stan": "zostaje oplątany", "rundy": 2, "unieruchamia": true},
-    "jad": {"nazwa": "jad", "stan": "jest zatruty", "rundy": 3, "obrazenia": [3, 3], "nie_zabija": true}
+    "podpalenie": {"nazwa": "podpalenie", "stan": "płonie", "stan_mn": "płoną", "rundy": 2, "obrazenia": [2, 3]},
+    "mokry": {"nazwa": "mokry", "stan": "jest mokry", "stan_z": "jest mokra", "stan_n": "jest mokre", "stan_mn": "są mokre", "rundy": 2},
+    "zamrozenie": {"nazwa": "zamrożenie", "stan": "zamarza", "stan_mn": "zamarzają", "rundy": 1, "traci_ture": true},
+    "porazenie": {"nazwa": "porażenie", "stan": "jest porażony", "stan_z": "jest porażona", "stan_n": "jest porażone", "stan_mn": "są porażone", "rundy": 1, "utrata_akcji": 25, "kara_trafienia": 4},
+    "oplatanie": {"nazwa": "oplątanie", "stan": "zostaje oplątany", "stan_z": "zostaje oplątana", "stan_n": "zostaje oplątane", "stan_mn": "zostają oplątane", "rundy": 2, "unieruchamia": true},
+    "jad": {"nazwa": "jad", "stan": "jest zatruty", "stan_z": "jest zatruta", "stan_n": "jest zatrute", "stan_mn": "są zatrute", "rundy": 3, "obrazenia": [3, 3], "nie_zabija": true}
   },
   "odpornosci_ksztaltow": {
     "machine": {"blyskawica": 1.5},
