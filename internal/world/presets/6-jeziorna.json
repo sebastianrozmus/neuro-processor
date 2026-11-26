@@ -3,6 +3,7 @@
  "mode": "investigation",
  "intro": "Rok 2004, miasteczko Jeziorna nad zimnym jeziorem. Jedyna lokalna telewizja, Kanał 7, nadaje z blaszanego baraku przy rynku i od tygodnia puszcza nocami rzeczy, których nikt nie zaplanował. Halina Sowa czeka na ciebie na rynku: jej mąż wraca po północy i pachnie jeziorem.",
  "currency": "złotych",
+ "currency_forms": ["złoty", "złoty", "złote", "złotych"],
  "goal": "Halina Sowa chce wiedzieć, z kim spotyka się jej mąż Marek, i chce dowodu: nazwiska, adresu i zdjęcia.",
  "deadline": 36,
  "loss": "Halina przestaje odbierać telefon. W Kanale 7 od rana leci tylko plansza kontrolna z napisem: DZIĘKUJEMY ZA UWAGĘ.",

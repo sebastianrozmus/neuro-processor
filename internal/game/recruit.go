@@ -453,6 +453,13 @@ func (r *Realm) mateLore(leader *player, kind int, wares []Ware) string {
 	fmt.Fprintf(&lore, "Nie prowadzisz sklepu. Jesteś: %s, %s. %s\n", spec.Name, roleName(spec.Role), spec.Description)
 
 	switch {
+	case len(wares) > 0 && r.slotted():
+		fee := "płatne raz, przy dołączeniu"
+		if spec.Legend {
+			fee = "za każdy dzień, płatne o świcie; nic z góry"
+		}
+
+		fmt.Fprintf(&lore, "Twoja służba kosztuje: %s, %s. Poniżej tej kwoty nie zejdziesz bez powodu.\n", r.wareWithPrice(wares[0]), fee)
 	case len(wares) > 0 && spec.Legend:
 		fmt.Fprintf(&lore, "Twoja służba kosztuje: «%s» %d %s za każdy dzień, płatne o świcie; nic z góry. Poniżej tej kwoty nie zejdziesz bez powodu.\n", wares[0].Name, wares[0].Price, built.Currency)
 	case len(wares) > 0:

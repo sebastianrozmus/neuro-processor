@@ -221,8 +221,9 @@ func (g Game) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		mood, line := speech.SplitMood(msg.text)
 		// The history keeps the tag: the model learned on tagged past lines
 		// and, shown them bare, drops its own tag a few turns into a talk.
-		// A realm in the v28 format, whose model writes no tag, drops it.
-		g.realm.HaggleRemember(g.name, msg.said, "["+string(mood)+"] "+line)
+		// A realm in the v28 format, whose model writes no tag, drops it and
+		// keeps the line as the model wrote it, with slots.
+		g.realm.HaggleRememberReply(g.name, msg.said, game.Reply{Text: "[" + string(mood) + "] " + line, Raw: msg.raw})
 		g.shop.waiting, g.shop.partial = false, ""
 		g.shop.say(speakerMerchant, withMood(line, mood))
 		if g.shop.speaking != nil {

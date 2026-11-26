@@ -286,6 +286,11 @@ type Spec struct {
 	Intro string `json:"intro"`
 	// Currency is the phrase put after an amount, e.g. "kredytów".
 	Currency string `json:"currency"`
+	// CurrencyForms are the forms of the currency after a number, for the
+	// lines the game fills in: the nominative singular, the accusative
+	// singular, after 2–4 and after 5, e.g. ["minuta", "minutę", "minuty",
+	// "minut"]. Without them the game looks the currency up, or guesses.
+	CurrencyForms []string `json:"currency_forms,omitempty"`
 	// Season, when set ("zima"), is the only season the world knows: the
 	// winter that never ends, the summer of a desert.
 	Season string `json:"season,omitempty"`
@@ -360,6 +365,15 @@ func (s *Spec) Normalize() error {
 
 	if s.Currency == "" {
 		s.Currency = defaultCurrency
+	}
+
+	// Forms are four words or none.
+	if len(s.CurrencyForms) != 4 || slices.ContainsFunc(s.CurrencyForms, func(form string) bool { return clip(form, maxName) == "" }) {
+		s.CurrencyForms = nil
+	}
+
+	for index := range s.CurrencyForms {
+		s.CurrencyForms[index] = clip(s.CurrencyForms[index], maxName)
 	}
 
 	if s.Style != nil {

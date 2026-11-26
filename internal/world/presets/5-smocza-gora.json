@@ -3,6 +3,7 @@
  "mode": "dnd",
  "intro": "Nad doliną Karw wisi cień Smoczej Góry. Od wiosny z jej czeluści schodzą goblińskie bandy, a kupcy mówią o czerwonym świetle w dawnej krasnoludzkiej kopalni. Pan doliny płaci złotem każdemu, kto wejdzie na górę i wróci.",
  "currency": "szt. złota",
+ "currency_forms": ["sztuka złota", "sztukę złota", "sztuki złota", "sztuk złota"],
  "backdrops": [
   "dragon1",
   "dragon2",

@@ -209,10 +209,19 @@ type Decision struct {
 	Format Format
 	// Sentences is how long the speaker talks, in the v28 format.
 	Sentences world.Sentences
+	// CurrencyForms are the world's forms of the currency after a number
+	// (world.Spec.CurrencyForms), for the amounts a v28 line is filled with.
+	CurrencyForms []string
+	// Feeling is what the speaker feels and knows about the player, for a
+	// v28 brief (1–2 sentences); empty says nothing.
+	Feeling string
 }
 
 // Line is one entry of the dialogue history.
 type Line struct {
 	Player bool
 	Text   string
+	// Raw is a keeper's line as the v28 narrator wrote it, with its slots;
+	// the narrator is shown that, the rest (the Mind, the screen) Text.
+	Raw string
 }

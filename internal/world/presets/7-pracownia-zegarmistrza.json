@@ -3,6 +3,7 @@
  "mode": "adventure",
  "intro": "Budzisz się w ciemnej piwnicy pod pracownią starego zegarmistrza. Pod drzwiami sączy się woda: śluza na rzece pękła i do świtu piwnica będzie pod sufit. Masz dziesięć godzin, żeby wyjść.",
  "currency": "minut",
+ "currency_forms": ["minuta", "minutę", "minuty", "minut"],
  "goal": "Wydostać się z pracowni, zanim woda zaleje piwnicę.",
  "deadline": 10,
  "loss": "Woda sięga sufitu. Zegar z kukułką wybija godzinę, której nikt nie usłyszy.",

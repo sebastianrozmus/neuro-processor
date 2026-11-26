@@ -16,6 +16,7 @@ Wymagania:
 - name: nazwa świata, najwyżej 4 słowa.
 - intro: 2-3 zdania wprowadzenia, które mówią, co się dzieje i o co toczy się gra.
 - currency: nazwa waluty w formie, która pasuje po liczbie, np. "szt. złota", "kredytów", "kapsli".
+- currency_forms: cztery formy waluty po liczbie: mianownik liczby pojedynczej, biernik liczby pojedynczej, forma po 2-4 i forma po 5, np. ["kapsel", "kapsel", "kapsle", "kapsli"] albo ["moneta", "monetę", "monety", "monet"].
 - places: 7 do 9 rodzajów miejsc. Dwa mają danger 0: to bezpieczne osady (pierwsza jest startowa). ` +
 	`Pozostałe mają danger 1, 2 lub 3 i każdy z tych poziomów występuje co najmniej raz. terrain decyduje o rysunku miejsca. Opis to 1-2 zdania.
 - sites: 3 lub 4 miejsca szczególne na pojedynczych polach mapy. kind "treasure" to strzeżona skrytka z cennym przedmiotem, ` +
@@ -151,9 +152,10 @@ func worldSchema() map[string]any {
 	shape := map[string]any{"type": "string", "enum": world.Shapes}
 
 	return object(map[string]any{
-		"name":     text,
-		"intro":    text,
-		"currency": text,
+		"name":           text,
+		"intro":          text,
+		"currency":       text,
+		"currency_forms": list(text),
 		"places": list(object(map[string]any{
 			"name":        text,
 			"description": text,

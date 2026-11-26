@@ -264,7 +264,7 @@ func exchange(client *llm.Client, sink *sink, realm *game.Realm, hero, line stri
 
 	// The talk goes on with the line as said; the record keeps it as the
 	// model wrote it, which in v28 is with slots and without a tag.
-	realm.HaggleRemember(hero, line, reply.Text)
+	realm.HaggleRememberReply(hero, line, reply)
 	sink.write(narrate, reply.Raw)
 
 	return reply.Text, true

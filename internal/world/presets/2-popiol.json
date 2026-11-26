@@ -2,6 +2,7 @@
  "name": "Popiół i Rdza",
  "intro": "Trzydzieści lat po Wielkim Błysku ludzie ze Schronu 7 wciąż żyją z tego, co wygrzebią z ruin. Woda się kończy, a jedyne działające pompy stoją w Starej Rafinerii. Ten, kto ją trzyma, nie dzieli się z nikim.",
  "currency": "kapsli",
+ "currency_forms": ["kapsel", "kapsel", "kapsle", "kapsli"],
  "backdrops": [
   "wasteland1",
   "wasteland2"

@@ -380,11 +380,17 @@ func (r *Realm) stamp(request *NarrateRequest, customer *player, text string, se
 	}
 
 	request.Decision.Sentences = r.sentencesOf(customer.shop)
+	request.Decision.CurrencyForms = r.world.CurrencyForms
 	request.Director = r.director
+	forms := currencyForms(r.world.Currency, r.world.CurrencyForms)
 
-	shopkeeper := request.Role == "" && !r.investigation()
-	if outcome := request.Decision.Outcome; shopkeeper && (outcome == OutcomeChat && !request.Decision.Aside || outcome == OutcomeInfo) {
-		request.Slots = append(request.Slots, WareSlots(session.Wares(), session.Merchant.Currency)...)
+	// The lore and the hints name the keeper's prices by these slots.
+	if !r.investigation() {
+		request.Slots = append(request.Slots, WareSlots(session.Wares(), forms)...)
+	}
+
+	for _, job := range r.openQuests(customer.shop) {
+		request.Slots = append(request.Slots, Slot{Name: rewardSlot(job), About: "nagroda za zlecenie: " + job.subject, Text: forms.Count(job.reward), Money: true})
 	}
 
 	if _, ok := r.wounds(customer, text); ok {
@@ -396,16 +402,24 @@ func (r *Realm) stamp(request *NarrateRequest, customer *player, text string, se
 // the history keeps lines without a voice tag: the model writes none, and
 // shown tagged past lines it would start writing them again.
 func (r *Realm) HaggleRemember(name, said, reply string) {
+	r.HaggleRememberReply(name, said, Reply{Text: reply})
+}
+
+// HaggleRememberReply is HaggleRemember that in v28 also keeps the line as
+// the narrator wrote it, with its slots, which is what it is shown later.
+func (r *Realm) HaggleRememberReply(name, said string, reply Reply) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
+	line := Line{Text: reply.Text}
 	if r.format == FormatV28 {
-		_, reply = speech.SplitMood(reply)
+		_, line.Text = speech.SplitMood(reply.Text)
+		_, line.Raw = speech.SplitMood(reply.Raw)
 	}
 
 	if session := r.session(name); session != nil {
 		session.Remember(true, said)
-		session.Remember(false, reply)
+		session.remember(line)
 	}
 }
 

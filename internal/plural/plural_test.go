@@ -51,6 +51,27 @@ func TestOf(t *testing.T) {
 	}
 }
 
+func TestListedForms(t *testing.T) {
+	forms, ok := FromList([]string{"minuta", "minutę", "minuty", "minut"})
+	if !ok || forms.Count(1) != "1 minutę" || forms.Count(3) != "3 minuty" || forms.Count(13) != "13 minut" || forms.Nominative != "minuta" {
+		t.Errorf("listed forms = %+v", forms)
+	}
+
+	for _, bad := range [][]string{nil, {"a", "b", "c"}, {"a", "", "c", "d"}} {
+		if _, ok := FromList(bad); ok {
+			t.Errorf("FromList(%q) accepted", bad)
+		}
+	}
+
+	if _, ok := Lookup("szylingów"); ok {
+		t.Error("an unknown currency looked up")
+	}
+
+	if forms, ok := Lookup("szt. złota"); !ok || forms.Nominative != "sztuka złota" {
+		t.Errorf("Lookup(szt. złota) = %+v", forms)
+	}
+}
+
 func TestUnits(t *testing.T) {
 	for _, test := range []struct {
 		forms Forms

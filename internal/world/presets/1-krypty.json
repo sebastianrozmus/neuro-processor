@@ -2,6 +2,7 @@
  "name": "Zatopione Krypty",
  "intro": "Kraina wokół osady Szary Bród powoli zapada się w bagna. Pod wodą budzą się krypty dawnych królów, a ich strażnik rośnie w siłę. Ktoś musi zejść na dół, zanim woda dojdzie do bram.",
  "currency": "szt. złota",
+ "currency_forms": ["sztuka złota", "sztukę złota", "sztuki złota", "sztuk złota"],
  "backdrops": [
   "forest1",
   "dragon1",

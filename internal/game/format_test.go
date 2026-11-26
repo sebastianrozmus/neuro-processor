@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/plural"
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
@@ -176,21 +177,74 @@ func TestV28RefusesNumbersAndUnknownSlots(t *testing.T) {
 
 func TestV28PriceNobodyAskedFor(t *testing.T) {
 	// Sent away, the keeper names no amount; a slot of one is an unasked
-	// price, spoken anyway when nothing else is wrong.
+	// price: the narrator is told so and tries again, and after the last
+	// try the canned line is said.
 	away := counter28()
 	away.Outcome = OutcomeWalkedAway
 
-	reply, err := NarrateReply(context.Background(), &scriptedNarrator{replies: []string{"Za {cena} to sobie szukaj frajera."}}, NarrateRequest{Decision: away}, nil)
+	narrator := &scriptedNarrator{replies: []string{"Za {cena} to sobie szukaj frajera.", "Wynocha, frajerze."}}
+	reply, err := NarrateReply(context.Background(), narrator, NarrateRequest{Decision: away}, nil)
+	if err != nil || reply.Text != "[spokój] Wynocha, frajerze." || narrator.corrections[1] != v28UnaskedCorrection {
+		t.Errorf("an unasked slot corrected: %q, %v, %q", reply.Text, err, narrator.corrections)
+	}
 
 	var rejection *Rejection
-	if !errors.As(err, &rejection) || !rejection.Kept || rejection.Attempts[0].Reason != reasonUnasked || reply.Text != "[spokój] Za 112 złotych to sobie szukaj frajera." {
+	reply, err = NarrateReply(context.Background(), &scriptedNarrator{replies: []string{"Za {cena} to sobie szukaj frajera."}}, NarrateRequest{Decision: away}, nil)
+	if !errors.As(err, &rejection) || rejection.Kept || rejection.Attempts[0].Reason != reasonUnaskedSlot || reply.Text != "[spokój] "+away.Fallback() {
 		t.Errorf("an unasked slot: %q, %v", reply.Text, err)
 	}
 
-	// A mercenary in small talk is given no slot at all.
-	chat := NarrateRequest{Decision: Decision{Outcome: OutcomeChat, Format: FormatV28, Currency: "koron"}, Role: RoleMercenary}
+	// A mercenary in small talk is not offered his fee, though his lore
+	// names it by its slot: written anyway, it is corrected, then canned.
+	fee := WareSlots([]Ware{{Name: HireName, Price: 85}}, plural.Of("koron"))
+	chat := NarrateRequest{Decision: Decision{Outcome: OutcomeChat, Format: FormatV28, Currency: "koron"}, Role: RoleMercenary, Slots: fee}
+	if line := chat.SlotLine(); strings.Contains(line, "umowa_najmu") {
+		t.Errorf("the fee offered in small talk: %q", line)
+	}
+
+	narrator = &scriptedNarrator{replies: []string{"Za {cena:umowa_najmu} pójdę."}}
+	if reply, err := NarrateReply(context.Background(), narrator, chat, nil); !errors.As(err, &rejection) || rejection.Kept || narrator.calls != 2 ||
+		rejection.Attempts[0].Reason != reasonUnaskedSlot || reply.Text != "[spokój] Nie mój interes. Mów o robocie albo o drodze." {
+		t.Errorf("the fee in small talk: %q, %v", reply.Text, err)
+	}
+
 	if _, err := NarrateReply(context.Background(), &scriptedNarrator{replies: []string{"Za {cena} pójdę."}}, chat, nil); !errors.As(err, &rejection) || rejection.Attempts[0].Reason != reasonSlots {
-		t.Errorf("a slot in small talk: %v", err)
+		t.Errorf("an unknown slot in small talk: %v", err)
+	}
+}
+
+func TestV28ModelSeesNoAmounts(t *testing.T) {
+	realm := testRealm(t)
+	realm.SetFormat(FormatV28, nil)
+
+	hero := enlist(realm, "Ala")
+	do(realm, hero, "idź do zbrojowni")
+
+	_, request, _ := realm.Haggle(hero, "jaką masz najlepszą zbroję?", Intent{Action: ActionChat})
+	if !strings.Contains(request.Hint, "«Kaftan» {cena:kaftan}") || !strings.Contains(request.Lore, "«Kij» {cena:kij}") {
+		t.Errorf("hint %q / lore %q", request.Hint, request.Lore)
+	}
+
+	amount := regexp.MustCompile(`» \d`)
+	if amount.MatchString(request.Hint) || amount.MatchString(request.Lore) {
+		t.Errorf("an amount for the model: %q / %q", request.Hint, request.Lore)
+	}
+
+	// The world's own forms of its currency fill the slots.
+	realm.world.CurrencyForms = []string{"kapselek", "kapselek", "kapselki", "kapselków"}
+	_, request, _ = realm.Haggle(hero, "co polecasz?", Intent{Action: ActionChat})
+	for _, slot := range request.slots() {
+		if slot.Money && !strings.Contains(slot.Text, "kapsel") {
+			t.Errorf("slot %+v not in the world's forms", slot)
+		}
+	}
+
+	// The keeper's past lines are kept as written, slots and all, for the
+	// narrator; the rest sees them filled in.
+	realm.HaggleRememberReply(hero, "ile?", Reply{Text: "[kpina] Kij za 12 kapselków.", Raw: "Kij za {cena:kij}."})
+	history := realm.session(hero).History()
+	if last := history[len(history)-1]; last.Text != "Kij za 12 kapselków." || last.Raw != "Kij za {cena:kij}." || RawHistory(history)[len(history)-1].Text != "Kij za {cena:kij}." {
+		t.Errorf("history = %+v", last)
 	}
 }
 

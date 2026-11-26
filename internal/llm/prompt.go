@@ -159,7 +159,14 @@ func narrateMessages(request game.NarrateRequest) []message {
 
 	messages := []message{{Role: "system", Content: fmt.Sprintf(instructions, request.Merchant.Persona, request.Lore)}}
 
-	for _, line := range request.History {
+	// A v28 narrator sees its own past lines as it wrote them, with slots:
+	// one convention for what it reads and what it writes.
+	history := request.History
+	if v28 {
+		history = game.RawHistory(history)
+	}
+
+	for _, line := range history {
 		role := "assistant"
 		if line.Player {
 			role = "user"
@@ -173,8 +180,13 @@ func narrateMessages(request game.NarrateRequest) []message {
 		hint = " " + request.Hint
 	}
 
-	// v28 lists the slots the reply may write after the hint, which may
-	// name one too ({zdrowie}).
+	// v28 tells what the speaker feels and knows of the player, then lists
+	// the slots the reply may write, after the hint, which may name one too
+	// ({zdrowie}).
+	if v28 && request.Decision.Feeling != "" {
+		hint += " " + request.Decision.Feeling
+	}
+
 	if slots := request.SlotLine(); v28 && slots != "" {
 		hint += " " + slots
 	}

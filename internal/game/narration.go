@@ -278,6 +278,9 @@ const (
 	reasonEcho      = "powtarza własne słowa"
 	reasonDenies    = "przeczy temu, co już o sobie mówił"
 	reasonSlots     = "slot spoza bloku [GRA]"
+	// reasonUnaskedSlot is reasonUnasked in v28, by a slot: unlike a price
+	// in digits, it is no slip to keep but a deal the line must not offer.
+	reasonUnaskedSlot = "slot kwoty, o którą nikt nie pytał"
 )
 
 // soft are the reasons a line is still spoken for when every try had one
@@ -424,6 +427,13 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 	brief := request.Decision.BriefFor(request.Role) + " " + request.Hint
 	known = Fold(known)
 
+	// A v28 line is compared with the keeper's past lines as written, slots
+	// and all.
+	history := request.History
+	if v28 {
+		history = RawHistory(request.History)
+	}
+
 	// Told to quote no amount at all ("Nie jest jasne, co i za ile…", a
 	// farewell), the narrator may not echo the player's sum either: on
 	// test18 the judges counted "Za 70? Najpierw powiedz wyraźnie" a heavy
@@ -508,7 +518,9 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 			reason = reasonSlots
 		case !numbersOK(written, allowed, known):
 			reason = reasonNumbers
-		case unasked(brief, request.Quiet) && (priceIn(written, request.Merchant.Currency) || v28 && usesMoney(raw, slots)):
+		case v28 && unasked(brief, request.Quiet) && usesMoney(raw, slots):
+			reason = reasonUnaskedSlot
+		case unasked(brief, request.Quiet) && priceIn(written, request.Merchant.Currency):
 			reason = reasonUnasked
 		case !namesOK(text, request.Required) || !namesIntact(text, request.Guarded):
 			reason = reasonNames
@@ -524,7 +536,7 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 			reason = reasonPrice
 		case strings.Contains(brief, "nie pytaj") && asks(text, request.Text):
 			reason = reasonAsks
-		case echo(text, request.History) != "":
+		case echo(raw, history) != "":
 			reason = reasonEcho
 		case contradicts(text, request.Bio, request.Merchant.Name) != "":
 			reason = reasonDenies
@@ -561,7 +573,7 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 		case !v28:
 		case reason == reasonPrice:
 			request.Correction = v28PriceCorrection(request.Decision)
-		case reason == reasonUnasked:
+		case reason == reasonUnasked, reason == reasonUnaskedSlot:
 			request.Correction = v28UnaskedCorrection
 		case reason == reasonSlots:
 			request.Correction = slotsCorrection(unknown, request.offered())
@@ -579,7 +591,7 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 		case reasonAsks:
 			request.Correction = asksCorrection
 		case reasonEcho:
-			request.Correction = echoCorrection + "„" + echo(text, request.History) + "”."
+			request.Correction = echoCorrection + "„" + echo(raw, history) + "”."
 		case reasonDenies:
 			request.Correction = deniesCorrection(request.Merchant.Name, contradicts(text, request.Bio, request.Merchant.Name))
 		}
@@ -608,7 +620,7 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 
 	canned := fallbackFor(request)
 	if v28 {
-		return Reply{Text: request.voiced(ctx, canned), Raw: canned}, problem
+		return Reply{Text: request.voiced(ctx, canned), Raw: fallbackRaw(request)}, problem
 	}
 
 	return Reply{Text: canned, Raw: canned}, problem
@@ -864,6 +876,31 @@ func fallbackFor(request NarrateRequest) string {
 	}
 
 	return request.Decision.Fallback()
+}
+
+// fallbackRaw is fallbackFor as a v28 narrator would have written it, with
+// slots, for the history the narrator is shown.
+func fallbackRaw(request NarrateRequest) string {
+	if canned := fallbackFor(request); request.Quiet || canned != request.Decision.Fallback() {
+		return canned
+	}
+
+	return request.Decision.FallbackSlots()
+}
+
+// RawHistory is a history as a v28 narrator is shown it: the keeper's lines
+// as it wrote them, with slots, where they were kept so.
+func RawHistory(history []Line) []Line {
+	out := make([]Line, 0, len(history))
+	for _, line := range history {
+		if line.Raw != "" {
+			line.Text = line.Raw
+		}
+
+		out = append(out, line)
+	}
+
+	return out
 }
 
 // tidy strips what models like to wrap a line in (quotes, emphasis marks,

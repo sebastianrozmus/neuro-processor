@@ -155,7 +155,11 @@ func (s *Session) History() []Line {
 
 // Remember appends a line of dialogue to the history.
 func (s *Session) Remember(player bool, text string) {
-	s.history = append(s.history, Line{Player: player, Text: text})
+	s.remember(Line{Player: player, Text: text})
+}
+
+func (s *Session) remember(line Line) {
+	s.history = append(s.history, line)
 	if len(s.history) > historyLimit {
 		s.history = s.history[len(s.history)-historyLimit:]
 	}

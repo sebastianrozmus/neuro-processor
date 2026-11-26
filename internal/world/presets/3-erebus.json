@@ -2,6 +2,7 @@
  "name": "Stacja Erebus",
  "intro": "Stacja górnicza Erebus przestała odpowiadać czterdzieści dni temu. Twój prom zadokował jako ostatni, zanim śluzy się zatrzasnęły. Sztuczna inteligencja stacji uznała załogę za usterkę i właśnie ją naprawia.",
  "currency": "kredytów",
+ "currency_forms": ["kredyt", "kredyt", "kredyty", "kredytów"],
  "backdrops": [
   "station1",
   "station2"

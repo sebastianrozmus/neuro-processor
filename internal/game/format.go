@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/plural"
@@ -57,6 +59,34 @@ func (r *Realm) SetFormat(format Format, director speech.Director) {
 	defer r.mu.Unlock()
 
 	r.format, r.director = format, director
+}
+
+// slotted reports a realm whose text for the talk model (lore, hints)
+// names amounts by their slots: the model never sees a bare amount it
+// could copy. Numbers that are no amounts (a day, a count of wolves) stay.
+func (r *Realm) slotted() bool {
+	return r.format == FormatV28
+}
+
+// priceOf words a ware's price for the talk model: in digits, or by its
+// slot in v28.
+func (r *Realm) priceOf(ware Ware) string {
+	if r.slotted() {
+		return "{" + wareSlot(ware.Name) + "}"
+	}
+
+	return strconv.Itoa(ware.Price)
+}
+
+// wareWithPrice is a ware on a keeper's price list: "«Bosak» 40", or
+// "«Bosak» {cena:bosak}" in v28.
+func (r *Realm) wareWithPrice(ware Ware) string {
+	return "«" + ware.Name + "» " + r.priceOf(ware)
+}
+
+// rewardSlot names the slot of a job's reward: "nagroda:wilk".
+func rewardSlot(job *quest) string {
+	return "nagroda:" + strings.Join(strings.Fields(Fold(job.subject)), "_")
 }
 
 // sentencesOf is the length budget of the keeper of a talk: a shopkeeper's,
@@ -129,7 +159,28 @@ var priceAbout = map[Outcome]string{
 
 // forms are the forms of the decision's currency after a number.
 func (d Decision) forms() plural.Forms {
-	return plural.Of(d.Currency)
+	return currencyForms(d.Currency, d.CurrencyForms)
+}
+
+// guessed are the currencies whose forms had to be guessed, logged once.
+var guessed sync.Map
+
+// currencyForms are the forms of a currency: as the world lists them, as
+// the table knows them, or, as a last resort, guessed, which is logged.
+func currencyForms(currency string, listed []string) plural.Forms {
+	if forms, ok := plural.FromList(listed); ok {
+		return forms
+	}
+
+	if forms, ok := plural.Lookup(currency); ok {
+		return forms
+	}
+
+	if _, logged := guessed.LoadOrStore(currency, true); !logged {
+		trace.Default.AddEvent(trace.Event{Kind: "currency-guess", Text: "odmiana waluty zgadnięta (brak currency_forms): " + currency})
+	}
+
+	return plural.Of(currency)
 }
 
 // priceSlot is the name of the slot of the decision's price: a legend's
@@ -207,10 +258,10 @@ func wareSlot(name string) string {
 
 // WareSlots are the prices of a keeper's wares as slots, for a v28 line
 // that may recommend or compare them.
-func WareSlots(wares []Ware, currency string) []Slot {
+func WareSlots(wares []Ware, forms plural.Forms) []Slot {
 	slots := make([]Slot, 0, len(wares))
 	for _, ware := range wares {
-		slots = append(slots, Slot{Name: wareSlot(ware.Name), About: "cena «" + ware.Name + "» za sztukę", Text: plural.Of(currency).Count(ware.Price), Money: true})
+		slots = append(slots, Slot{Name: wareSlot(ware.Name), About: "cena «" + ware.Name + "» za sztukę", Text: forms.Count(ware.Price), Money: true})
 	}
 
 	return slots
@@ -235,13 +286,21 @@ func (r NarrateRequest) slots() []Slot {
 }
 
 // offered are the slots the brief lists: none for a line that is to name
-// no amount at all.
+// no amount at all, and none of money for one that is to name no price
+// unasked (a mercenary's small talk), though the lore may name his fee by
+// its slot.
 func (r NarrateRequest) offered() []Slot {
-	if r.Quiet || strings.Contains(r.Decision.BriefFor(r.Role), "Nie podawaj żadnych kwot") {
+	brief := r.Decision.BriefFor(r.Role)
+	if r.Quiet || strings.Contains(brief, "Nie podawaj żadnych kwot") {
 		return nil
 	}
 
-	return r.slots()
+	slots := r.slots()
+	if unasked(brief+" "+r.Hint, false) {
+		slots = slices.DeleteFunc(slots, func(slot Slot) bool { return slot.Money })
+	}
+
+	return slots
 }
 
 // SlotLine is the part of a v28 brief that lists the slots, or "" when
