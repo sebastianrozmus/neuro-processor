@@ -2,6 +2,7 @@ package game
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
@@ -85,7 +86,26 @@ func (r *Realm) keepDeed(current *fight, pos world.Point, event combat.Event, fi
 		round, line = current.round, r.plainNames(current, line)
 	}
 
-	r.keepStep(pos, round, []combat.Event{event}, []string{line}, fighters, fighters)
+	r.keepStep(pos, round, []combat.Event{event}, []string{line}, fighters, deedDone(fighters, event))
+}
+
+// deedDone is the field after a deed the realm resolves itself: the runner
+// and their side gone, the spared gone, the finished dead.
+func deedDone(fighters []combat.Fighter, event combat.Event) []combat.Fighter {
+	after := slices.Clone(fighters)
+
+	for index := range after {
+		switch {
+		case event.Kind == combat.EvFled && after[index].Side == combat.Heroes:
+			after[index].Gone = true
+		case event.Kind == combat.EvSpare && after[index].Name == event.Target:
+			after[index].Gone = true
+		case event.Kind == combat.EvExecute && after[index].Name == event.Target:
+			after[index].HP = 0
+		}
+	}
+
+	return after
 }
 
 // heroFighter is a hero as a screen shows them, outside a snapshot.
@@ -130,11 +150,25 @@ func (r *Realm) Stance(name string, stance combat.Stance) {
 	defer r.mu.Unlock()
 	defer r.notify()
 
-	leader := r.active(name)
-	if leader == nil {
-		return
+	if leader := r.active(name); leader != nil {
+		r.stance(leader, stance)
+	}
+}
+
+// StanceOf is the stance a typed command names: unik, natarcie (or atak),
+// and obrona (garda) for anything else.
+func StanceOf(words string) combat.Stance {
+	switch folded := Fold(words); {
+	case strings.Contains(folded, "unik"):
+		return combat.StanceDodge
+	case strings.Contains(folded, "natarc") || strings.Contains(folded, "atak"):
+		return combat.StanceAttack
 	}
 
+	return combat.StanceDefend
+}
+
+func (r *Realm) stance(leader *player, stance combat.Stance) {
 	if !r.combatFeatures.Stances {
 		r.tell(leader, "W tym świecie walczy się bez postaw.")
 

@@ -46,11 +46,13 @@ const (
 	// mercy (run29).
 	VerbSpare
 	VerbExecute
+	// VerbStance takes a stance in a fight: obrona, natarcie, unik (run29).
+	VerbStance
 )
 
 // Help lists the commands the game understands.
 const Help = "Polecenia: idź na północ / południe / wschód / zachód (albo n, s, e, w) · rozejrzyj się · podnieś X · upuść X · " +
-	"użyj X (załóż, wypij, naucz się) · atakuj X · rzuć X na Y · ulecz (najsilniejsze leczenie, jakie znasz) · uciekaj · oszczędź X / dobij X (wróg, który prosi o litość) · odpocznij · idź do X (budynek w osadzie; w środku także «sprzedam X za N») · najmij X · rozmawiaj z X (najemnik w karczmie: targ o cenę, albo towarzysz) · odpraw X · " +
+	"użyj X (załóż, wypij, naucz się) · atakuj X · rzuć X na Y · ulecz (najsilniejsze leczenie, jakie znasz) · uciekaj · obrona / natarcie / unik (postawa w walce, gdy świat ją zna) · oszczędź X / dobij X (wróg, który prosi o litość) · odpocznij · idź do X (budynek w osadzie; w środku także «sprzedam X za N») · najmij X · rozmawiaj z X (najemnik w karczmie: targ o cenę, albo towarzysz) · odpraw X · " +
 	"daj X Y (rzecz towarzyszowi) · odbierz X od Y · pokaż Y (karta towarzysza, także F1-F3) · autowalka · " +
 	"Imię, ulecz / rzuć X / atakuj X / wypij X (rozkaz dla towarzysza, np. «Lyrasa, ulecz załogę») · " +
 	"powiedz X · plecak · bestiariusz (także F4) · dziennik (co wiesz) · zlecenia · przyjmij (zlecenie kupca, u którego jesteś) · handluj z karawaną (gdy stoi obok) · zapisz · pomoc · wyjdź. Strzałki też chodzą, Tab otwiera plecak, a pusty Enter powtarza ostatnie polecenie."
@@ -85,6 +87,7 @@ var verbWords = []verbWord{
 	{"ulecz", VerbHeal}, {"wylecz", VerbHeal}, {"lecz", VerbHeal}, {"uzdrow", VerbHeal}, {"opatrz", VerbHeal}, {"uleczyc", VerbHeal},
 	{"oszczedz", VerbSpare}, {"daruj", VerbSpare}, {"pusc", VerbSpare}, {"wypusc", VerbSpare}, {"litosc", VerbSpare}, {"ulituj", VerbSpare}, {"zlituj", VerbSpare}, {"mercy", VerbSpare},
 	{"dobij", VerbExecute}, {"wykoncz", VerbExecute}, {"zgladz", VerbExecute}, {"stracic", VerbExecute}, {"stracenie", VerbExecute}, {"egzekuc", VerbExecute}, {"fatality", VerbExecute}, {"fatal", VerbExecute}, {"finisz", VerbExecute},
+	{"postaw", VerbStance}, {"obron", VerbStance}, {"garda", VerbStance}, {"natarc", VerbStance}, {"unik", VerbStance},
 	{"uciek", VerbFlee}, {"wiej", VerbFlee}, {"zwiewaj", VerbFlee}, {"ucieczka", VerbFlee},
 	{"odpocz", VerbRest}, {"spij", VerbRest}, {"przespij", VerbRest}, {"nocuj", VerbRest}, {"karczma", VerbRest},
 	{"rozmawiaj", VerbVisit}, {"porozmawiaj", VerbVisit}, {"pogadaj", VerbVisit}, {"handluj", VerbVisit}, {"kup", VerbVisit}, {"targuj", VerbVisit}, {"wejdz", VerbVisit}, {"odwiedz", VerbVisit},
@@ -168,6 +171,9 @@ func Parse(text string) Command {
 		spell, target, _ := strings.Cut(" "+strings.Join(rest, " ")+" ", " na ")
 
 		return Command{Verb: verb, Arg: argument(strings.Fields(spell)), Target: strings.TrimSpace(target)}
+	case VerbStance:
+		// "obrona" names the stance itself; "postawa natarcie" after the verb.
+		return Command{Verb: verb, Arg: strings.Join(words, " ")}
 	default:
 		return Command{Verb: verb, Arg: argument(rest)}
 	}

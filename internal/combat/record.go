@@ -78,7 +78,7 @@ type Recording struct {
 	Title    string        `json:"tytul"`
 	Terrain  world.Terrain `json:"teren,omitempty"`
 	Elements []ElementSpec `json:"elementy,omitempty"`
-	Steps    []Passage        `json:"kroki"`
+	Steps    []Passage     `json:"kroki"`
 }
 
 // Record plays a fight to its end like Play and keeps every step. With a

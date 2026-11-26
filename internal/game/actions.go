@@ -51,6 +51,8 @@ func (r *Realm) Execute(name string, command Command) {
 		r.flee(actor)
 	case VerbSpare, VerbExecute:
 		r.judge(actor, command.Arg, command.Verb == VerbSpare)
+	case VerbStance:
+		r.stance(actor, StanceOf(command.Arg))
 	case VerbUse:
 		r.use(actor, command.Arg)
 	case VerbSay:
