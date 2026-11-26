@@ -86,6 +86,12 @@ type Config struct {
 	// ShareURL is the server conversations are sent to when the player
 	// agrees (Esc → Udostępnij rozmowy); empty hides the option.
 	ShareURL string
+	// Combat29 switches on the fights of run29 (NEURO_WALKA29): elements,
+	// statuses, stances, morale, the utility AI and the fight acted out on
+	// the screen. CombatNarration is how they are told (NEURO_NARRATOR_WALKI:
+	// szablony, duzy or maly); empty picks duzy with a model, else szablony.
+	Combat29        bool
+	CombatNarration string
 }
 
 // Offline reports whether no model is configured, in which case the game
@@ -156,6 +162,9 @@ func Load() Config {
 		Images:        images(get("NEURO_IMAGES", "")),
 		Inspector:     inspector(get("NEURO_DEBUG", "")),
 		ShareURL:      strings.TrimSpace(get("NEURO_SHARE_URL", "")),
+
+		Combat29:        isOn(get("NEURO_WALKA29", "")),
+		CombatNarration: strings.ToLower(strings.TrimSpace(get("NEURO_NARRATOR_WALKI", ""))),
 	}
 }
 
