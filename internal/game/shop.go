@@ -363,13 +363,45 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 		request.Hint = "Gracz chce handlować, ale jest wieczór i kram zamknięty: odmów grzecznie, zaproś rano, nic nie sprzedawaj. " + request.Hint
 	}
 
+	r.stamp(&request, customer, text, session)
+
 	return decision, request, true
 }
 
-// HaggleRemember records an exchange in the conversation's history.
+// stamp gives a talk request the format of the talk model and, in v28, the
+// speaker's length budget, the voice director and the slots the realm adds
+// to the decision's: a shopkeeper may recommend and compare wares by their
+// price slots, and a hero who speaks of their wounds is told their health
+// by one.
+func (r *Realm) stamp(request *NarrateRequest, customer *player, text string, session *Session) {
+	request.Decision.Format = r.format
+	if r.format != FormatV28 {
+		return
+	}
+
+	request.Decision.Sentences = r.sentencesOf(customer.shop)
+	request.Director = r.director
+
+	shopkeeper := request.Role == "" && !r.investigation()
+	if outcome := request.Decision.Outcome; shopkeeper && (outcome == OutcomeChat && !request.Decision.Aside || outcome == OutcomeInfo) {
+		request.Slots = append(request.Slots, WareSlots(session.Wares(), session.Merchant.Currency)...)
+	}
+
+	if _, ok := r.wounds(customer, text); ok {
+		request.Slots = append(request.Slots, HealthSlot(customer.hp, customer.maxHP()))
+	}
+}
+
+// HaggleRemember records an exchange in the conversation's history. In v28
+// the history keeps lines without a voice tag: the model writes none, and
+// shown tagged past lines it would start writing them again.
 func (r *Realm) HaggleRemember(name, said, reply string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+
+	if r.format == FormatV28 {
+		_, reply = speech.SplitMood(reply)
+	}
 
 	if session := r.session(name); session != nil {
 		session.Remember(true, said)

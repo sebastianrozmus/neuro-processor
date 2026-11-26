@@ -122,6 +122,8 @@ type PersonSpec struct {
 	Talk        string            `json:"talk"`
 	Clues       []ClueSpec        `json:"clues,omitempty"`
 	Schedule    map[string]string `json:"schedule,omitempty"`
+	// Sentences is how long the person talks (v28); empty means the default.
+	Sentences Sentences `json:"zdania,omitempty"`
 }
 
 // ClueSpec is a piece of the truth: a fact with the conditions under which

@@ -17,6 +17,7 @@ Mały model wystarcza do rozmów, ale światy generuje wyraźnie słabsze niż d
 | `NEURO_LLM_MODEL`, `NEURO_LLM_BASE_URL`, `NEURO_LLM_API_KEY` | główny model; pusta nazwa to tryb offline |
 | `NEURO_TALK_MODEL`, `NEURO_TALK_BASE_URL`, `NEURO_TALK_API_KEY` | osobny model do kwestii postaci |
 | `NEURO_GM_MODEL` | osobny model Mistrza Gry (na serwerze `NEURO_TALK_BASE_URL`) |
+| `NEURO_TALK_FORMAT` | konwencja, w której uczono model rozmów: `v27` (domyślnie; kwoty cyframi, znacznik nastroju, np. run23) albo `v28` (kwoty jako sloty `{cena}` podstawiane przez grę z odmianą, bez znacznika nastroju, budżet zdań postaci `"zdania": [1, 3]`) |
 | `NEURO_WORLD_MODEL` | osobny model do generowania światów (także `_BASE_URL`, `_API_KEY`, `_CONTEXT`) |
 | `NEURO_LLM_MAX_TOKENS` | limit długości kwestii, np. `220`, co przyspiesza małe modele |
 | `NEURO_LLM_CONTEXT`, `NEURO_TALK_CONTEXT` | okno kontekstu w Ollamie; domyślnie 8192 dla głównego modelu |

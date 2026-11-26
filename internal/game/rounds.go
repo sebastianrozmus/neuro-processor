@@ -158,6 +158,10 @@ func (d Decision) Limit() string {
 		return PartLimit
 	}
 
+	if d.v28() {
+		return d.lengthLimit()
+	}
+
 	return ReplyLimit
 }
 

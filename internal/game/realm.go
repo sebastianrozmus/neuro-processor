@@ -101,6 +101,12 @@ type Realm struct {
 	// master narrates rounds of combat when the world has one.
 	master Narrator
 	record func(NarrateRequest, string)
+
+	// format is the convention the talk model was trained in; every talk
+	// request is stamped with it (SetFormat). Empty means v27.
+	format Format
+	// director, when set, gives v28 lines their voice direction.
+	director speech.Director
 }
 
 type player struct {

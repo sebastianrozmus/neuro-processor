@@ -32,6 +32,11 @@ type Config struct {
 	// TalkModel; empty leaves the fights to TalkModel. One fine-tune may
 	// word the characters better and the fights worse than another.
 	MasterModel string
+	// TalkFormat is the convention the talking model was trained in:
+	// "v27" (the default: amounts in digits, a mood tag in front, run23 and
+	// earlier) or "v28" (amounts as slots the game fills in, no mood tag,
+	// a length budget per character). NEURO_TALK_FORMAT.
+	TalkFormat string
 	// WorldBaseURL, WorldAPIKey and WorldModel name a model that only
 	// generates worlds, run in WorldContext tokens; empty WorldModel leaves
 	// that to the main model.
@@ -130,6 +135,7 @@ func Load() Config {
 		TalkAPIKey:    get("NEURO_TALK_API_KEY", get("NEURO_LLM_API_KEY", "")),
 		TalkModel:     get("NEURO_TALK_MODEL", ""),
 		MasterModel:   get("NEURO_GM_MODEL", ""),
+		TalkFormat:    talkFormat(get("NEURO_TALK_FORMAT", "")),
 		WorldBaseURL:  get("NEURO_WORLD_BASE_URL", get("NEURO_LLM_BASE_URL", defaultBaseURL)),
 		WorldAPIKey:   get("NEURO_WORLD_API_KEY", get("NEURO_LLM_API_KEY", "")),
 		WorldModel:    get("NEURO_WORLD_MODEL", ""),
@@ -151,6 +157,17 @@ func Load() Config {
 		Inspector:     inspector(get("NEURO_DEBUG", "")),
 		ShareURL:      strings.TrimSpace(get("NEURO_SHARE_URL", "")),
 	}
+}
+
+// talkFormat reads the format of the talking model: v28, or v27 for
+// anything else.
+func talkFormat(value string) string {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "v28", "28":
+		return "v28"
+	}
+
+	return "v27"
 }
 
 // blocks reads the block-character setting; anything unknown means quad.

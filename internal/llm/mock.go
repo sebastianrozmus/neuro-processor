@@ -15,7 +15,8 @@ func (Mock) Interpret(_ context.Context, request game.InterpretRequest) (game.In
 	return game.Read(request).Alone(), nil
 }
 
-// Narrate returns the canned line for the decision.
+// Narrate returns the canned line for the decision, as a narrator of the
+// decision's format writes it (with slots in v28).
 func (Mock) Narrate(_ context.Context, request game.NarrateRequest) (string, error) {
-	return request.Decision.Fallback(), nil
+	return request.Decision.FallbackSlots(), nil
 }

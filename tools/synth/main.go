@@ -55,10 +55,16 @@ func main() {
 		fights = flag.Int("fights", 0, "how many fights to narrate")
 		seed   = flag.Int64("seed", time.Now().UnixNano(), "seed of the situations")
 		out    = flag.String("out", "", "file to append the talks to (default: synth.jsonl in the game's data folder)")
+		format = flag.String("format", "", "talk format of the prompts and replies: v27 or v28 (default: NEURO_TALK_FORMAT, else v27)")
 	)
 	flag.Parse()
 
 	cfg := config.Load()
+	if *format == "" {
+		*format = cfg.TalkFormat
+	}
+
+	talkFormat := game.ParseFormat(*format)
 	if cfg.Offline() {
 		fmt.Fprintln(os.Stderr, "synth: a model is needed: set NEURO_LLM_MODEL (and NEURO_LLM_BASE_URL) or put them in .env.local")
 		os.Exit(1)
@@ -100,6 +106,7 @@ func main() {
 		}
 
 		realm := game.NewRealm(built, rng.Int63())
+		realm.SetFormat(talkFormat, nil)
 		hero := realm.Join(heroNames[rng.Intn(len(heroNames))], avatarIDs[rng.Intn(len(avatarIDs))])
 		shop := built.Shops[rng.Intn(len(built.Shops))]
 		realm.Execute(hero, game.Parse("idź do "+shop.Name))
@@ -248,17 +255,19 @@ func exchange(client *llm.Client, sink *sink, realm *game.Realm, hero, line stri
 	ctx, cancel := context.WithTimeout(context.Background(), turnTimeout)
 	defer cancel()
 
-	reply, err := game.Narrate(ctx, client, narrate)
+	reply, err := game.NarrateReply(ctx, client, narrate, nil)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "   odrzucone: %v\n", err)
 
 		return "", false
 	}
 
-	realm.HaggleRemember(hero, line, reply)
-	sink.write(narrate, reply)
+	// The talk goes on with the line as said; the record keeps it as the
+	// model wrote it, which in v28 is with slots and without a tag.
+	realm.HaggleRemember(hero, line, reply.Text)
+	sink.write(narrate, reply.Raw)
 
-	return reply, true
+	return reply.Text, true
 }
 
 // brawl walks a hero with a hired companion into the nearest monsters and

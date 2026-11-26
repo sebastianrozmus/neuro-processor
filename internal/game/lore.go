@@ -1172,7 +1172,13 @@ func (r *Realm) wounds(customer *player, text string) (string, bool) {
 		cure = "Opatrujesz drużynę w walce; teraz możesz tylko obejrzeć rany i poradzić odpoczynek w osadzie albo miksturę."
 	}
 
-	return fmt.Sprintf("Gracz mówi o swoich ranach; naprawdę %s (zdrowie %d z %d). Odpowiedz na to po swojemu. %s Nie obiecuj leczenia, którego nie ma.", state, customer.hp, customer.maxHP(), cure), true
+	health := fmt.Sprintf("zdrowie %d z %d", customer.hp, customer.maxHP())
+	if r.format == FormatV28 {
+		// Asked, the keeper tells the numbers by a slot (HealthSlot).
+		health = "zdrowie: {" + slotHealth + "}"
+	}
+
+	return fmt.Sprintf("Gracz mówi o swoich ranach; naprawdę %s (%s). Odpowiedz na to po swojemu. %s Nie obiecuj leczenia, którego nie ma.", state, health, cure), true
 }
 
 // familyWords ask about the keeper's own family and past: told nothing,

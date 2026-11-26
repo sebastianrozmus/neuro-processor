@@ -29,7 +29,7 @@ func (r *Realm) investigation() bool {
 func (r *Realm) personSpec(index int) world.ShopSpec {
 	person := r.world.People[index]
 
-	return world.ShopSpec{Name: person.Name, Keeper: person.Name, Persona: person.Description + " " + person.Talk, Greeting: person.Talk}
+	return world.ShopSpec{Name: person.Name, Keeper: person.Name, Persona: person.Description + " " + person.Talk, Greeting: person.Talk, Sentences: person.Sentences}
 }
 
 // personMerchant is a person as a talking partner: nothing to sell, a

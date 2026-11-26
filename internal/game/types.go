@@ -136,6 +136,17 @@ func (m Mood) FitTag(tag string) string {
 	return tag
 }
 
+// Tag is the voice tag a line spoken in this mood carries when the narrator
+// writes none (v28): the tag fitMood puts in place of a contradicting one,
+// and calm for a calm mood or none.
+func (m Mood) Tag() string {
+	if rule, ok := moodTags[m]; ok && m != MoodCalm {
+		return rule.fit
+	}
+
+	return "spokój"
+}
+
 // fitMood puts the right tag in front of a line: "[gniew] …" from a calm
 // keeper becomes "[spokój] …". Lines without a tag stay as they are.
 func fitMood(text string, mood Mood) string {
@@ -193,6 +204,11 @@ type Decision struct {
 	// Aside marks talk that is no occasion to sell: an apology, a
 	// threat, a question from outside the world.
 	Aside bool
+	// Format is the convention the talk model was trained in: empty or
+	// FormatV27 for amounts in digits and a mood tag, FormatV28 for slots.
+	Format Format
+	// Sentences is how long the speaker talks, in the v28 format.
+	Sentences world.Sentences
 }
 
 // Line is one entry of the dialogue history.

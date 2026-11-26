@@ -162,11 +162,33 @@ type BossSpec struct {
 // CompanionSpec is a hero for hire, waiting in a settlement's inn. A legend
 // is far stronger than the rest and is not bought but paid by the day.
 type CompanionSpec struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	Role        Role   `json:"role"`
-	Tier        int    `json:"tier"`
-	Legend      bool   `json:"legend,omitempty"`
+	Name        string    `json:"name"`
+	Description string    `json:"description"`
+	Role        Role      `json:"role"`
+	Tier        int       `json:"tier"`
+	Legend      bool      `json:"legend,omitempty"`
+	Sentences   Sentences `json:"zdania,omitempty"`
+}
+
+// Sentences is how long a character talks: at least and at most so many
+// sentences a line, e.g. [1, 3] for a curt smith and [2, 6] for a
+// storyteller. Empty or invalid means DefaultSentences. Only the v28 talk
+// format uses it; v27 keeps its fixed limits.
+type Sentences []int
+
+// DefaultSentences is the length of a line of anyone without a budget.
+var DefaultSentences = [2]int{1, 3}
+
+// maxSentences caps a budget: a line longer than that is a monologue.
+const maxSentences = 10
+
+// Range is the budget as the lowest and highest count of sentences.
+func (s Sentences) Range() (int, int) {
+	if len(s) != 2 || s[0] < 1 || s[1] < s[0] || s[1] > maxSentences {
+		return DefaultSentences[0], DefaultSentences[1]
+	}
+
+	return s[0], s[1]
 }
 
 // ItemSpec is a kind of item of tier 1 to 3.
@@ -194,6 +216,8 @@ type ShopSpec struct {
 	Keeper   string   `json:"keeper"`
 	Persona  string   `json:"persona"`
 	Greeting string   `json:"greeting"`
+	// Sentences is how long the keeper talks (v28); empty means the default.
+	Sentences Sentences `json:"zdania,omitempty"`
 }
 
 // OriginSpec is the record of a world's generation.

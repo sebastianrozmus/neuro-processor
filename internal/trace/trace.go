@@ -131,6 +131,27 @@ func (l *Log) AddSpeech(speech Speech) {
 	l.write(map[string]any{"speech": speech})
 }
 
+// Event is something worth noting that is neither a call nor speech: a
+// reply the game had to cut for running far past its length.
+type Event struct {
+	At   time.Time `json:"at"`
+	Kind string    `json:"kind"`
+	Who  string    `json:"who,omitempty"`
+	Text string    `json:"text"`
+}
+
+// AddEvent notes an event in the file of the log, if it has one.
+func (l *Log) AddEvent(event Event) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	if event.At.IsZero() {
+		event.At = time.Now()
+	}
+
+	l.write(map[string]any{"event": event})
+}
+
 func (l *Log) write(entry any) {
 	if l.file == nil {
 		return
