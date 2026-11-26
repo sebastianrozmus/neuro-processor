@@ -3,6 +3,7 @@ package game
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
@@ -37,5 +38,29 @@ func TestDeedsOfAFightReachTheCompanions(t *testing.T) {
 	realm.witnessFight(hero, []combat.Event{{Kind: combat.EvFled, Deed: combat.DeedAbandoned}})
 	if last := rel.deeds[len(rel.deeds)-1].event; last != EventAbandoned || rel.deeds[len(rel.deeds)-2].event != EventFled {
 		t.Errorf("deeds: %+v", rel.deeds)
+	}
+}
+
+func TestDisloyalCompanionsRefuseDanger(t *testing.T) {
+	for _, loyal := range []bool{false, true} {
+		realm := partyRealm(t)
+		realm.SetRoundTimeout(time.Hour)
+		realm.SetCombat(combat.Features{Loyalty: true}, false)
+		hero := realm.players[enlist(realm, "Ala")]
+		hero.hp = 999
+		member := recruit(realm, hero, 0)
+		member.hp = 3
+
+		trust := map[bool]float64{false: -1, true: 1}[loyal]
+		hero.relations = map[string]*relation{"Bogna Topór": {Relation: Relation{Trust: trust, Respect: trust}}}
+
+		do(realm, hero.name, "e")
+		current := realm.fightOf(hero)
+
+		realm.carry(current, member, Parse("atakuj"))
+
+		if refused := logged(realm, hero.name, "Bogna Topór odmawia: za duże ryzyko."); refused == loyal {
+			t.Errorf("loyal %v: refused %v", loyal, refused)
+		}
 	}
 }
