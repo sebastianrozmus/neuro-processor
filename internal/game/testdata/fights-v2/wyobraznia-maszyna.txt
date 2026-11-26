@@ -1,0 +1,16 @@
+Ala atakuje: Okaz traci 3 zdrowia (pancerz).
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala atakuje: Okaz traci 5 zdrowia (pancerz).
+Okaz atakuje: Ala traci 8 zdrowia.
+Ala atakuje: Okaz traci 4 zdrowia (pancerz).
+Okaz atakuje: Ala traci 9 zdrowia.
+Ala atakuje: Okaz traci 4 zdrowia (pancerz).
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala atakuje: Okaz traci 6 zdrowia (pancerz).
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala atakuje: Okaz traci 6 zdrowia (pancerz).
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala atakuje: Okaz traci 5 zdrowia (pancerz).
+Okaz atakuje: Ala traci 9 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 29/58

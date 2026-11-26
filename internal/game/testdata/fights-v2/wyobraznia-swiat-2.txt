@@ -1,0 +1,30 @@
+Ala atakuje: Zdziczały Pies traci 7 zdrowia.
+Zdziczały Pies atakuje: Ala traci 5 zdrowia.
+Rój Much Trupich atakuje: Ala traci 2 zdrowia.
+Rój Much Trupich atakuje: Bogna Topór traci 2 zdrowia.
+Szabrownik atakuje: Ala traci 9 zdrowia.
+Bogna Topór atakuje: Zdziczały Pies traci 7 zdrowia.
+Ala atakuje: Zdziczały Pies traci 8 zdrowia.
+Zdziczały Pies pada.
+Rój Much Trupich atakuje: Ala traci 3 zdrowia.
+Rój Much Trupich atakuje: Bogna Topór traci 3 zdrowia.
+Szabrownik atakuje: Bogna Topór traci 12 zdrowia.
+Bogna Topór atakuje: Rój Much Trupich traci 6 zdrowia.
+Ala atakuje: Rój Much Trupich traci 9 zdrowia.
+Rój Much Trupich atakuje: Bogna Topór traci 3 zdrowia.
+Rój Much Trupich atakuje: Ala traci 2 zdrowia.
+Szabrownik atakuje: Bogna Topór traci 12 zdrowia.
+Bogna Topór pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.
+Ala atakuje: Rój Much Trupich traci 7 zdrowia.
+Rój Much Trupich pada.
+Szabrownik atakuje: Ala traci 9 zdrowia.
+Ala atakuje: Szabrownik traci 4 zdrowia (tarcza).
+Szabrownik atakuje: Ala traci 12 zdrowia.
+Ala atakuje: Szabrownik traci 8 zdrowia.
+Szabrownik atakuje: Ala traci 9 zdrowia.
+Ala atakuje: Szabrownik traci 5 zdrowia (tarcza).
+Szabrownik atakuje: Ala traci 11 zdrowia.
+Ala atakuje: Szabrownik traci 4 zdrowia (tarcza).
+Szabrownik atakuje: Ala traci 9 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 32/64, Bogna Topór 0/30

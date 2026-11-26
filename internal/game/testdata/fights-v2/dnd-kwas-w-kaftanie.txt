@@ -1,0 +1,17 @@
+Ala atakuje (k20: 13): Okaz traci 3 zdrowia.
+Okaz atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Ala atakuje (k20: 10): Okaz traci 3 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia. Kwas przeżera zbroję.
+Ala atakuje (k20: 13): Okaz traci 4 zdrowia.
+Okaz atakuje: Ala traci 8 zdrowia. Kwas przeżera zbroję.
+Ala atakuje (k20: 10): Okaz traci 2 zdrowia.
+Okaz atakuje: Ala traci 4 zdrowia. Kwas przeżera zbroję.
+Ala atakuje (k20: 12): Okaz traci 1 zdrowia.
+Okaz atakuje: Ala traci 3 zdrowia. Kwas przeżera zbroję.
+Ala atakuje (k20: 11): Okaz traci 4 zdrowia.
+Okaz atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Ala atakuje (k20: 17): Okaz traci 2 zdrowia.
+Okaz pada.
+Zwycięstwo! Łup na głowę: 17 kapsli, doświadczenie: 10.
+Na ziemi leży: Księga Fali.
+== koniec: Ala 19/40

@@ -111,6 +111,23 @@ type Realm struct {
 	// fightTap, when set, receives every rules' line of every fight as it
 	// is told, numbers and all: the golden fight logs record through it.
 	fightTap func(string)
+
+	// seed is the world's seed; every fight's own dice are seeded from it,
+	// the tile and fightSerial, the number of fights begun so far.
+	// legacyRNG makes fights roll the world's dice, as before run29.
+	seed        int64
+	fightSerial int
+	legacyRNG   bool
+}
+
+// SetLegacyCombatRNG makes fights roll the world's shared dice instead of
+// their own stream, as the game did before run29: for comparing with old
+// logs only.
+func (r *Realm) SetLegacyCombatRNG(legacy bool) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	r.legacyRNG = legacy
 }
 
 type player struct {
@@ -219,6 +236,7 @@ func NewRealm(built *world.World, seed int64) *Realm {
 		markup:       map[string]int{},
 		slain:        map[string]int{},
 		rng:          rand.New(rand.NewSource(seed)),
+		seed:         seed,
 		roundTimeout: DefaultRoundTimeout,
 		players:      map[string]*player{},
 		monsters:     make([][]*monster, len(built.Tiles)),

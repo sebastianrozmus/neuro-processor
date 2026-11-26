@@ -239,13 +239,22 @@ func presetFoes(index int) func(*testing.T, *Realm, *player) world.Point {
 	}
 }
 
+// goldenRun is how a golden fight is played: on the world's dice, as
+// before run29 (legacy), or on the fight's own; drain draws so many numbers
+// from the world's dice before the fight, as the weather or the pulse would.
+type goldenRun struct {
+	legacy bool
+	drain  int
+}
+
 // playGolden plays one scripted fight and returns its log.
-func playGolden(t *testing.T, script goldenFight, mode world.Mode) string {
+func playGolden(t *testing.T, script goldenFight, mode world.Mode, run goldenRun) string {
 	t.Helper()
 
 	realm := partyRealm(t)
 	realm.world.Mode = mode
 	realm.SetRoundTimeout(time.Hour)
+	realm.SetLegacyCombatRNG(run.legacy)
 
 	var log strings.Builder
 	realm.fightTap = func(line string) { log.WriteString(line + "\n") }
@@ -253,6 +262,10 @@ func playGolden(t *testing.T, script goldenFight, mode world.Mode) string {
 	name := enlist(realm, "Ala")
 	hero := realm.players[name]
 	at := script.setup(t, realm, hero)
+
+	for range run.drain {
+		realm.rng.Int63()
+	}
 
 	hero.pos, hero.prev = home, home
 	realm.Move(name, at.X-home.X, at.Y-home.Y)
@@ -313,9 +326,56 @@ func turnPassed(current *fight, before [2]int) bool {
 	return [2]int{current.round, current.turn} != before
 }
 
+// goldenName names a golden fight of a mode.
+func goldenName(mode world.Mode, script goldenFight) string {
+	return fmt.Sprintf("%s-%s", map[world.Mode]string{world.ModeImagination: "wyobraznia", world.ModeDnD: "dnd"}[mode], script.name)
+}
+
+// TestGoldenFights checks both generations of the logs: testdata/fights,
+// recorded before run29 and replayed on the world's dice (legacyRNG), and
+// testdata/fights-v2, every fight on its own dice.
 func TestGoldenFights(t *testing.T) {
-	dir := filepath.Join("testdata", "fights")
-	if *updateFights {
+	for _, generation := range []struct {
+		dir    string
+		legacy bool
+	}{{"fights", true}, {"fights-v2", false}} {
+		t.Run(generation.dir, func(t *testing.T) {
+			checkGolden(t, filepath.Join("testdata", generation.dir), goldenRun{legacy: generation.legacy})
+		})
+	}
+}
+
+// TestFightDiceIgnoreTheWorld plays the golden fights after the world's
+// dice were drawn from in between: on the fight's own dice nothing of the
+// fight changes. Only the spoils, which the world's dice still decide, may.
+func TestFightDiceIgnoreTheWorld(t *testing.T) {
+	spoils := func(log string) string {
+		if at := strings.Index(log, "Zwycięstwo!"); at >= 0 {
+			return log[:at]
+		}
+
+		return log
+	}
+
+	for _, mode := range []world.Mode{world.ModeImagination, world.ModeDnD} {
+		for _, script := range goldenFights() {
+			plain := playGolden(t, script, mode, goldenRun{})
+			drained := playGolden(t, script, mode, goldenRun{drain: 37})
+
+			if spoils(plain) != spoils(drained) {
+				t.Errorf("%s: the world's dice changed the fight:\n%s", goldenName(mode, script), firstDifference(spoils(plain), spoils(drained)))
+			}
+		}
+	}
+}
+
+func checkGolden(t *testing.T, dir string, run goldenRun) {
+	t.Helper()
+
+	// The logs of before run29 are never recorded again: they are the
+	// reference the legacy dice must replay.
+	update := *updateFights && !run.legacy
+	if update {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -326,13 +386,13 @@ func TestGoldenFights(t *testing.T) {
 	for _, mode := range []world.Mode{world.ModeImagination, world.ModeDnD} {
 		for _, script := range goldenFights() {
 			count++
-			name := fmt.Sprintf("%s-%s", map[world.Mode]string{world.ModeImagination: "wyobraznia", world.ModeDnD: "dnd"}[mode], script.name)
+			name := goldenName(mode, script)
 
 			t.Run(name, func(t *testing.T) {
-				got := playGolden(t, script, mode)
+				got := playGolden(t, script, mode, run)
 				path := filepath.Join(dir, name+".txt")
 
-				if *updateFights {
+				if update {
 					if err := os.WriteFile(path, []byte(got), 0o644); err != nil {
 						t.Fatal(err)
 					}
@@ -375,4 +435,26 @@ func firstDifference(want, got string) string {
 	}
 
 	return "(same lines)"
+}
+
+// TestFightSerialIsSaved keeps the count of fights across a save: a loaded
+// world seeds its next fight anew instead of replaying the first.
+func TestFightSerialIsSaved(t *testing.T) {
+	realm := testRealm(t)
+	hero := enlist(realm, "Ala")
+	do(realm, hero, "e")
+
+	current := realm.fightOf(realm.players[hero])
+	if current == nil || current.serial != 1 || current.rng == nil {
+		t.Fatalf("fight = %+v", current)
+	}
+
+	restored, err := Restore(realm.State(hero), 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if restored.fightSerial != 1 {
+		t.Errorf("fight serial after loading = %d", restored.fightSerial)
+	}
 }

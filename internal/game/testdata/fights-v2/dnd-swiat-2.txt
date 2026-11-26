@@ -1,0 +1,34 @@
+Zdziczały Pies atakuje: Ala traci 7 zdrowia.
+Ala atakuje (k20: 17): Zdziczały Pies traci 2 zdrowia.
+Bogna Topór podchodzi.
+Rój Much Trupich zbliża się.
+Szabrownik zbliża się.
+Zdziczały Pies atakuje: Ala traci 4 zdrowia.
+Ala atakuje (k20: 14): Zdziczały Pies traci 2 zdrowia.
+Bogna Topór podchodzi.
+Rój Much Trupich atakuje: Ala traci 4 zdrowia.
+Szabrownik atakuje: Ala traci 5 zdrowia.
+Zdziczały Pies atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Ala atakuje (k20: 14): Zdziczały Pies traci 3 zdrowia.
+Bogna Topór podchodzi.
+Rój Much Trupich atakuje: Ala traci 6 zdrowia.
+Szabrownik atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Zdziczały Pies atakuje: Ala traci 8 zdrowia.
+Ala atakuje (k20: 16): Zdziczały Pies traci 1 zdrowia.
+Bogna Topór podchodzi.
+Rój Much Trupich atakuje: Ala traci 3 zdrowia.
+Szabrownik atakuje: Ala traci 9 zdrowia.
+Zdziczały Pies atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Ala atakuje (k20: 17): Zdziczały Pies traci 3 zdrowia.
+Bogna Topór podchodzi.
+Rój Much Trupich atakuje: Ala traci 7 zdrowia.
+Szabrownik atakuje: Ala traci 7 zdrowia.
+Zdziczały Pies atakuje: Ala. Pudło (k20: 5 przeciw KP 10).
+Zdziczały Pies atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
+Ala atakuje (k20: 20, trafienie krytyczne!): Zdziczały Pies traci 7 zdrowia.
+Zdziczały Pies pada.
+Bogna Topór podchodzi.
+Rój Much Trupich atakuje: Ala traci 3 zdrowia.
+Szabrownik atakuje: Ala traci 6 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 32/64, Bogna Topór 30/30

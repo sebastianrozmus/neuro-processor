@@ -53,6 +53,9 @@ type State struct {
 	// Lost and Mistakes are the state of a case or a timed game.
 	Lost     bool `json:"lost,omitempty"`
 	Mistakes int  `json:"mistakes,omitempty"`
+	// FightSerial counts the fights begun: every fight's dice are seeded
+	// from it, so a loaded world does not replay the fights of the saved one.
+	FightSerial int `json:"fight_serial,omitempty"`
 }
 
 // CaravanState is the saved caravan.
@@ -286,6 +289,7 @@ func (r *Realm) State(host string) State {
 	state.Done = sortedKeys(r.story.done)
 	state.Day, state.Markup, state.Slain, state.Weather = r.day, r.markup, r.slain, r.weather
 	state.Lost, state.Mistakes = r.lost, r.story.mistakes
+	state.FightSerial = r.fightSerial
 
 	if r.caravan != nil {
 		state.Caravan = &CaravanState{Pos: r.caravan.pos, Goal: r.caravan.goal}
@@ -396,6 +400,7 @@ func Restore(state State, seed int64) (*Realm, error) {
 	realm := NewRealm(built, seed)
 	realm.revealed = append([]bool(nil), state.Revealed...)
 	realm.won, realm.lost, realm.story.mistakes = state.Won, state.Lost, max(state.Mistakes, 0)
+	realm.fightSerial = max(state.FightSerial, 0)
 
 	for _, flag := range state.Flags {
 		realm.story.flags[flag] = true

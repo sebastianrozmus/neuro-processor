@@ -1,0 +1,17 @@
+Szef atakuje: Ala traci 19 zdrowia.
+Ala atakuje: Szef traci 22 zdrowia.
+Bogna Topór atakuje: Szef traci 5 zdrowia.
+Szef atakuje: Ala traci 16 zdrowia.
+Ala atakuje: Szef traci 31 zdrowia.
+Bogna Topór atakuje: Szef traci 6 zdrowia.
+Szef atakuje: Ala traci 24 zdrowia.
+Ala atakuje: Szef traci 31 zdrowia.
+Bogna Topór atakuje: Szef traci 7 zdrowia.
+Szef atakuje: Bogna Topór traci 23 zdrowia.
+Szef atakuje: Bogna Topór traci 21 zdrowia.
+Bogna Topór pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.
+Ala atakuje: Szef traci 27 zdrowia.
+Szef atakuje: Ala traci 24 zdrowia.
+Szef atakuje: Ala traci 34 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 47/94, Bogna Topór 0/30

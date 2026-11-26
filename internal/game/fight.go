@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	"math/rand"
 	"regexp"
 	"slices"
 	"sort"
@@ -9,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
@@ -45,6 +47,21 @@ type fight struct {
 	// beaten are the monsters of a won fight, cleared from the tile before
 	// the last round is told: the master still sees them, as fallen.
 	beaten []*monster
+	// serial numbers the fight among the realm's; rng is its own stream
+	// of dice, seeded from the world's seed, the tile and the serial. The
+	// spoils of a won fight are still drawn from the world's dice.
+	serial int
+	rng    *rand.Rand
+}
+
+// dice is the stream the rolls of a fight come from: its own, unless the
+// realm plays by the dice it had before fights got their own (legacyRNG).
+func (r *Realm) dice(current *fight) *rand.Rand {
+	if r.legacyRNG || current == nil || current.rng == nil {
+		return r.rng
+	}
+
+	return current.rng
 }
 
 // Attack hits the chosen living monster with whoever has the turn, if the
@@ -143,13 +160,13 @@ func (r *Realm) attack(leader *player, named string, index int) {
 // decides whether it lands and the weapon's die what it does.
 func (r *Realm) strike(current *fight, who unit, foe *monster) {
 	if !r.dnd() {
-		r.hit(current, foe, r.roll(who.might()), BlowHit, who.label(), who.label()+" atakuje: ")
+		r.hit(current, foe, r.roll(current, who.might()), BlowHit, who.label(), who.label()+" atakuje: ")
 
 		return
 	}
 
 	strength := Modifier(who.scores()[Strength])
-	hit, crit, roll := r.attackRoll(proficiency(levelOf(who))+strength, monsterClass(foe))
+	hit, crit, roll := r.attackRoll(current, proficiency(levelOf(who))+strength, monsterClass(foe))
 
 	if !hit {
 		r.tellFight(current, fmt.Sprintf("%s atakuje: %s. Pudło (k20: %d przeciw KP %d).", who.label(), r.foeName(current.pos, foe), roll, monsterClass(foe)))
@@ -158,11 +175,11 @@ func (r *Realm) strike(current *fight, who unit, foe *monster) {
 	}
 
 	die := weaponDie(who)
-	damage := r.d(die) + strength
+	damage := r.d(current, die) + strength
 	prefix := fmt.Sprintf("%s atakuje (k20: %d): ", who.label(), roll)
 
 	if crit {
-		damage += r.d(die)
+		damage += r.d(current, die)
 		prefix = fmt.Sprintf("%s atakuje (k20: 20, trafienie krytyczne!): ", who.label())
 	}
 
@@ -190,7 +207,7 @@ func (r *Realm) flee(runner *player) {
 	}
 
 	// Nimble heroes slip away more often.
-	if r.rng.Intn(100) >= fleePercent+5*Modifier(runner.abilities[Dexterity]) {
+	if r.dice(current).Intn(100) >= fleePercent+5*Modifier(runner.abilities[Dexterity]) {
 		r.tellFight(current, runner.label()+" próbuje uciec, bez skutku.")
 		r.next(current)
 
@@ -274,7 +291,7 @@ func (r *Realm) hit(current *fight, foe *monster, damage int, kind BlowKind, fro
 	switch {
 	case foe.shape == "spirit" && kind == BlowHit:
 		damage, note = max(1, damage/2), " (widmo)"
-	case foe.shape == "humanoid" && kind == BlowHit && r.rng.Intn(shieldChance) == 0:
+	case foe.shape == "humanoid" && kind == BlowHit && r.dice(current).Intn(shieldChance) == 0:
 		damage, note = max(1, damage/2), " (tarcza)"
 	case foe.shape == "machine":
 		damage, note = max(1, damage-foe.tier-1), " (pancerz)"
@@ -306,7 +323,9 @@ func (r *Realm) engage(joiner *player) {
 	r.tell(joiner, "Walka! Przeciwnicy: "+join(names)+".")
 
 	if current == nil {
-		current = &fight{pos: joiner.pos, members: []string{joiner.name}}
+		r.fightSerial++
+		current = &fight{pos: joiner.pos, members: []string{joiner.name}, serial: r.fightSerial}
+		current.rng = combat.NewRNG(combat.FightSeed(r.seed, joiner.pos, current.serial))
 		r.fights[joiner.pos] = current
 		r.startRound(current)
 		r.proceed(current)
@@ -550,15 +569,15 @@ func (r *Realm) monsterStrikes(current *fight, foe *monster) {
 		}
 
 		if foe.shape == "insect" && len(targets) > 1 {
-			first := r.rng.Intn(len(targets))
-			second := (first + 1 + r.rng.Intn(len(targets)-1)) % len(targets)
+			first := r.dice(current).Intn(len(targets))
+			second := (first + 1 + r.dice(current).Intn(len(targets)-1)) % len(targets)
 			r.maul(current, foe, targets[first], 2)
 			r.maul(current, foe, targets[second], 2)
 
 			continue
 		}
 
-		r.maul(current, foe, targets[r.rng.Intn(len(targets))], 1)
+		r.maul(current, foe, targets[r.dice(current).Intn(len(targets))], 1)
 	}
 }
 
@@ -592,7 +611,7 @@ func (r *Realm) maul(current *fight, foe *monster, struck unit, share int) {
 			}
 		}
 
-		hit, crit, roll := r.attackRoll(bonus, class)
+		hit, crit, roll := r.attackRoll(current, bonus, class)
 		if !hit {
 			r.tellFight(current, fmt.Sprintf("%s atakuje: %s. Pudło (k20: %d przeciw KP %d).", r.foeName(current.pos, foe), struck.label(), roll, class))
 
@@ -606,12 +625,12 @@ func (r *Realm) maul(current *fight, foe *monster, struck unit, share int) {
 		}
 
 		for range count {
-			damage += r.d(sides)
+			damage += r.d(current, sides)
 		}
 
 		damage = (damage + plus) / share
 	} else {
-		damage = r.roll(foe.attack) / share
+		damage = r.roll(current, foe.attack) / share
 
 		if foe.shape == "blob" {
 			if struck.guard() > 0 {
@@ -632,7 +651,7 @@ func (r *Realm) maul(current *fight, foe *monster, struck unit, share int) {
 	r.blowBy(current.pos, -1, -damage, BlowWound, r.foeName(current.pos, foe), struck.label())
 
 	if foe.shape == "serpent" && struck.health() > 0 {
-		if r.dnd() && r.save(Modifier(struck.scores()[Constitution]), 10+2*foe.tier) {
+		if r.dnd() && r.save(current, Modifier(struck.scores()[Constitution]), 10+2*foe.tier) {
 			note += " Rzut obronny udany: jad nie działa."
 		} else {
 			struck.setVenom(poisonRounds)
@@ -950,8 +969,8 @@ func (r *Realm) timeUp(current *fight) {
 	r.next(current)
 }
 
-func (r *Realm) roll(base int) int {
-	return base + r.rng.Intn(base/2+1)
+func (r *Realm) roll(current *fight, base int) int {
+	return base + r.dice(current).Intn(base/2+1)
 }
 
 func (r *Realm) fightOf(member *player) *fight {

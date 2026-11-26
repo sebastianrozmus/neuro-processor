@@ -1,0 +1,15 @@
+Szczur Polny 2 atakuje: Ala traci 3 zdrowia.
+Ala atakuje (k20: 10): Szczur Polny 2 traci 3 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 6 zdrowia.
+Szczur Polny 2 atakuje: Ala traci 10 zdrowia. Trafienie krytyczne!
+Ala atakuje (k20: 12): Szczur Polny 1 traci 2 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 8 zdrowia.
+Szczur Polny 2 atakuje: Ala traci 3 zdrowia.
+Ala atakuje (k20: 14): Szczur Polny 1 traci 3 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 6 zdrowia.
+Szczur Polny 2 atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Ala atakuje (k20: 17): Szczur Polny 1 traci 2 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 3 zdrowia.
+Szczur Polny 2 atakuje: Ala traci 3 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 20/40

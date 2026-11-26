@@ -1,0 +1,7 @@
+Okaz atakuje: Ala traci 13 zdrowia.
+Ala atakuje: Okaz traci 3 zdrowia.
+Okaz atakuje: Ala traci 14 zdrowia.
+Ala atakuje: Okaz traci 3 zdrowia.
+Okaz atakuje: Ala traci 14 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 20/40

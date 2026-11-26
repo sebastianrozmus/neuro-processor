@@ -1,0 +1,33 @@
+Bagienny Szczur atakuje: Ala traci 7 zdrowia.
+Ala atakuje (k20: 17): Bagienny Szczur traci 2 zdrowia.
+Bogna Topór podchodzi.
+Błędny Ognik atakuje: Ala traci 4 zdrowia.
+Topielec zbliża się.
+Bagienny Szczur atakuje: Ala traci 8 zdrowia.
+Ala atakuje (k20: 10): Bagienny Szczur traci 2 zdrowia.
+Bogna Topór podchodzi.
+Błędny Ognik atakuje: Ala traci 4 zdrowia.
+Topielec zbliża się.
+Bagienny Szczur atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Ala atakuje (k20: 14): Bagienny Szczur traci 3 zdrowia.
+Bogna Topór podchodzi.
+Błędny Ognik atakuje: Ala traci 6 zdrowia.
+Topielec zbliża się.
+Bagienny Szczur atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Ala atakuje (k20: 17): Bagienny Szczur traci 2 zdrowia.
+Bogna Topór podchodzi.
+Błędny Ognik atakuje: Ala traci 3 zdrowia.
+Topielec atakuje: Ala traci 8 zdrowia.
+Bagienny Szczur atakuje: Ala traci 4 zdrowia.
+Ala atakuje (k20: 20, trafienie krytyczne!): Bagienny Szczur traci 2 zdrowia.
+Bogna Topór podchodzi.
+Błędny Ognik atakuje: Ala traci 4 zdrowia.
+Topielec atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Bagienny Szczur atakuje: Ala traci 8 zdrowia.
+Bagienny Szczur atakuje: Ala traci 6 zdrowia.
+Ala atakuje (k20: 20, trafienie krytyczne!): Bagienny Szczur traci 7 zdrowia.
+Bagienny Szczur pada.
+Bogna Topór podchodzi.
+Błędny Ognik atakuje: Ala traci 3 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 32/64, Bogna Topór 30/30

@@ -522,11 +522,11 @@ func (r *Realm) castPower(current *fight, who unit, power world.ItemSpec, named 
 			return false
 		}
 
-		damage := power.Power() + r.rng.Intn(power.Power()/4+1)
+		damage := power.Power() + r.dice(current).Intn(power.Power()/4+1)
 
 		if r.dnd() {
 			// A spell attack: the d20 plus proficiency and intellect.
-			hit, crit, roll := r.attackRoll(proficiency(levelOf(who))+Modifier(who.scores()[Intelligence]), monsterClass(foe))
+			hit, crit, roll := r.attackRoll(current, proficiency(levelOf(who))+Modifier(who.scores()[Intelligence]), monsterClass(foe))
 
 			switch {
 			case !hit:
@@ -564,7 +564,7 @@ func (r *Realm) castPower(current *fight, who unit, power world.ItemSpec, named 
 
 		for _, foe := range caught {
 			damage := power.Power()
-			if r.dnd() && r.save(foe.tier, difficulty) {
+			if r.dnd() && r.save(current, foe.tier, difficulty) {
 				r.hit(current, foe, max(1, damage/2), BlowBlast, who.label(), "Rzut obronny udany, ")
 
 				continue

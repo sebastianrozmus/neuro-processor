@@ -1,0 +1,25 @@
+Ala atakuje: Bagienny Szczur traci 7 zdrowia.
+Bagienny Szczur atakuje: Ala traci 5 zdrowia.
+Błędny Ognik atakuje: Ala traci 6 zdrowia.
+Bogna Topór atakuje: Bagienny Szczur traci 5 zdrowia.
+Topielec atakuje: Bogna Topór traci 11 zdrowia.
+Ala atakuje: Bagienny Szczur traci 7 zdrowia.
+Bagienny Szczur pada.
+Błędny Ognik atakuje: Bogna Topór traci 5 zdrowia.
+Bogna Topór atakuje: Błędny Ognik traci 3 zdrowia (widmo).
+Topielec atakuje: Bogna Topór traci 11 zdrowia.
+Ala atakuje: Błędny Ognik traci 4 zdrowia (widmo).
+Błędny Ognik atakuje: Bogna Topór traci 7 zdrowia.
+Bogna Topór pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.
+Topielec atakuje: Ala traci 9 zdrowia.
+Ala atakuje: Błędny Ognik traci 4 zdrowia (widmo).
+Błędny Ognik atakuje: Ala traci 6 zdrowia.
+Topielec atakuje: Ala traci 11 zdrowia.
+Ala atakuje: Błędny Ognik traci 4 zdrowia (widmo).
+Błędny Ognik atakuje: Ala traci 7 zdrowia.
+Topielec atakuje: Ala traci 12 zdrowia.
+Ala atakuje: Błędny Ognik traci 5 zdrowia (widmo).
+Błędny Ognik pada.
+Topielec atakuje: Ala traci 12 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 32/64, Bogna Topór 0/30
