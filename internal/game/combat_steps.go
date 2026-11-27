@@ -159,9 +159,11 @@ func (r *Realm) Stance(name string, stance combat.Stance) {
 // and obrona (garda) for anything else.
 func StanceOf(words string) combat.Stance {
 	switch folded := Fold(words); {
-	case strings.Contains(folded, "unik"):
+	case strings.Contains(folded, "unik") || strings.Contains(folded, "uchyl") || strings.Contains(folded, "odskocz") ||
+		strings.Contains(folded, "dodge") || strings.Contains(folded, "dodz") || strings.Contains(folded, "evade"):
 		return combat.StanceDodge
-	case strings.Contains(folded, "natarc") || strings.Contains(folded, "atak"):
+	case strings.Contains(folded, "natarc") || strings.Contains(folded, "atak") || strings.Contains(folded, "szarz") ||
+		strings.Contains(folded, "charge") || strings.Contains(folded, "berserk"):
 		return combat.StanceAttack
 	}
 

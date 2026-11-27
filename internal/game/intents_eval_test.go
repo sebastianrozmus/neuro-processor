@@ -193,12 +193,22 @@ func loadIntentPreds(t *testing.T, path string) map[string]intentPred {
 func TestIntents(t *testing.T) {
 	cases := loadIntents(t)
 
-	parsed := newIntentScore()
-	for _, c := range cases {
-		parsed.add(c, verbLabels[game.Parse(c.Text).Verb])
+	// Every third line (index 2, 5, 8, ...) is held out: the parser's words
+	// and phrases are not tuned to them, so this score shows how it does on
+	// lines it has not seen.
+	parsed, held := newIntentScore(), newIntentScore()
+	for index, c := range cases {
+		label := verbLabels[game.Parse(c.Text).Verb]
+
+		parsed.add(c, label)
+
+		if index%3 == 2 {
+			held.add(c, label)
+		}
 	}
 
 	parsed.report(t, "word list")
+	held.report(t, "word list held out")
 
 	if os.Getenv("INTENTS_PRED") == "" {
 		return
