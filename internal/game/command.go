@@ -164,7 +164,7 @@ type commandPhrase struct {
 // commandPhrases name a command as a whole and are read before single verbs:
 // "daj mu w zęby" is a blow, not a gift. Folded words, matched whole.
 var commandPhrases = []commandPhrase{
-	{"pokaz mu gdzie raki zimuja", VerbExecute, ""}, {"zakoncz jego cierpienie", VerbExecute, ""},
+	{"pokaz mu gdzie raki zimuja", VerbAttack, ""}, {"zakoncz jego cierpienie", VerbExecute, ""},
 	{"skroc jego cierpienie", VerbExecute, ""}, {"skroc mu cierpienie", VerbExecute, ""}, {"ukroc jego cierpienie", VerbExecute, ""},
 	{"zadnej litosci", VerbExecute, ""}, {"bez litosci", VerbExecute, ""}, {"nie oszczedzaj", VerbExecute, ""},
 	{"nie daruj", VerbExecute, ""}, {"nie lituj sie", VerbExecute, ""}, {"skoncz z nim", VerbExecute, ""}, {"skoncz z nia", VerbExecute, ""},
