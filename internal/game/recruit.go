@@ -420,7 +420,7 @@ func wageAsked(folded string) bool {
 func (r *Realm) wageHint(customer *player) string {
 	kind, _ := r.mateOf(customer.shop)
 	spec := r.world.Companions[kind]
-	paid := "zapłatę " + gendered(speech.Feminine(spec.Name), "wziąłeś", "wzięłaś") + " raz, przy dołączeniu, i nic więcej ci się nie należy"
+	paid := "zapłatę " + gendered(mateFeminine(spec), "wziąłeś", "wzięłaś") + " raz, przy dołączeniu, i nic więcej ci się nie należy"
 
 	for _, member := range customer.party {
 		if member.kind == kind && member.wage > 0 {
@@ -481,7 +481,7 @@ func (r *Realm) mateLore(leader *player, kind int, wares []Ware) string {
 	fmt.Fprintf(&lore, "Siedzisz w karczmie osady: %s. %s\n", built.PlaceAt(here).Name, built.PlaceAt(here).Description)
 	fmt.Fprintln(&lore, strings.TrimSpace(fmt.Sprintf("Dzień %d. %s", r.day, r.sky())))
 
-	she := speech.Feminine(spec.Name)
+	she := mateFeminine(spec)
 
 	// What they made up about themselves before is canon now: a brother
 	// named once stays the same brother after a save.

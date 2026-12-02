@@ -167,6 +167,9 @@ type CompanionSpec struct {
 	Role        Role   `json:"role"`
 	Tier        int    `json:"tier"`
 	Legend      bool   `json:"legend,omitempty"`
+	// Gender is "f" for a woman, "m" for a man; without it the game reads
+	// the name and the description (see speech.Female).
+	Gender string `json:"gender,omitempty"`
 }
 
 // ItemSpec is a kind of item of tier 1 to 3.
@@ -194,6 +197,8 @@ type ShopSpec struct {
 	Keeper   string   `json:"keeper"`
 	Persona  string   `json:"persona"`
 	Greeting string   `json:"greeting"`
+	// Gender is the keeper's, as a companion's.
+	Gender string `json:"gender,omitempty"`
 }
 
 // OriginSpec is the record of a world's generation.
@@ -424,6 +429,7 @@ func (s *Spec) normalizeCreatures() {
 		companion.Description = clip(companion.Description, maxText)
 		companion.Tier = min(max(companion.Tier, 1), MaxTier)
 		companion.Role = knownOr(Roles, companion.Role)
+		companion.Gender = cleanGender(companion.Gender)
 
 		// There is one legend to a world; further ones are ordinary heroes.
 		legends := slices.ContainsFunc(companions, func(other CompanionSpec) bool { return other.Legend })
@@ -512,6 +518,17 @@ func CleanItem(item ItemSpec) (ItemSpec, bool) {
 	return item, true
 }
 
+// cleanGender keeps "f" or "m" from a card's gender, in either case, and
+// drops anything else: the game then reads the name and description.
+func cleanGender(gender string) string {
+	switch gender = strings.ToLower(strings.TrimSpace(gender)); gender {
+	case "f", "m":
+		return gender
+	}
+
+	return ""
+}
+
 func (s *Spec) normalizeShops() {
 	shops := make([]ShopSpec, 0, len(s.Shops))
 
@@ -521,6 +538,7 @@ func (s *Spec) normalizeShops() {
 		shop.Persona = clip(shop.Persona, maxText)
 		shop.Greeting = clip(shop.Greeting, maxText)
 		shop.Kind = knownOr(ShopKinds, shop.Kind)
+		shop.Gender = cleanGender(shop.Gender)
 
 		if shop.Greeting == "" {
 			shop.Greeting = defaultGreeting

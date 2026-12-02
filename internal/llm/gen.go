@@ -32,10 +32,10 @@ Wymagania:
 - artifacts: dokładnie 15 legendarnych artefaktów, które zostawiają pokonani bossowie: 5 x kind "weapon", 5 x kind "armor" (effect "none") ` +
 	`i 5 x kind "charm" (effect "ward", "power", "focus" albo "vigor", każdy co najmniej raz). Nazwy niepowtarzalne, związane z bossem i historią świata; opis to jedno zdanie bez liczb.
 - companions: 4 towarzysze do wynajęcia w karczmach osad: role "fighter" (wojownik), "healer" (uzdrowiciel) i "mage" (rzuca moce), ` +
-	`tier 1-3 (koszt i siła). name to imię lub przydomek, description to 1-2 zdania o charakterze. ` +
+	`tier 1-3 (koszt i siła). name to imię lub przydomek, description to 1-2 zdania o charakterze, gender to płeć: "f" kobieta, "m" mężczyzna.` +
 	`Dokładnie jeden z nich ma legend true: to słynny najemnik najwyższej klasy (tier 3), który nie bierze zapłaty z góry, tylko żołd za każdy dzień.
 - shops: dokładnie 3 budynki, które stoją w każdej osadzie: kind "armory" (broń i pancerze), "alchemist" (środki lecznicze), "magic" (moce i przedmioty magiczne). ` +
-	`name to nazwa budynku, keeper to imię gospodarza, persona to 2-3 zdania o jego charakterze i sposobie mówienia, greeting to jego pierwsza kwestia.
+	`name to nazwa budynku, keeper to imię gospodarza, gender to płeć gospodarza ("f" albo "m"), persona to 2-3 zdania o jego charakterze i sposobie mówienia, greeting to jego pierwsza kwestia.
 - Nazwy własne są krótkie (najwyżej 4 słowa) i spójne z klimatem opisu. W świecie bez magii moce i przedmioty magiczne są techniką, wynalazkami albo umiejętnościami.`
 
 const styleInstructions = `Gracz opisał w paru słowach świat do tekstowej gry RPG. Opis może odwoływać się do znanego dzieła, serii, gatunku albo epoki ` +
@@ -149,6 +149,7 @@ func worldSchema() map[string]any {
 	text := map[string]any{"type": "string"}
 	tier := map[string]any{"type": "integer", "enum": []int{1, 2, 3}}
 	shape := map[string]any{"type": "string", "enum": world.Shapes}
+	gender := map[string]any{"type": "string", "enum": []string{"f", "m"}}
 
 	return object(map[string]any{
 		"name":     text,
@@ -186,6 +187,7 @@ func worldSchema() map[string]any {
 			"role":        map[string]any{"type": "string", "enum": world.Roles},
 			"tier":        tier,
 			"legend":      map[string]any{"type": "boolean"},
+			"gender":      gender,
 		})),
 		"shops": list(object(map[string]any{
 			"name":     text,
@@ -193,6 +195,7 @@ func worldSchema() map[string]any {
 			"keeper":   text,
 			"persona":  text,
 			"greeting": text,
+			"gender":   gender,
 		})),
 	})
 }
@@ -226,7 +229,7 @@ Wymagania:
 	`Przejście jest możliwe tylko między pomieszczeniami stojącymi obok siebie (różnica 1 w x albo w y), więc układaj je w spójną sieć. Pierwsze pomieszczenie to start. ` +
 	`things to nazwy rzeczy, które tam leżą na początku. doors to zamknięte wyjścia: dir (n, e, s, w), text (co widzi gracz, gdy próbuje przejść) i flag (nazwa flagi, która je otwiera).
 - things: 10 do 16 rzeczy. fixed true dla tych, których nie da się zabrać (terminal, łóżko, automat). description to 1-2 zdania.
-- people: 2 do 4 osoby. room to nazwa pomieszczenia, w którym stoją, talk to, co mówią, gdy nie ma nic ważniejszego, description to 1-2 zdania.
+- people: 2 do 4 osoby. room to nazwa pomieszczenia, w którym stoją, talk to, co mówią, gdy nie ma nic ważniejszego, description to 1-2 zdania, gender to płeć ("f" kobieta, "m" mężczyzna).
 - steps: 10 do 20 kroków fabuły, czyli reguł zagadek. verb: "use" (użyj rzeczy, także "użyj X na Y": thing to X, on to Y; samo "użyj Y": thing puste), ` +
 	`"give" (daj thing osobie on), "talk" (rozmowa z osobą on), "open" (otwórz on), "examine" (zbadaj on), "enter" (wejście do pomieszczenia on). ` +
 	`room ogranicza krok do pomieszczenia; needs to flaga, bez której krok nie działa; unless to flaga, która go blokuje; once true dla kroków jednorazowych. ` +
@@ -240,6 +243,7 @@ func adventureSchema() map[string]any {
 	text := map[string]any{"type": "string"}
 	flag := map[string]any{"type": "boolean"}
 	terrain := map[string]any{"type": "string", "enum": world.Terrains}
+	gender := map[string]any{"type": "string", "enum": []string{"f", "m"}}
 
 	return object(map[string]any{
 		"name":  text,
@@ -259,7 +263,7 @@ func adventureSchema() map[string]any {
 			})),
 		})),
 		"things": list(object(map[string]any{"name": text, "description": text, "fixed": flag})),
-		"people": list(object(map[string]any{"name": text, "description": text, "room": text, "talk": text})),
+		"people": list(object(map[string]any{"name": text, "description": text, "room": text, "talk": text, "gender": gender})),
 		"steps": list(object(map[string]any{
 			"verb":    map[string]any{"type": "string", "enum": world.StepVerbs},
 			"thing":   text,
@@ -299,9 +303,10 @@ func investigationSchema() map[string]any {
 
 	clue := object(map[string]any{"subject": text, "text": text, "heard": text, "hour": map[string]any{"type": "string", "enum": append([]string{""}, world.Hours...)}, "needs": text})
 	schedule := object(map[string]any{"ranek": text, "popołudnie": text, "wieczór": text, "noc": text})
+	gender := map[string]any{"type": "string", "enum": []string{"f", "m"}}
 
 	properties["things"] = list(object(map[string]any{"name": text, "description": text, "fixed": flag, "clues": list(clue)}))
-	properties["people"] = list(object(map[string]any{"name": text, "description": text, "room": text, "talk": text, "schedule": schedule, "clues": list(clue)}))
+	properties["people"] = list(object(map[string]any{"name": text, "description": text, "room": text, "talk": text, "gender": gender, "schedule": schedule, "clues": list(clue)}))
 
 	steps := properties["steps"].(map[string]any)["items"].(map[string]any)["properties"].(map[string]any)
 	steps["with"] = list(text)

@@ -122,6 +122,8 @@ type PersonSpec struct {
 	Talk        string            `json:"talk"`
 	Clues       []ClueSpec        `json:"clues,omitempty"`
 	Schedule    map[string]string `json:"schedule,omitempty"`
+	// Gender is "f" for a woman, "m" for a man, as a companion's.
+	Gender string `json:"gender,omitempty"`
 }
 
 // ClueSpec is a piece of the truth: a fact with the conditions under which
@@ -268,6 +270,7 @@ func (s *Spec) normalizeAdventure() {
 		person.Description = clip(person.Description, maxText)
 		person.Talk = clip(person.Talk, maxText)
 		person.Clues = cleanClues(person.Clues)
+		person.Gender = cleanGender(person.Gender)
 
 		schedule := map[string]string{}
 		for hour, where := range person.Schedule {

@@ -271,7 +271,8 @@
    "name": "Dr Wernicke",
    "description": "Wysoka kobieta o siwych włosach i oczach, które niczego nie zdradzają. Patrzy na twój opatrunek jak na swoją własność.",
    "room": "Lądowisko",
-   "talk": "Nie powinno cię tu być, pacjencie 2187. Wracaj na dół, zanim procesor się zsynchronizuje."
+   "talk": "Nie powinno cię tu być, pacjencie 2187. Wracaj na dół, zanim procesor się zsynchronizuje.",
+   "gender": "f"
   }
  ],
  "steps": [

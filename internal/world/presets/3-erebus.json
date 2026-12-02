@@ -277,7 +277,8 @@
    "name": "Pixel",
    "description": "Nastoletnia hakerka, która przeciąża drony jednym poleceniem. Nie znosi, gdy mówi się jej, co ma robić.",
    "role": "mage",
-   "tier": 1
+   "tier": 1,
+   "gender": "f"
   },
   {
    "name": "Jednostka ARES-9",

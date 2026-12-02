@@ -198,6 +198,8 @@ type monster struct {
 
 // NewRealm starts a world. The seed drives combat rolls and loot.
 func NewRealm(built *world.World, seed int64) *Realm {
+	castWorld(built)
+
 	realm := &Realm{
 		world:        built,
 		places:       append([]world.PlaceSpec(nil), built.Places...),
