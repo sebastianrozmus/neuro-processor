@@ -1,0 +1,42 @@
+{
+  "lista": [
+    {"id": "ogien", "nazwa": "ogień", "narzednik": "ogniem", "biernik": "ogień", "status": "podpalenie", "kolor": 202},
+    {"id": "woda", "nazwa": "woda", "narzednik": "wodą", "biernik": "wodę", "status": "mokry", "kolor": 39},
+    {"id": "ziemia", "nazwa": "ziemia", "narzednik": "ziemią", "biernik": "ziemię", "kolor": 136},
+    {"id": "blyskawica", "nazwa": "błyskawica", "narzednik": "błyskawicą", "biernik": "błyskawicę", "status": "porazenie", "kolor": 226},
+    {"id": "lod", "nazwa": "lód", "narzednik": "lodem", "biernik": "lód", "status": "zamrozenie", "kolor": 123},
+    {"id": "natura", "nazwa": "natura", "narzednik": "naturą", "biernik": "naturę", "status": "oplatanie", "kolor": 70}
+  ],
+  "przewagi": {
+    "ogien": ["lod", "natura"],
+    "woda": ["ogien", "ziemia"],
+    "ziemia": ["blyskawica", "ogien"],
+    "blyskawica": ["woda"],
+    "lod": ["natura"],
+    "natura": ["woda", "ziemia"]
+  },
+  "mnozniki": {"przewaga": 1.5, "slabosc": 0.5},
+  "kombinacje": [
+    {"status": "mokry", "element": "blyskawica", "mnoznik": 2.0, "nadaje": "porazenie", "zdejmuje": true, "opis": "porażenie na mokrym"},
+    {"status": "mokry", "element": "lod", "nadaje": "zamrozenie", "zdejmuje": true, "opis": "mokry zamarza"},
+    {"status": "mokry", "element": "ogien", "mnoznik": 0.5, "zdejmuje": true, "opis": "ogień syczy na mokrym"},
+    {"status": "zamrozenie", "element": "ziemia", "mnoznik": 1.5, "zdejmuje": true, "opis": "roztrzaskanie"},
+    {"status": "zamrozenie", "element": "fizyczny", "mnoznik": 1.5, "zdejmuje": true, "opis": "roztrzaskanie"},
+    {"status": "zamrozenie", "element": "ogien", "zdejmuje": true, "opis": "ogień rozmraża"},
+    {"status": "podpalenie", "element": "woda", "zdejmuje": true, "opis": "woda gasi płomienie"}
+  ],
+  "statusy": {
+    "podpalenie": {"nazwa": "podpalenie", "stan": "płonie", "stan_mn": "płoną", "rundy": 2, "obrazenia": [2, 3]},
+    "mokry": {"nazwa": "mokry", "stan": "jest mokry", "stan_z": "jest mokra", "stan_n": "jest mokre", "stan_mn": "są mokre", "rundy": 2},
+    "zamrozenie": {"nazwa": "zamrożenie", "stan": "zamarza", "stan_mn": "zamarzają", "rundy": 1, "traci_ture": true},
+    "porazenie": {"nazwa": "porażenie", "stan": "jest porażony", "stan_z": "jest porażona", "stan_n": "jest porażone", "stan_mn": "są porażone", "rundy": 1, "utrata_akcji": 25, "kara_trafienia": 4},
+    "oplatanie": {"nazwa": "oplątanie", "stan": "zostaje oplątany", "stan_z": "zostaje oplątana", "stan_n": "zostaje oplątane", "stan_mn": "zostają oplątane", "rundy": 2, "unieruchamia": true},
+    "jad": {"nazwa": "jad", "stan": "jest zatruty", "stan_z": "jest zatruta", "stan_n": "jest zatrute", "stan_mn": "są zatrute", "rundy": 3, "obrazenia": [3, 3], "nie_zabija": true}
+  },
+  "odpornosci_ksztaltow": {
+    "machine": {"blyskawica": 1.5},
+    "undead": {"ogien": 1.5},
+    "spirit": {"fizyczny": 0.5},
+    "blob": {"fizyczny": 0.75, "ziemia": 0.5}
+  }
+}

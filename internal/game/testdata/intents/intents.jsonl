@@ -1,0 +1,206 @@
+{"text":"atakuj goblina","gold":"attack","cat":"canonical"}
+{"text":"zaatakuj wilka","gold":"attack","cat":"canonical"}
+{"text":"bij szkieleta","gold":"attack","cat":"canonical"}
+{"text":"uderz bandytę","gold":"attack","cat":"canonical"}
+{"text":"walcz","gold":"attack","cat":"canonical"}
+{"text":"zabij orka","gold":"attack","cat":"canonical"}
+{"text":"tnij mieczem","gold":"attack","cat":"canonical"}
+{"text":"a 2","gold":"attack","cat":"canonical"}
+{"text":"oszczędź go","gold":"spare","cat":"canonical"}
+{"text":"oszczędź bandytę","gold":"spare","cat":"canonical"}
+{"text":"daruj mu życie","gold":"spare","cat":"canonical"}
+{"text":"puść go wolno","gold":"spare","cat":"canonical"}
+{"text":"zlituj się nad nim","gold":"spare","cat":"canonical"}
+{"text":"dobij go","gold":"execute","cat":"canonical"}
+{"text":"dobij bandytę","gold":"execute","cat":"canonical"}
+{"text":"wykończ go","gold":"execute","cat":"canonical"}
+{"text":"zgładź tego psa","gold":"execute","cat":"canonical"}
+{"text":"obrona","gold":"stance","cat":"canonical"}
+{"text":"natarcie","gold":"stance","cat":"canonical"}
+{"text":"unik","gold":"stance","cat":"canonical"}
+{"text":"postawa obronna","gold":"stance","cat":"canonical"}
+{"text":"garda","gold":"stance","cat":"canonical"}
+{"text":"ulecz","gold":"heal","cat":"canonical"}
+{"text":"wylecz się","gold":"heal","cat":"canonical"}
+{"text":"rzuć kulę ognia na goblina","gold":"cast","cat":"canonical"}
+{"text":"czaruj","gold":"cast","cat":"canonical"}
+{"text":"uciekaj","gold":"flee","cat":"canonical"}
+{"text":"idź na północ","gold":"go","cat":"canonical"}
+{"text":"n","gold":"go","cat":"canonical"}
+{"text":"rozejrzyj się","gold":"look","cat":"canonical"}
+{"text":"podnieś miecz","gold":"take","cat":"canonical"}
+{"text":"wypij miksturę","gold":"use","cat":"canonical"}
+{"text":"odpocznij","gold":"rest","cat":"canonical"}
+{"text":"najmij Borka","gold":"hire","cat":"canonical"}
+{"text":"plecak","gold":"bag","cat":"canonical"}
+{"text":"zapisz","gold":"save","cat":"canonical"}
+{"text":"pomoc","gold":"help","cat":"canonical"}
+{"text":"autowalka","gold":"auto","cat":"canonical"}
+{"text":"powiedz witaj","gold":"say","cat":"canonical"}
+{"text":"otwórz skrzynię","gold":"open","cat":"canonical"}
+{"text":"pokaż mu gdzie raki zimują","gold":"attack","cat":"colloquial"}
+{"text":"zrób z nim porządek","gold":"attack","cat":"colloquial"}
+{"text":"dobra, niech żyje","gold":"spare","cat":"colloquial"}
+{"text":"niech spada","gold":"spare","cat":"colloquial"}
+{"text":"zostaw go, niech idzie","gold":"spare","cat":"colloquial"}
+{"text":"nie zabijaj go","gold":"spare","cat":"colloquial"}
+{"text":"niech sobie idzie","gold":"spare","cat":"colloquial"}
+{"text":"wybaczam ci","gold":"spare","cat":"colloquial"}
+{"text":"masz szczęście, zmiataj stąd","gold":"spare","cat":"colloquial"}
+{"text":"skończ z nim","gold":"execute","cat":"colloquial"}
+{"text":"skróć go o głowę","gold":"execute","cat":"colloquial"}
+{"text":"poderżnij mu gardło","gold":"execute","cat":"colloquial"}
+{"text":"żadnej litości","gold":"execute","cat":"colloquial"}
+{"text":"nie zasługuje na życie","gold":"execute","cat":"colloquial"}
+{"text":"zakończ jego cierpienie","gold":"execute","cat":"colloquial"}
+{"text":"niech nie wstaje więcej","gold":"execute","cat":"colloquial"}
+{"text":"przyłóż mu","gold":"attack","cat":"colloquial"}
+{"text":"daj mu w zęby","gold":"attack","cat":"colloquial"}
+{"text":"wal go","gold":"attack","cat":"colloquial"}
+{"text":"siekaj tego trolla","gold":"attack","cat":"colloquial"}
+{"text":"na niego!","gold":"attack","cat":"colloquial"}
+{"text":"rozwal go","gold":"attack","cat":"colloquial"}
+{"text":"spuść mu łomot","gold":"attack","cat":"colloquial"}
+{"text":"dźgnij go sztyletem","gold":"attack","cat":"colloquial"}
+{"text":"przejdź do obrony","gold":"stance","cat":"colloquial"}
+{"text":"zasłoń się tarczą","gold":"stance","cat":"colloquial"}
+{"text":"bronię się","gold":"stance","cat":"colloquial"}
+{"text":"idę na całość, pełny atak","gold":"stance","cat":"colloquial","alt":["attack"]}
+{"text":"uchylaj się","gold":"stance","cat":"colloquial"}
+{"text":"robię uniki","gold":"stance","cat":"colloquial"}
+{"text":"gardę wyżej","gold":"stance","cat":"colloquial"}
+{"text":"ostrożnie, trzymam dystans","gold":"stance","cat":"colloquial"}
+{"text":"opatrz moje rany","gold":"heal","cat":"colloquial"}
+{"text":"potrzebuję leczenia","gold":"heal","cat":"colloquial"}
+{"text":"krwawię, zrób coś","gold":"heal","cat":"colloquial"}
+{"text":"zabieramy się stąd","gold":"flee","cat":"colloquial"}
+{"text":"w nogi!","gold":"flee","cat":"colloquial"}
+{"text":"spadamy","gold":"flee","cat":"colloquial"}
+{"text":"wycofaj się","gold":"flee","cat":"colloquial"}
+{"text":"ratuj się kto może","gold":"flee","cat":"colloquial"}
+{"text":"co tu mamy?","gold":"look","cat":"colloquial"}
+{"text":"gdzie ja jestem","gold":"look","cat":"colloquial"}
+{"text":"co mam w torbie","gold":"bag","cat":"colloquial"}
+{"text":"chcę się przespać","gold":"rest","cat":"colloquial"}
+{"text":"zdrzemnę się chwilę","gold":"rest","cat":"colloquial"}
+{"text":"niech walczy za mnie","gold":"auto","cat":"colloquial"}
+{"text":"weź to","gold":"take","cat":"colloquial"}
+{"text":"chodźmy na wschód","gold":"go","cat":"colloquial"}
+{"text":"lecę na zachód","gold":"go","cat":"colloquial"}
+{"text":"pokaż swoje zaklęcie, spal go","gold":"cast","cat":"colloquial"}
+{"text":"usmaż go ogniem","gold":"cast","cat":"colloquial"}
+{"text":"fatality","gold":"execute","cat":"english"}
+{"text":"finish him","gold":"execute","cat":"english"}
+{"text":"execute","gold":"execute","cat":"english"}
+{"text":"kill him","gold":"execute","cat":"english","alt":["attack"]}
+{"text":"mercy","gold":"spare","cat":"english"}
+{"text":"spare him","gold":"spare","cat":"english"}
+{"text":"let him go","gold":"spare","cat":"english"}
+{"text":"gg","gold":"spare","cat":"english","alt":["talk"]}
+{"text":"heal me","gold":"heal","cat":"english"}
+{"text":"heal","gold":"heal","cat":"english"}
+{"text":"attack","gold":"attack","cat":"english"}
+{"text":"hit him","gold":"attack","cat":"english"}
+{"text":"run","gold":"flee","cat":"english"}
+{"text":"retreat","gold":"flee","cat":"english"}
+{"text":"defend","gold":"stance","cat":"english"}
+{"text":"block","gold":"stance","cat":"english"}
+{"text":"dodge","gold":"stance","cat":"english"}
+{"text":"tank mode","gold":"stance","cat":"english"}
+{"text":"go north","gold":"go","cat":"english"}
+{"text":"inventory","gold":"bag","cat":"english"}
+{"text":"loot","gold":"take","cat":"english"}
+{"text":"cast fireball","gold":"cast","cat":"english"}
+{"text":"look around","gold":"look","cat":"english"}
+{"text":"save","gold":"save","cat":"english"}
+{"text":"help","gold":"help","cat":"english"}
+{"text":"atakuj golbina","gold":"attack","cat":"typo"}
+{"text":"atkauj","gold":"attack","cat":"typo"}
+{"text":"zaatkuj wilka","gold":"attack","cat":"typo"}
+{"text":"uderć go","gold":"attack","cat":"typo"}
+{"text":"oszczedz go","gold":"spare","cat":"typo"}
+{"text":"oszcedz","gold":"spare","cat":"typo"}
+{"text":"oszczędż","gold":"spare","cat":"typo"}
+{"text":"darój mu","gold":"spare","cat":"typo"}
+{"text":"dobji go","gold":"execute","cat":"typo"}
+{"text":"wykoncz go","gold":"execute","cat":"typo"}
+{"text":"dobijj","gold":"execute","cat":"typo"}
+{"text":"wykońcś","gold":"execute","cat":"typo"}
+{"text":"obronna","gold":"stance","cat":"typo"}
+{"text":"natracie","gold":"stance","cat":"typo"}
+{"text":"nataricie","gold":"stance","cat":"typo"}
+{"text":"uink","gold":"stance","cat":"typo"}
+{"text":"obrnoa","gold":"stance","cat":"typo"}
+{"text":"ulcz","gold":"heal","cat":"typo"}
+{"text":"uelcz mnie","gold":"heal","cat":"typo"}
+{"text":"uciakaj","gold":"flee","cat":"typo"}
+{"text":"uciekja","gold":"flee","cat":"typo"}
+{"text":"rozejzyj sie","gold":"look","cat":"typo"}
+{"text":"podnies miecz","gold":"take","cat":"typo"}
+{"text":"wipij miksture","gold":"use","cat":"typo"}
+{"text":"odpoczij","gold":"rest","cat":"typo"}
+{"text":"plcak","gold":"bag","cat":"typo"}
+{"text":"zapsiz","gold":"save","cat":"typo"}
+{"text":"idz na polnoc","gold":"go","cat":"typo"}
+{"text":"rzuc kule ognia","gold":"cast","cat":"typo"}
+{"text":"pomocy","gold":"help","cat":"typo"}
+{"text":"fatalitii","gold":"execute","cat":"stt"}
+{"text":"fejtaliti","gold":"execute","cat":"stt"}
+{"text":"fatality","gold":"execute","cat":"stt"}
+{"text":"fatal iti","gold":"execute","cat":"stt"}
+{"text":"fatalitis","gold":"execute","cat":"stt"}
+{"text":"merci","gold":"spare","cat":"stt"}
+{"text":"mersi","gold":"spare","cat":"stt"}
+{"text":"mery","gold":"spare","cat":"stt"}
+{"text":"oszczędzić","gold":"spare","cat":"stt"}
+{"text":"o szczędź go","gold":"spare","cat":"stt"}
+{"text":"do bij go","gold":"execute","cat":"stt"}
+{"text":"dobić","gold":"execute","cat":"stt"}
+{"text":"do bić go","gold":"execute","cat":"stt"}
+{"text":"a takuj","gold":"attack","cat":"stt"}
+{"text":"atakuję","gold":"attack","cat":"stt"}
+{"text":"atakój","gold":"attack","cat":"stt"}
+{"text":"natarcia","gold":"stance","cat":"stt"}
+{"text":"na tarcie","gold":"stance","cat":"stt"}
+{"text":"obronę","gold":"stance","cat":"stt"}
+{"text":"u nik","gold":"stance","cat":"stt"}
+{"text":"hil mi","gold":"heal","cat":"stt"}
+{"text":"uleczę","gold":"heal","cat":"stt"}
+{"text":"u lecz","gold":"heal","cat":"stt"}
+{"text":"uciekać","gold":"flee","cat":"stt"}
+{"text":"fajerbol","gold":"cast","cat":"stt"}
+{"text":"dzień dobry","gold":"talk","cat":"talk"}
+{"text":"kim jesteś?","gold":"talk","cat":"talk"}
+{"text":"ładna dziś pogoda","gold":"talk","cat":"talk"}
+{"text":"dlaczego mnie zaatakowałeś?","gold":"talk","cat":"talk"}
+{"text":"opowiedz mi o tej wiosce","gold":"talk","cat":"talk"}
+{"text":"co sądzisz o karczmarzu?","gold":"talk","cat":"talk"}
+{"text":"nie wiem co robić","gold":"talk","cat":"talk"}
+{"text":"hmm","gold":"talk","cat":"talk"}
+{"text":"lol","gold":"talk","cat":"talk"}
+{"text":"asdf","gold":"talk","cat":"talk"}
+{"text":"czemu on prosi o litość?","gold":"talk","cat":"talk"}
+{"text":"ile to kosztuje?","gold":"talk","cat":"talk"}
+{"text":"pamiętasz smoka z gór?","gold":"talk","cat":"talk"}
+{"text":"dziękuję za pomoc","gold":"talk","cat":"talk"}
+{"text":"kocham tę grę","gold":"talk","cat":"talk"}
+{"text":"to był ciężki dzień","gold":"talk","cat":"talk"}
+{"text":"czy ten bandyta kłamie?","gold":"talk","cat":"talk"}
+{"text":"bandyta prosi o litość, co robimy?","gold":"talk","cat":"talk"}
+{"text":"na pewno nie dobijaj go","gold":"spare","cat":"talk"}
+{"text":"nie oszczędzaj go","gold":"execute","cat":"talk"}
+{"text":"nie uciekaj, walcz","gold":"attack","cat":"talk"}
+{"text":"atak to najlepsza obrona","gold":"talk","cat":"talk","alt":["stance"]}
+{"text":"powiedz mu żeby się poddał","gold":"say","cat":"talk"}
+{"text":"krzyknij do niego że wygraliśmy","gold":"say","cat":"talk"}
+{"text":"mów mi po imieniu","gold":"say","cat":"talk","alt":["talk"]}
+{"text":"a co jeśli on ma rodzinę?","gold":"talk","cat":"talk"}
+{"text":"lecz go, nie zabijaj","gold":"spare","cat":"talk","alt":["heal"]}
+{"text":"zabić czy oszczędzić?","gold":"talk","cat":"talk"}
+{"text":"daj mi chwilę","gold":"wait","cat":"talk","alt":["talk"]}
+{"text":"poczekaj tu na mnie","gold":"wait","cat":"talk"}
+{"text":"gg wp","gold":"talk","cat":"talk","alt":["spare"]}
+{"text":"czy mogę go oszczędzić?","gold":"talk","cat":"talk","alt":["spare"]}
+{"text":"wszystko jedno","gold":"talk","cat":"talk"}
+{"text":"pierwszy raz widzę takiego potwora","gold":"talk","cat":"talk"}
+{"text":"gdzie jest najbliższa karczma?","gold":"talk","cat":"talk"}

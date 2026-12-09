@@ -1,0 +1,9 @@
+Ala rzuca: Zwój Iskry. Pudło (k20: 7 przeciw KP 12).
+Okaz atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Ala rzuca: Zwój Iskry. Okaz traci 10 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia.
+Ala rzuca: Zwój Iskry. Okaz traci 24 zdrowia.
+Okaz pada.
+Zwycięstwo! Łup na głowę: 17 kapsli, doświadczenie: 10.
+Na ziemi leży: Księga Fali.
+== koniec: Ala 34/40

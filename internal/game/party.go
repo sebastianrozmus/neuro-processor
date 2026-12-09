@@ -281,10 +281,12 @@ func (r *Realm) payWages(leader *player) {
 		if leader.gold >= member.wage {
 			leader.gold -= member.wage
 			r.tell(leader, fmt.Sprintf("%s bierze żołd: %d %s. Zostaje ci %d.", spec.Name, member.wage, r.world.Currency, leader.gold))
+			r.witness(leader, EventWagePaid, KnownSeen, spec.Name)
 
 			continue
 		}
 
+		r.witness(leader, EventWageUnpaid, KnownSeen, spec.Name)
 		r.release(leader, index)
 		r.tell(leader, fmt.Sprintf("%s nie dostaje żołdu i odchodzi: «Bez zapłaty nie ma usługi.» Oddaje twoje rzeczy.", spec.Name))
 		index--

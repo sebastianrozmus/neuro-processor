@@ -51,6 +51,9 @@ type replyMsg struct {
 	request game.NarrateRequest
 	said    string
 	text    string
+	// raw is the reply as the model wrote it, the shape it is recorded
+	// in: in the v28 format with its slots and no tag, otherwise text.
+	raw     string
 	problem error
 	look    bool
 }
@@ -272,11 +275,11 @@ func narrate(brain game.Brain, request game.NarrateRequest, look bool, stream ch
 		ctx, cancel := context.WithTimeout(context.Background(), talkTimeout)
 		defer cancel()
 
-		reply, problem := game.NarrateLive(ctx, brain, request, func(piece string) {
+		reply, problem := game.NarrateReply(ctx, brain, request, func(piece string) {
 			stream <- pieceMsg{piece: piece}
 		})
 
-		stream <- replyMsg{request: request, said: request.Text, text: reply, problem: problem, look: look && problem == nil}
+		stream <- replyMsg{request: request, said: request.Text, text: reply.Text, raw: reply.Raw, problem: problem, look: look && problem == nil}
 	}()
 
 	return next(stream)

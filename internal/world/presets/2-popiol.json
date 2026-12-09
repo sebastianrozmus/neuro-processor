@@ -2,6 +2,7 @@
  "name": "Popiół i Rdza",
  "intro": "Trzydzieści lat po Wielkim Błysku ludzie ze Schronu 7 wciąż żyją z tego, co wygrzebią z ruin. Woda się kończy, a jedyne działające pompy stoją w Starej Rafinerii. Ten, kto ją trzyma, nie dzieli się z nikim.",
  "currency": "kapsli",
+ "currency_forms": ["kapsel", "kapsel", "kapsle", "kapsli"],
  "backdrops": [
   "wasteland1",
   "wasteland2"
@@ -242,6 +243,7 @@
    "name": "Warsztat Zawiasa",
    "kind": "armory",
    "keeper": "Stary Zawias",
+   "cechy": {"drazliwosc": 0.6, "lubi_docinki": 0.5, "duma": 0.6, "chciwosc": 0.9, "ufnosc": 0.1, "gadatliwosc": 0.9, "humor": 0.4, "honor": 0.3, "lek": 0.5},
    "persona": "Stary Zawias to handlarz złomem, który przeżył wszystkich swoich wspólników. Jest gadatliwy, podejrzliwy i liczy każdy kapsel dwa razy. Lubi narzekać na dawne czasy i nie znosi, gdy ktoś mówi, że jego towar to śmieci.",
    "greeting": "No proszę, klient. Rozglądaj się, ale łapy przy sobie. U mnie wszystko działa, a jak nie działa, to znaczy, że źle trzymasz."
   },
@@ -249,6 +251,7 @@
    "name": "Punkt Medyczny",
    "kind": "alchemist",
    "keeper": "Doktor Lena",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.4, "duma": 0.5, "chciwosc": 0.3, "ufnosc": 0.4, "gadatliwosc": 0.3, "humor": 0.6, "honor": 0.8, "lek": 0.2},
    "persona": "Doktor Lena jest jedyną lekarką w promieniu wielu dni drogi i wie o tym. Jest zmęczona, rzeczowa i ironiczna, a leków nie rozdaje, bo sama ma ich za mało. Mięknie, gdy ktoś mówi, że ratuje innych.",
    "greeting": "Siadaj. Jeśli nie krwawisz, to mów szybko, czego potrzebujesz."
   },
@@ -256,6 +259,7 @@
    "name": "Graciarnia Techników",
    "kind": "magic",
    "keeper": "Iskra",
+   "cechy": {"drazliwosc": 0.3, "lubi_docinki": 0.6, "duma": 0.4, "chciwosc": 0.4, "ufnosc": 0.7, "gadatliwosc": 0.9, "humor": 0.7, "honor": 0.5, "lek": 0.1},
    "persona": "Iskra to młoda techniczka, która rozbiera przedwojenne urządzenia i sprzedaje schematy oraz gadżety. Mówi szybko, entuzjastycznie i z dużą ilością żargonu. Ceni ciekawość i nie cierpi ludzi, którzy boją się prądu.",
    "greeting": "O, ktoś żywy! Niczego nie dotykaj, połowa tych rzeczy jest pod napięciem. Czego szukasz?"
   }
@@ -263,24 +267,28 @@
  "companions": [
   {
    "name": "Gruby Bolo",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.7, "duma": 0.4, "chciwosc": 0.6, "ufnosc": 0.5, "gadatliwosc": 0.4, "humor": 0.6, "honor": 0.4, "lek": 0.2},
    "description": "Były ochroniarz karawan. Ma kij bejsbolowy, blizny i dług u Zawiasa.",
    "role": "fighter",
    "tier": 1
   },
   {
    "name": "Sanitariusz Kuba",
+   "cechy": {"drazliwosc": 0.3, "lubi_docinki": 0.3, "duma": 0.2, "chciwosc": 0.3, "ufnosc": 0.6, "gadatliwosc": 0.5, "humor": 0.6, "honor": 0.6, "lek": 0.8},
    "description": "Uczeń doktor Leny z torbą bandaży i nerwowym śmiechem.",
    "role": "healer",
    "tier": 1
   },
   {
    "name": "Iskra z Krateru",
+   "cechy": {"drazliwosc": 0.6, "lubi_docinki": 0.5, "duma": 0.5, "chciwosc": 0.4, "ufnosc": 0.4, "gadatliwosc": 0.2, "humor": 0.5, "honor": 0.4, "lek": 0.1},
    "description": "Pirotechniczka, która przeżyła Krater. Rzuca butelkami z benzyną celniej, niż mówi.",
    "role": "mage",
    "tier": 3
   },
   {
    "name": "Pani Kaliber",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.3, "duma": 0.7, "chciwosc": 0.7, "ufnosc": 0.3, "gadatliwosc": 0.2, "humor": 0.3, "honor": 0.9, "lek": 0.1},
    "description": "Najlepsza strzelczyni po tej stronie Krateru. Najemniczka z zasadami: płatne co dzień o świcie, nic z góry, i nie lubi się targować.",
    "role": "fighter",
    "tier": 3,

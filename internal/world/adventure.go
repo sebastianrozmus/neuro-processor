@@ -122,6 +122,10 @@ type PersonSpec struct {
 	Talk        string            `json:"talk"`
 	Clues       []ClueSpec        `json:"clues,omitempty"`
 	Schedule    map[string]string `json:"schedule,omitempty"`
+	// Sentences is how long the person talks (v28); empty means the default.
+	Sentences Sentences `json:"zdania,omitempty"`
+	// Traits is the person's personality (v28).
+	Traits Traits `json:"cechy,omitempty"`
 	// Gender is "f" for a woman, "m" for a man, as a companion's.
 	Gender string `json:"gender,omitempty"`
 }

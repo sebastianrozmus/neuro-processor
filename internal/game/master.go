@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
+	"github.com/sebastianrozmus/neuro-processor/internal/trace"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -52,7 +53,19 @@ func (r *Realm) SetMaster(narrator Narrator, record func(NarrateRequest, string)
 // in a fight. While one description is still being written, the next
 // rounds go unnarrated rather than queue up.
 func (r *Realm) narrateRound(current *fight, members []string) {
+	if r.narration != NarrationStory {
+		r.narrateMoment(current, members)
+
+		return
+	}
+
 	if r.master == nil || len(current.events) == 0 || current.narrating {
+		// A round lost to a description still being written is counted:
+		// how often it happens is what the latency of the master costs.
+		if r.master != nil && current.narrating && len(current.events) > 0 {
+			trace.Default.AddEvent(trace.Event{Kind: "mistrz_runda_pominieta", Text: fmt.Sprintf("round=%d events=%d", current.round, len(current.events))})
+		}
+
 		current.events = nil
 
 		return
@@ -83,10 +96,16 @@ func (r *Realm) narrateRound(current *fight, members []string) {
 			told     []string
 		)
 
-		for _, request := range requests {
+		started := time.Now()
+
+		for index, request := range requests {
 			// A part the master failed is left to the rules' own lines,
 			// which the player sees anyway.
-			if text, err := narratePart(master, request); err == nil && text != "" {
+			began := time.Now()
+			text, err := narratePart(master, request)
+			tracePart(index, len(requests), time.Since(began), time.Since(started), err == nil && text != "")
+
+			if err == nil && text != "" {
 				answered, told = append(answered, request), append(told, text)
 			}
 		}
@@ -119,6 +138,22 @@ func (r *Realm) narrateRound(current *fight, members []string) {
 			}
 		}
 	}()
+}
+
+// tracePart notes how long the master took over one part of a round, and
+// since the round's first part began: first_ms is the wait for the first
+// line the player sees, total_ms the part itself. tools/synth -fights with
+// NEURO_LOG_TALKS gives the p50 and p95 of a session.
+func tracePart(index, parts int, took, since time.Duration, ok bool) {
+	first := ""
+	if index == 0 {
+		first = fmt.Sprintf(" first_ms=%.1f", trace.Ms(took))
+	}
+
+	trace.Default.AddEvent(trace.Event{
+		Kind: "mistrz_czesc",
+		Text: fmt.Sprintf("part=%d parts=%d total_ms=%.1f round_ms=%.1f ok=%t%s", index+1, parts, trace.Ms(took), trace.Ms(since), ok, first),
+	})
 }
 
 // narratePart has the master tell a round, or one part of it, each part

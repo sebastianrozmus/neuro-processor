@@ -1,0 +1,10 @@
+{
+  "swamp": {"status": "mokry", "opis": "bagno: wszyscy są mokrzy"},
+  "water": {"status": "mokry", "opis": "woda: wszyscy są mokrzy"},
+  "forest": {"wzmocnienia": {"natura": 1.25}, "opis": "las: natura silniejsza"},
+  "snow": {"wzmocnienia": {"lod": 1.25, "ogien": 0.85}, "opis": "śnieg: lód silniejszy, ogień słabszy"},
+  "desert": {"wzmocnienia": {"ogien": 1.25, "lod": 0.85}, "opis": "pustynia: ogień silniejszy"},
+  "cave": {"ciasno": 2, "opis": "jaskinia: wąskie przejście, najwyżej dwóch napastników"},
+  "ruins": {"ciasno": 3, "opis": "ruiny: ciasne korytarze"},
+  "station": {"wzmocnienia": {"blyskawica": 1.25}, "opis": "stacja: przewody wzmacniają błyskawice"}
+}

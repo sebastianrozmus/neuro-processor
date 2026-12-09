@@ -234,6 +234,19 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 		intent = Intent{Action: ActionChat, Persuasion: -2}
 	}
 
+	// A character takes what the player says by their personality (v28):
+	// it moves what they think of the player, their prices, and whether
+	// they deal at all.
+	var turn personalTurn
+	if r.format == FormatV28 {
+		early := Fold(text)
+		turn = r.personal(customer, session, intent, early, threatening(early), rude(early) || stung)
+
+		if turn.refused && (intent.Action == ActionOffer || intent.Action == ActionAccept || intent.Action == ActionSell || intent.Action == ActionAsk) {
+			intent = Intent{Action: ActionChat, Persuasion: intent.Persuasion}
+		}
+	}
+
 	decision := session.Apply(intent)
 	town := r.townOf(customer)
 
@@ -259,6 +272,17 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 	// occasion to recommend wares.
 	if _, quiet := aside(text); decision.Outcome == OutcomeChat && (quiet || threat || insult) {
 		decision.Aside = true
+	}
+
+	// The personality has the last word on the mood, and tells the model
+	// what the character feels and knows.
+	if turn.stance != stanceNone {
+		decision.Mood = moodOf(turn.stance, decision.Mood)
+	}
+
+	decision.Feeling = turn.feeling
+	if decision.Outcome == OutcomeSold && (decision.Offer == 0 || decision.Offer >= decision.Price) {
+		r.witness(customer, EventGenerous, KnownSeen, r.keeperName(customer.shop))
 	}
 
 	switch decision.Outcome {
@@ -340,7 +364,13 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 		}
 	}
 
+	// A threat that frightened or a gibe that amused is told by the
+	// personality, not by the stock answer to it.
+	personal := turn.stance == stanceAfraid || turn.stance == stanceAmused
+
 	switch {
+	case personal && (threat || insult):
+		request.Hint = "Gracz " + map[bool]string{true: "ci grozi", false: "ci docina"}[threat] + ". " + request.Hint
 	case threat && decision.Outcome == OutcomeChat:
 		request.Hint = "Gracz ci grozi. Nie dajesz się zastraszyć: odpowiedz twardo, z gniewem albo z kpiną, i niczego mu nie dajesz ani nie sprzedajesz. " + request.Hint
 	case insult && (decision.Outcome == OutcomeChat || decision.Outcome == OutcomeFarewell):
@@ -363,17 +393,63 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 		request.Hint = "Gracz chce handlować, ale jest wieczór i kram zamknięty: odmów grzecznie, zaproś rano, nic nie sprzedawaj. " + request.Hint
 	}
 
+	r.stamp(&request, customer, text, session)
+
 	return decision, request, true
 }
 
-// HaggleRemember records an exchange in the conversation's history.
+// stamp gives a talk request the format of the talk model and, in v28, the
+// speaker's length budget, the voice director and the slots the realm adds
+// to the decision's: a shopkeeper may recommend and compare wares by their
+// price slots, and a hero who speaks of their wounds is told their health
+// by one.
+func (r *Realm) stamp(request *NarrateRequest, customer *player, text string, session *Session) {
+	request.Decision.Format = r.format
+	if r.format != FormatV28 {
+		return
+	}
+
+	request.Decision.Sentences = r.sentencesOf(customer.shop)
+	request.Decision.CurrencyForms = r.world.CurrencyForms
+	request.Director = r.director
+	forms := currencyForms(r.world.Currency, r.world.CurrencyForms)
+
+	// The lore and the hints name the keeper's prices by these slots.
+	if !r.investigation() {
+		request.Slots = append(request.Slots, WareSlots(session.Wares(), forms)...)
+	}
+
+	for _, job := range r.openQuests(customer.shop) {
+		request.Slots = append(request.Slots, Slot{Name: rewardSlot(job), About: "nagroda za zlecenie: " + job.subject, Text: forms.Count(job.reward), Money: true})
+	}
+
+	if _, ok := r.wounds(customer, text); ok {
+		request.Slots = append(request.Slots, HealthSlot(customer.hp, customer.maxHP()))
+	}
+}
+
+// HaggleRemember records an exchange in the conversation's history. In v28
+// the history keeps lines without a voice tag: the model writes none, and
+// shown tagged past lines it would start writing them again.
 func (r *Realm) HaggleRemember(name, said, reply string) {
+	r.HaggleRememberReply(name, said, Reply{Text: reply})
+}
+
+// HaggleRememberReply is HaggleRemember that in v28 also keeps the line as
+// the narrator wrote it, with its slots, which is what it is shown later.
+func (r *Realm) HaggleRememberReply(name, said string, reply Reply) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
+	line := Line{Text: reply.Text}
+	if r.format == FormatV28 {
+		_, line.Text = speech.SplitMood(reply.Text)
+		_, line.Raw = speech.SplitMood(reply.Raw)
+	}
+
 	if session := r.session(name); session != nil {
 		session.Remember(true, said)
-		session.Remember(false, reply)
+		session.remember(line)
 	}
 }
 

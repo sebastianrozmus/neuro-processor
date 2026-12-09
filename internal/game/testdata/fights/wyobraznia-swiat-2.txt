@@ -1,0 +1,30 @@
+Ala atakuje: Zdziczały Pies traci 8 zdrowia.
+Zdziczały Pies atakuje: Ala traci 6 zdrowia.
+Rój Much Trupich atakuje: Ala traci 2 zdrowia.
+Rój Much Trupich atakuje: Bogna Topór traci 3 zdrowia.
+Szabrownik atakuje: Bogna Topór traci 11 zdrowia.
+Bogna Topór atakuje: Zdziczały Pies traci 6 zdrowia.
+Ala atakuje: Zdziczały Pies traci 10 zdrowia.
+Zdziczały Pies pada.
+Rój Much Trupich atakuje: Bogna Topór traci 3 zdrowia.
+Rój Much Trupich atakuje: Ala traci 2 zdrowia.
+Szabrownik atakuje: Bogna Topór traci 8 zdrowia.
+Bogna Topór atakuje: Rój Much Trupich traci 6 zdrowia.
+Ala atakuje: Rój Much Trupich traci 7 zdrowia.
+Rój Much Trupich atakuje: Ala traci 3 zdrowia.
+Rój Much Trupich atakuje: Bogna Topór traci 3 zdrowia.
+Szabrownik atakuje: Ala traci 8 zdrowia.
+Bogna Topór atakuje: Rój Much Trupich traci 5 zdrowia.
+Rój Much Trupich pada.
+Ala atakuje: Szabrownik traci 9 zdrowia.
+Szabrownik atakuje: Bogna Topór traci 10 zdrowia.
+Bogna Topór pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.
+Ala atakuje: Szabrownik traci 10 zdrowia.
+Szabrownik atakuje: Ala traci 9 zdrowia.
+Ala atakuje: Szabrownik traci 9 zdrowia.
+Szabrownik atakuje: Ala traci 12 zdrowia.
+Ala atakuje: Szabrownik traci 8 zdrowia.
+Szabrownik pada.
+Zwycięstwo! Łup na głowę: 70 kapsli, doświadczenie: 45.
+Na ziemi leży: Amulet Siły, Księga Fali.
+== koniec: Ala 22/64, Bogna Topór 34/34

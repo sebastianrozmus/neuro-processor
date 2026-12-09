@@ -17,6 +17,7 @@ Mały model wystarcza do rozmów, ale światy generuje wyraźnie słabsze niż d
 | `NEURO_LLM_MODEL`, `NEURO_LLM_BASE_URL`, `NEURO_LLM_API_KEY` | główny model; pusta nazwa to tryb offline |
 | `NEURO_TALK_MODEL`, `NEURO_TALK_BASE_URL`, `NEURO_TALK_API_KEY` | osobny model do kwestii postaci |
 | `NEURO_GM_MODEL` | osobny model Mistrza Gry (na serwerze `NEURO_TALK_BASE_URL`) |
+| `NEURO_TALK_FORMAT` | konwencja, w której uczono model rozmów: `v27` (domyślnie; kwoty cyframi, znacznik nastroju, np. run23) albo `v28` (kwoty jako sloty `{cena}` podstawiane przez grę z odmianą, bez znacznika nastroju, budżet zdań postaci `"zdania": [1, 3]`) |
 | `NEURO_WORLD_MODEL` | osobny model do generowania światów (także `_BASE_URL`, `_API_KEY`, `_CONTEXT`) |
 | `NEURO_LLM_MAX_TOKENS` | limit długości kwestii, np. `220`, co przyspiesza małe modele |
 | `NEURO_LLM_CONTEXT`, `NEURO_TALK_CONTEXT` | okno kontekstu w Ollamie; domyślnie 8192 dla głównego modelu |
@@ -30,6 +31,10 @@ Mały model wystarcza do rozmów, ale światy generuje wyraźnie słabsze niż d
 | `NEURO_WORLD_ART` | `0` wyłącza malowanie grafiki wygenerowanych światów |
 | `NEURO_AVATAR_PYTHON` | Python ze środowiskiem modelu obrazkowego |
 | `NEURO_WORLD_DUMP` | plik na surową odpowiedź modelu przy generowaniu świata (do diagnozy) |
+| `NEURO_WALKA29` | `1` włącza walkę run29: żywioły, statusy, postawy, morale i kapitulację, utility AI potworów oraz walkę odegraną na scenie (animacja ze zdarzeń silnika) |
+| `NEURO_NARRATOR_WALKI` | jak opowiadać walkę run29: `szablony`, `duzy` (szablony + chwile postaci od Mistrza) albo `maly`; domyślnie `duzy` z modelem, `szablony` offline |
+
+**Demo walki.** `go run ./cmd/neuro -demo-fight internal/ui/testdata/walki/pojedynek.json` odgrywa nagraną walkę bez świata i bez modelu (spacja pauza, → następne zdarzenie, `+`/`-` tempo, `r` od nowa, `q` wyjście). Nagranie odświeża `go test ./internal/ui -run TestDemoRecording -update`.
 
 **Okno kontekstu.** Ollama domyślnie daje modelowi 4096 tokenów, a projekt śledztwa się w nich ledwo mieści. Gdy serwer okazuje się Ollamą, gra pyta ją jej własnym API i prosi o 8192. Jeśli generowanie kończy się błędem „unexpected end of JSON input”, sprawdź `ollama ps` (kolumna CONTEXT).
 

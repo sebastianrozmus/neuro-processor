@@ -169,6 +169,37 @@ func (r *Realm) withItem(job *quest) *quest {
 
 // questText words a job.
 func (r *Realm) questText(job *quest) string {
+	return r.questWords(job, rewardDigits)
+}
+
+// questLoreText words a job for the talk model: in v28 its reward is a
+// slot.
+func (r *Realm) questLoreText(job *quest) string {
+	if r.slotted() {
+		return r.questWords(job, rewardSlotted)
+	}
+
+	return r.questText(job)
+}
+
+// questFactText words a finished job for the world's facts, which every
+// keeper may tell: in v28 without the sum, which no slot will fill later.
+func (r *Realm) questFactText(job *quest) string {
+	if r.slotted() {
+		return r.questWords(job, rewardUnsaid)
+	}
+
+	return r.questText(job)
+}
+
+// How a job's reward is worded.
+const (
+	rewardDigits = iota
+	rewardSlotted
+	rewardUnsaid
+)
+
+func (r *Realm) questWords(job *quest, how int) string {
 	var text string
 
 	switch job.kind {
@@ -181,6 +212,13 @@ func (r *Realm) questText(job *quest) string {
 	}
 
 	reward := fmt.Sprintf("%d %s", job.reward, r.world.Currency)
+	switch how {
+	case rewardSlotted:
+		reward = "{" + rewardSlot(job) + "}"
+	case rewardUnsaid:
+		reward = "pieniądze"
+	}
+
 	if item, ok := r.item(job.item); ok {
 		reward += " i " + item.Name
 	}
@@ -315,6 +353,7 @@ func (r *Realm) payQuest(hero *player, job *quest) {
 	hero.gold += job.reward
 	keeper := r.shopSpec(job.keeper).Keeper
 	r.tell(hero, fmt.Sprintf("%s płaci za zlecenie: %d %s.", keeper, job.reward, r.world.Currency))
+	r.witness(hero, EventQuestDone, KnownSeen, keeper)
 
 	if item, ok := r.item(job.item); ok {
 		hero.bag = append(hero.bag, item)
@@ -329,7 +368,7 @@ func (r *Realm) payQuest(hero *player, job *quest) {
 
 	r.esteem(hero, r.townOf(hero), questStanding, "Wieść o wykonanej robocie się niesie.")
 
-	if fact := r.add(job.subject, fmt.Sprintf("%s wykonał zlecenie %s: %s.", hero.name, keeper, r.questText(job)), keeper, r.everyone()...); fact != nil {
+	if fact := r.add(job.subject, fmt.Sprintf("%s wykonał zlecenie %s: %s.", hero.name, keeper, r.questFactText(job)), keeper, r.everyone()...); fact != nil {
 		r.learn(hero, fact)
 	}
 }
@@ -344,9 +383,9 @@ func (r *Realm) questLore(customer *player, keeper int) string {
 		case job.kind == questRescue:
 			lines = append(lines, r.rescueLore(customer, job))
 		case job.taker == "":
-			lines = append(lines, "Masz zlecenie do oddania: "+r.questText(job)+". Wspomnij o nim, jeśli rozmowa na to pozwala.")
+			lines = append(lines, "Masz zlecenie do oddania: "+r.questLoreText(job)+". Wspomnij o nim, jeśli rozmowa na to pozwala.")
 		case job.taker == customer.name:
-			lines = append(lines, "Gracz wykonuje twoje zlecenie ("+r.questText(job)+"). "+r.progress(job))
+			lines = append(lines, "Gracz wykonuje twoje zlecenie ("+r.questLoreText(job)+"). "+r.progress(job))
 		default:
 			lines = append(lines, "Twoje zlecenie wziął już ktoś inny: "+job.taker+".")
 		}

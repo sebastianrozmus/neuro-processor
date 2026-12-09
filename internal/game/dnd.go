@@ -50,8 +50,8 @@ func (r *Realm) dnd() bool {
 }
 
 // d rolls one die.
-func (r *Realm) d(sides int) int {
-	return 1 + r.rng.Intn(sides)
+func (r *Realm) d(current *fight, sides int) int {
+	return 1 + r.dice(current).Intn(sides)
 }
 
 // proficiency is the bonus of a hero of the given level.
@@ -121,26 +121,6 @@ func monsterDice(foe *monster) (count, sides, bonus int) {
 	return dice[0], dice[1], dice[2]
 }
 
-// attackRoll rolls a d20 against a class and reports whether it hits and
-// whether it is a critical hit.
-func (r *Realm) attackRoll(bonus, class int) (hit, crit bool, roll int) {
-	roll = r.d(20)
-
-	switch roll {
-	case 1:
-		return false, false, roll
-	case 20:
-		return true, true, roll
-	}
-
-	return roll+bonus >= class, false, roll
-}
-
-// save rolls a saving throw against a difficulty.
-func (r *Realm) save(bonus, difficulty int) bool {
-	return r.d(20)+bonus >= difficulty
-}
-
 // cellsOf is how far somebody walks in a turn.
 func (r *Realm) cellsOf(who any) int {
 	switch who := who.(type) {
@@ -171,7 +151,7 @@ func (r *Realm) seat(current *fight) {
 				}
 
 				current.board.cells[who] = r.freeCell(current, column)
-				current.board.initiative[who] = r.d(20) + Modifier(who.scores()[Dexterity])
+				current.board.initiative[who] = r.d(current, 20) + Modifier(who.scores()[Dexterity])
 			}
 		}
 	}
@@ -179,7 +159,7 @@ func (r *Realm) seat(current *fight) {
 	for _, foe := range r.foes(current.pos) {
 		if _, seated := current.board.cells[foe]; !seated {
 			current.board.cells[foe] = r.freeCell(current, BoardWidth-2)
-			current.board.initiative[foe] = r.d(20) + foe.pace() - 5
+			current.board.initiative[foe] = r.d(current, 20) + foe.pace() - 5
 		}
 	}
 }

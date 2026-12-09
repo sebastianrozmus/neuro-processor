@@ -1,0 +1,23 @@
+Szczur Polny 1 atakuje: Brat Jaromir traci 5 zdrowia.
+Szczur Polny 2 atakuje: Ala traci 5 zdrowia.
+Ala atakuje: Szczur Polny 1 traci 3 zdrowia.
+Brat Jaromir rzuca: Opatrunek. Drużyna odzyskuje do 25 zdrowia.
+Bogna Topór atakuje: Szczur Polny 1 traci 5 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 6 zdrowia.
+Szczur Polny 2 atakuje: Bogna Topór traci 7 zdrowia.
+Ala atakuje: Szczur Polny 1 traci 4 zdrowia.
+Brat Jaromir atakuje: Szczur Polny 1 traci 3 zdrowia.
+Bogna Topór atakuje: Szczur Polny 1 traci 6 zdrowia.
+Szczur Polny 1 pada.
+Szczur Polny 2 atakuje: Brat Jaromir traci 7 zdrowia.
+Ala atakuje: Szczur Polny 2 traci 4 zdrowia.
+Brat Jaromir atakuje: Szczur Polny 2 traci 4 zdrowia.
+Bogna Topór atakuje: Szczur Polny 2 traci 6 zdrowia.
+Szczur Polny 2 atakuje: Ala traci 7 zdrowia.
+Szczur Polny 2 atakuje: Brat Jaromir traci 6 zdrowia.
+Ala atakuje: Szczur Polny 2 traci 3 zdrowia.
+Brat Jaromir atakuje: Szczur Polny 2 traci 4 zdrowia.
+Szczur Polny 2 pada.
+Zwycięstwo! Łup na głowę: 32 kapsli, doświadczenie: 20.
+Na ziemi leży: Amulet Siły.
+== koniec: Ala 27/40, Brat Jaromir 19/32, Bogna Topór 23/30

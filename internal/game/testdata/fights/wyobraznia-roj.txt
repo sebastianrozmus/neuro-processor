@@ -1,0 +1,19 @@
+Okaz atakuje: Bogna Topór traci 5 zdrowia.
+Okaz atakuje: Ala traci 4 zdrowia.
+Ala atakuje: Okaz traci 3 zdrowia.
+Bogna Topór atakuje: Okaz traci 5 zdrowia.
+Okaz atakuje: Bogna Topór traci 5 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia.
+Ala atakuje: Okaz traci 4 zdrowia.
+Bogna Topór atakuje: Okaz traci 5 zdrowia.
+Okaz atakuje: Bogna Topór traci 6 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia.
+Ala atakuje: Okaz traci 3 zdrowia.
+Bogna Topór atakuje: Okaz traci 6 zdrowia.
+Okaz atakuje: Ala traci 5 zdrowia.
+Okaz atakuje: Bogna Topór traci 4 zdrowia.
+Ala atakuje: Okaz traci 4 zdrowia.
+Bogna Topór atakuje: Okaz traci 5 zdrowia.
+Okaz pada.
+Zwycięstwo! Łup na głowę: 43 kapsli, doświadczenie: 25.
+== koniec: Ala 19/40, Bogna Topór 10/30

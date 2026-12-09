@@ -3,6 +3,7 @@
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
@@ -34,10 +35,14 @@ func (r *Realm) lore(customer *player, wares []Ware) string {
 
 	stock := make([]string, 0, len(wares))
 	for _, ware := range wares {
-		stock = append(stock, fmt.Sprintf("«%s» %d", ware.Name, ware.Price))
+		stock = append(stock, r.wareWithPrice(ware))
 	}
 
-	fmt.Fprintf(&lore, "Twój towar i ceny za sztukę (%s): %s.\n", built.Currency, join(stock))
+	if r.slotted() {
+		fmt.Fprintf(&lore, "Twój towar i ceny za sztukę (sloty): %s.\n", join(stock))
+	} else {
+		fmt.Fprintf(&lore, "Twój towar i ceny za sztukę (%s): %s.\n", built.Currency, join(stock))
+	}
 
 	fmt.Fprintf(&lore, "Świat: %s. %s\n", built.Name, built.Intro)
 
@@ -694,7 +699,7 @@ func (r *Realm) hint(customer *player, text string, decision Decision, wares []W
 	// it does not ask his price, which he gives when asked.
 
 	if (decision.Outcome == OutcomeChat || decision.Outcome == OutcomeUnclear) && !mate {
-		if fitting := waresAsked(words, wares); len(fitting) > 0 && decision.Outcome == OutcomeUnclear {
+		if fitting := pricedWaresAsked(words, wares, r.priceOf); len(fitting) > 0 && decision.Outcome == OutcomeUnclear {
 			// The brief forbids any sum here, so the wares go without
 			// their prices: "który, bo mam dwa?" and no price list.
 			for index, ware := range fitting {
@@ -1089,6 +1094,12 @@ var greetingFillers = []string{"no", "ej", "mordo", "stary", "ziom", "ziomek", "
 // thing they ask for, by name or by what the description says; three at
 // most, with prices, as the brief wants them.
 func waresAsked(words []string, wares []Ware) []string {
+	return pricedWaresAsked(words, wares, func(ware Ware) string { return strconv.Itoa(ware.Price) })
+}
+
+// pricedWaresAsked is waresAsked with the prices worded by price: in
+// digits, or as slots in v28.
+func pricedWaresAsked(words []string, wares []Ware, price func(Ware) string) []string {
 	var kinds []world.Kind
 
 	for kind, stems := range kindWords {
@@ -1126,7 +1137,7 @@ func waresAsked(words []string, wares []Ware) []string {
 			continue
 		}
 
-		fitting = append(fitting, fmt.Sprintf("«%s» %d (%s)", ware.Name, ware.Price, strings.TrimSuffix(ware.Description, ".")))
+		fitting = append(fitting, fmt.Sprintf("«%s» %s (%s)", ware.Name, price(ware), strings.TrimSuffix(ware.Description, ".")))
 	}
 
 	return fitting
@@ -1172,7 +1183,13 @@ func (r *Realm) wounds(customer *player, text string) (string, bool) {
 		cure = "Opatrujesz drużynę w walce; teraz możesz tylko obejrzeć rany i poradzić odpoczynek w osadzie albo miksturę."
 	}
 
-	return fmt.Sprintf("Gracz mówi o swoich ranach; naprawdę %s (zdrowie %d z %d). Odpowiedz na to po swojemu. %s Nie obiecuj leczenia, którego nie ma.", state, customer.hp, customer.maxHP(), cure), true
+	health := fmt.Sprintf("zdrowie %d z %d", customer.hp, customer.maxHP())
+	if r.format == FormatV28 {
+		// Asked, the keeper tells the numbers by a slot (HealthSlot).
+		health = "zdrowie: {" + slotHealth + "}"
+	}
+
+	return fmt.Sprintf("Gracz mówi o swoich ranach; naprawdę %s (%s). Odpowiedz na to po swojemu. %s Nie obiecuj leczenia, którego nie ma.", state, health, cure), true
 }
 
 // familyWords ask about the keeper's own family and past: told nothing,

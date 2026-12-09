@@ -1,0 +1,16 @@
+Okaz atakuje: Ala traci 11 zdrowia. Jad działa!
+Ala atakuje: Okaz traci 3 zdrowia.
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala traci 9 zdrowia. Jad działa!
+Ala używa: Napar (+15 zdrowia). Jad przestaje działać.
+Okaz atakuje: Ala traci 12 zdrowia. Jad działa!
+Ala używa: Napar (+15 zdrowia). Jad przestaje działać.
+Okaz atakuje: Ala traci 9 zdrowia. Jad działa!
+Ala atakuje: Okaz traci 4 zdrowia.
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala traci 10 zdrowia. Jad działa!
+Ala atakuje: Okaz traci 4 zdrowia.
+Jad działa: Ala traci 3 zdrowia.
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 20/40

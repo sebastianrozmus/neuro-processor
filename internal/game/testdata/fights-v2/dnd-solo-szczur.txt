@@ -1,0 +1,21 @@
+Ala atakuje (k20: 13): Szczur Polny traci 3 zdrowia.
+Szczur Polny atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Ala atakuje (k20: 10): Szczur Polny traci 3 zdrowia.
+Szczur Polny atakuje: Ala traci 6 zdrowia.
+Ala atakuje (k20: 13): Szczur Polny traci 4 zdrowia.
+Szczur Polny atakuje: Ala traci 8 zdrowia.
+Szczur Polny atakuje: Ala traci 3 zdrowia.
+Ala atakuje (k20: 10): Szczur Polny traci 2 zdrowia.
+Szczur Polny atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
+Szczur Polny atakuje: Ala traci 3 zdrowia.
+Ala atakuje (k20: 11): Szczur Polny traci 4 zdrowia.
+Szczur Polny atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
+Szczur Polny atakuje: Ala traci 8 zdrowia.
+Ala atakuje (k20: 16): Szczur Polny traci 1 zdrowia.
+Szczur Polny atakuje: Ala traci 3 zdrowia.
+Szczur Polny atakuje: Ala traci 4 zdrowia.
+Ala atakuje (k20: 20, trafienie krytyczne!): Szczur Polny traci 2 zdrowia.
+Szczur Polny pada.
+Zwycięstwo! Łup na głowę: 17 kapsli, doświadczenie: 10.
+Na ziemi leży: Księga Fali.
+== koniec: Ala 5/40

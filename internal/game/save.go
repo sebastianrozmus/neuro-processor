@@ -53,6 +53,9 @@ type State struct {
 	// Lost and Mistakes are the state of a case or a timed game.
 	Lost     bool `json:"lost,omitempty"`
 	Mistakes int  `json:"mistakes,omitempty"`
+	// FightSerial counts the fights begun: every fight's dice are seeded
+	// from it, so a loaded world does not replay the fights of the saved one.
+	FightSerial int `json:"fight_serial,omitempty"`
 }
 
 // CaravanState is the saved caravan.
@@ -140,6 +143,80 @@ type PlayerState struct {
 	Standing map[int]int `json:"standing,omitempty"`
 	// Following names the person the hero shadows in a town.
 	Following string `json:"following,omitempty"`
+	// Relations are what characters think of the hero (v28); saves from
+	// before them have none, and everyone starts neutral.
+	Relations []RelationState `json:"relations,omitempty"`
+}
+
+// RelationState is a saved relation of a character to a hero.
+type RelationState struct {
+	Name string `json:"name"`
+	Relation
+	Events int         `json:"events,omitempty"`
+	Deeds  []DeedState `json:"deeds,omitempty"`
+}
+
+// DeedState is a saved deed a character knows of.
+type DeedState struct {
+	Event Event     `json:"event"`
+	How   Knowledge `json:"how"`
+	Day   int       `json:"day"`
+	Told  bool      `json:"told,omitempty"`
+}
+
+// relationStates saves a hero's relations, by name.
+func relationStates(relations map[string]*relation) []RelationState {
+	names := make([]string, 0, len(relations))
+	for name := range relations {
+		names = append(names, name)
+	}
+
+	sort.Strings(names)
+
+	states := make([]RelationState, 0, len(names))
+	for _, name := range names {
+		rel := relations[name]
+		saved := RelationState{Name: name, Relation: rel.Relation, Events: rel.events}
+
+		for _, known := range rel.deeds {
+			saved.Deeds = append(saved.Deeds, DeedState{Event: known.event, How: known.how, Day: known.day, Told: known.told})
+		}
+
+		states = append(states, saved)
+	}
+
+	if len(states) == 0 {
+		return nil
+	}
+
+	return states
+}
+
+// restoredRelations reads saved relations back, every value within -1..1.
+func restoredRelations(states []RelationState) map[string]*relation {
+	if len(states) == 0 {
+		return nil
+	}
+
+	relations := map[string]*relation{}
+	for _, saved := range states {
+		if saved.Name == "" {
+			continue
+		}
+
+		rel := &relation{Relation: moved(saved.Relation, Relation{}), events: max(saved.Events, 0)}
+		for _, known := range saved.Deeds {
+			rel.deeds = append(rel.deeds, deed{event: known.Event, how: known.How, day: known.Day, told: known.Told})
+		}
+
+		if len(rel.deeds) > maxDeeds {
+			rel.deeds = rel.deeds[len(rel.deeds)-maxDeeds:]
+		}
+
+		relations[saved.Name] = rel
+	}
+
+	return relations
 }
 
 // CompanionState is a saved companion with everything they carry.
@@ -212,6 +289,7 @@ func (r *Realm) State(host string) State {
 	state.Done = sortedKeys(r.story.done)
 	state.Day, state.Markup, state.Slain, state.Weather = r.day, r.markup, r.slain, r.weather
 	state.Lost, state.Mistakes = r.lost, r.story.mistakes
+	state.FightSerial = r.fightSerial
 
 	if r.caravan != nil {
 		state.Caravan = &CaravanState{Pos: r.caravan.pos, Goal: r.caravan.goal}
@@ -299,7 +377,7 @@ func (r *Realm) State(host string) State {
 			Level: saved.level, XP: saved.xp, HP: saved.hp, Mana: saved.mana, Gold: saved.gold,
 			Bag: ids(saved.bag), Spells: ids(saved.spells),
 			Weapon: id(saved.weapon), Armor: id(saved.armor), Charm: id(saved.charm),
-			Standing: saved.standing, Following: saved.following,
+			Standing: saved.standing, Following: saved.following, Relations: relationStates(saved.relations),
 		})
 	}
 
@@ -322,6 +400,7 @@ func Restore(state State, seed int64) (*Realm, error) {
 	realm := NewRealm(built, seed)
 	realm.revealed = append([]bool(nil), state.Revealed...)
 	realm.won, realm.lost, realm.story.mistakes = state.Won, state.Lost, max(state.Mistakes, 0)
+	realm.fightSerial = max(state.FightSerial, 0)
 
 	for _, flag := range state.Flags {
 		realm.story.flags[flag] = true
@@ -455,6 +534,7 @@ func Restore(state State, seed int64) (*Realm, error) {
 			gold: max(saved.Gold, 0), bag: realm.items(saved.Bag), spells: realm.items(saved.Spells),
 			weapon: realm.slot(saved.Weapon), armor: realm.slot(saved.Armor), charm: realm.slot(saved.Charm),
 			shop: -1, following: saved.Following, updates: make(chan struct{}, 1),
+			relations: restoredRelations(saved.Relations),
 		}
 
 		for town, score := range saved.Standing {

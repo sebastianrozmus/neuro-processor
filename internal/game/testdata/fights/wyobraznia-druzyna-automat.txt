@@ -1,0 +1,35 @@
+Szczur Polny 1 atakuje: Bogna Topór traci 5 zdrowia.
+Szczur Polny 2 atakuje: Bogna Topór traci 6 zdrowia.
+Szczur Polny 3 atakuje: Bogna Topór traci 5 zdrowia.
+Ala atakuje: Szczur Polny 1 traci 4 zdrowia.
+Wiesza rzuca: Podmuch.
+Szczur Polny 1 traci 6 zdrowia.
+Szczur Polny 2 traci 6 zdrowia.
+Szczur Polny 3 traci 6 zdrowia.
+Bogna Topór atakuje: Szczur Polny 1 traci 6 zdrowia.
+Szczur Polny 1 atakuje: Ala traci 5 zdrowia.
+Szczur Polny 1 atakuje: Bogna Topór traci 6 zdrowia.
+Szczur Polny 2 atakuje: Wiesza traci 5 zdrowia.
+Szczur Polny 3 atakuje: Bogna Topór traci 7 zdrowia.
+Ala atakuje: Szczur Polny 1 traci 4 zdrowia.
+Szczur Polny 1 pada.
+Wiesza rzuca: Podmuch.
+Szczur Polny 2 traci 6 zdrowia.
+Szczur Polny 3 traci 6 zdrowia.
+Bogna Topór atakuje: Szczur Polny 2 traci 5 zdrowia.
+Szczur Polny 2 atakuje: Ala traci 5 zdrowia.
+Szczur Polny 2 atakuje: Bogna Topór traci 7 zdrowia.
+Bogna Topór pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.
+Szczur Polny 3 atakuje: Wiesza traci 7 zdrowia.
+Szczur Polny 3 atakuje: Wiesza traci 7 zdrowia.
+Ala atakuje: Szczur Polny 2 traci 4 zdrowia.
+Szczur Polny 2 pada.
+Wiesza atakuje: Szczur Polny 3 traci 4 zdrowia.
+Szczur Polny 3 atakuje: Ala traci 7 zdrowia.
+Szczur Polny 3 atakuje: Wiesza traci 5 zdrowia.
+Wiesza pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.
+Ala atakuje: Szczur Polny 3 traci 4 zdrowia.
+Szczur Polny 3 pada.
+Zwycięstwo! Łup na głowę: 55 kapsli, doświadczenie: 30.
+Na ziemi leży: Kaftan, Kaftan.
+== koniec: Ala 23/40, Bogna Topór 0/30, Wiesza 0/20

@@ -52,6 +52,9 @@ type Session struct {
 	// offer for: another offer under the counter only wears their patience.
 	countered map[string]bool
 	history   []Line
+	// lean is how much dearer, in percent, the merchant prices for this
+	// player (Lean); 0 outside v28.
+	lean int
 }
 
 // NewSession starts a conversation with the given merchant.
@@ -77,6 +80,19 @@ func NewSession(merchant Merchant, gold int) *Session {
 // before a word is said.
 func (s *Session) Favor(points int) {
 	s.goodwill = clamp(s.goodwill+points, minGoodwill, maxGoodwill)
+}
+
+// Lean prices the merchant's wares the given percent dearer (negative is
+// cheaper) than their list price, by what they think of the player (v28):
+// the asks of the wares not yet haggled over and the floor move with it.
+func (s *Session) Lean(percent int) {
+	s.lean = percent
+
+	for _, item := range s.stock {
+		if !s.countered[item.ID] {
+			s.asks[item.ID] = max(1, item.ListPrice*(100+percent)/100, s.floor(item))
+		}
+	}
 }
 
 // Stock adds an item to what the merchant sells, at its list price.
@@ -155,7 +171,11 @@ func (s *Session) History() []Line {
 
 // Remember appends a line of dialogue to the history.
 func (s *Session) Remember(player bool, text string) {
-	s.history = append(s.history, Line{Player: player, Text: text})
+	s.remember(Line{Player: player, Text: text})
+}
+
+func (s *Session) remember(line Line) {
+	s.history = append(s.history, line)
 	if len(s.history) > historyLimit {
 		s.history = s.history[len(s.history)-historyLimit:]
 	}
@@ -453,7 +473,7 @@ func lot(each, quantity int) int {
 // floor is the lowest price the merchant accepts right now. Goodwill earned
 // by persuasion lowers it by at most 10% and bad manners raise it by 5%.
 func (s *Session) floor(item Item) int {
-	permille := 1000 - s.goodwill*goodwillStepPermille
+	permille := 1000 - s.goodwill*goodwillStepPermille + s.lean*10
 
 	return (item.MinPrice*permille + 999) / 1000
 }

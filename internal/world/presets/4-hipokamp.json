@@ -263,12 +263,14 @@
  "people": [
   {
    "name": "Pielęgniarz Grabski",
+   "cechy": {"drazliwosc": 0.7, "lubi_docinki": 0.3, "duma": 0.3, "chciwosc": 0.5, "ufnosc": 0.4, "gadatliwosc": 0.3, "humor": 0.4, "honor": 0.3, "lek": 0.4},
    "description": "Gruby pielęgniarz w pogniecionym fartuchu, z workami pod oczami. Śpi na siedząco, jakby to był jego zawód.",
    "room": "Dyżurka",
    "talk": "Jeszcze pięć minut. I nie dotykaj mojej kawy."
   },
   {
    "name": "Dr Wernicke",
+   "cechy": {"drazliwosc": 0.4, "lubi_docinki": 0.1, "duma": 0.9, "chciwosc": 0.5, "ufnosc": 0.1, "gadatliwosc": 0.3, "humor": 0.1, "honor": 0.2, "lek": 0.1},
    "description": "Wysoka kobieta o siwych włosach i oczach, które niczego nie zdradzają. Patrzy na twój opatrunek jak na swoją własność.",
    "room": "Lądowisko",
    "talk": "Nie powinno cię tu być, pacjencie 2187. Wracaj na dół, zanim procesor się zsynchronizuje.",

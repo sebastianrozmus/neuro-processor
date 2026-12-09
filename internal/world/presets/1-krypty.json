@@ -2,6 +2,7 @@
  "name": "Zatopione Krypty",
  "intro": "Kraina wokół osady Szary Bród powoli zapada się w bagna. Pod wodą budzą się krypty dawnych królów, a ich strażnik rośnie w siłę. Ktoś musi zejść na dół, zanim woda dojdzie do bram.",
  "currency": "szt. złota",
+ "currency_forms": ["sztuka złota", "sztukę złota", "sztuki złota", "sztuk złota"],
  "backdrops": [
   "forest1",
   "dragon1",
@@ -251,6 +252,7 @@
    "name": "Zbrojownia",
    "kind": "armory",
    "keeper": "Borzywoj",
+   "cechy": {"drazliwosc": 0.6, "lubi_docinki": 0.2, "duma": 0.9, "chciwosc": 0.5, "ufnosc": 0.4, "gadatliwosc": 0.1, "humor": 0.2, "honor": 0.8, "lek": 0.1},
    "persona": "Borzywoj to kowal z Szarego Brodu, potężny, małomówny i dumny ze swojej roboty. Mówi krótkimi zdaniami, nie znosi targowania się o grosze i gardzi tymi, którzy nie dbają o broń.",
    "greeting": "Stal sama się nie sprzeda. Mów, czego ci trzeba."
   },
@@ -258,6 +260,7 @@
    "name": "Chata Zielarki",
    "kind": "alchemist",
    "keeper": "Stara Jagna",
+   "cechy": {"drazliwosc": 0.7, "lubi_docinki": 0.4, "duma": 0.5, "chciwosc": 0.4, "ufnosc": 0.3, "gadatliwosc": 0.7, "humor": 0.5, "honor": 0.5, "lek": 0.6},
    "persona": "Stara Jagna to zielarka, która wie o bagnach więcej, niż powinna. Jest zrzędliwa, przesądna i zwraca się do wszystkich per dziecko. Lubi straszyć klientów opowieściami o topielcach.",
    "greeting": "Wejdź, dziecko, tylko nie nadepnij kota. Co cię boli?"
   },
@@ -265,6 +268,7 @@
    "name": "Kram Morii",
    "kind": "magic",
    "keeper": "Moria",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.6, "duma": 0.6, "chciwosc": 0.9, "ufnosc": 0.2, "gadatliwosc": 0.2, "humor": 0.6, "honor": 0.3, "lek": 0.2},
    "persona": "Moria to tajemnicza handlarka artefaktami, której towar często pochodzi z niebezpiecznych wykopalisk. Jest bardzo przebiegła i doskonale wie, jak wykorzystać wiedzę o przedmiotach, by maksymalizować zysk. Mówi oszczędnie, z lekką kpiną, i nie lubi, gdy ktoś marnuje jej czas.",
    "greeting": "Podejdź bliżej, wędrowcze. Mam rzeczy, których nie znajdziesz na żadnym targu. Pytaj albo kładź złoto na stół."
   }
@@ -272,24 +276,28 @@
  "companions": [
   {
    "name": "Bogna Topór",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.3, "duma": 0.6, "chciwosc": 0.4, "ufnosc": 0.5, "gadatliwosc": 0.1, "humor": 0.3, "honor": 0.8, "lek": 0.2},
    "description": "Była strażniczka z Kamiennego Jazu. Mówi mało, bije mocno i nie lubi wody po kostki.",
    "role": "fighter",
    "tier": 1
   },
   {
    "name": "Brat Jaromir",
+   "cechy": {"drazliwosc": 0.3, "lubi_docinki": 0.3, "duma": 0.3, "chciwosc": 0.1, "ufnosc": 0.8, "gadatliwosc": 0.6, "humor": 0.5, "honor": 0.9, "lek": 0.4},
    "description": "Wędrowny mnich Białej Pani. Modli się nad rannymi i narzeka na bagienną kuchnię.",
    "role": "healer",
    "tier": 2
   },
   {
    "name": "Wiesza z Kurhanów",
+   "cechy": {"drazliwosc": 0.6, "lubi_docinki": 0.5, "duma": 0.4, "chciwosc": 0.3, "ufnosc": 0.5, "gadatliwosc": 0.6, "humor": 0.6, "honor": 0.4, "lek": 0.3},
    "description": "Młoda czarownica, która za dużo czytała w grobowcach. Rzuca iskry na wszystko, co się rusza.",
    "role": "mage",
    "tier": 2
   },
   {
    "name": "Sir Gniewomir Nieugięty",
+   "cechy": {"drazliwosc": 0.5, "lubi_docinki": 0.2, "duma": 0.8, "chciwosc": 0.8, "ufnosc": 0.2, "gadatliwosc": 0.3, "humor": 0.2, "honor": 0.6, "lek": 0.5},
    "description": "Rycerz, który wrócił z krypt jako jedyny ze swojej kompanii i od tamtej pory bierze złoto za każdy dzień, bo jutra nie obiecuje nikomu.",
    "role": "fighter",
    "tier": 3,

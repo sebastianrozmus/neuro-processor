@@ -1,0 +1,5 @@
+Szczur Polny 2 atakuje: Ala traci 3 zdrowia.
+Szczur Polny 2 wyprowadza atak okazyjny na uciekającego.
+Szczur Polny 2 atakuje: Ala traci 7 zdrowia.
+Ala ucieka z walki.
+== koniec: Ala 30/40

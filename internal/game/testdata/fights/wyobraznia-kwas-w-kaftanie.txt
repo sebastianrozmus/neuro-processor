@@ -1,0 +1,12 @@
+Ala atakuje: Okaz traci 4 zdrowia.
+Okaz atakuje: Ala traci 5 zdrowia. Kwas przeżera zbroję.
+Ala atakuje: Okaz traci 3 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia. Kwas przeżera zbroję.
+Ala atakuje: Okaz traci 4 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia. Kwas przeżera zbroję.
+Ala atakuje: Okaz traci 3 zdrowia.
+Okaz atakuje: Ala traci 5 zdrowia. Kwas przeżera zbroję.
+Ala atakuje: Okaz traci 4 zdrowia.
+Okaz pada.
+Zwycięstwo! Łup na głowę: 12 kapsli, doświadczenie: 10.
+== koniec: Ala 18/40

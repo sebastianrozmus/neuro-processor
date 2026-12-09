@@ -153,6 +153,20 @@ type NarrateRequest struct {
 	// denies the kin it tells of, or names them otherwise, earns a second
 	// try.
 	Bio []string
+	// Slots are amounts a v28 reply may write besides the decision's: the
+	// prices of the keeper's wares, the hero's health.
+	Slots []Slot
+	// Director, when set, gives a v28 line its voice direction.
+	Director speech.Director
+}
+
+// Reply is a narrated line as the game speaks it (Text: amounts filled
+// in, a voice tag in front) and as the narrator wrote it (Raw: in v28 with
+// its slots and without a tag, the shape a v28 model is trained on; in v27
+// the same as Text).
+type Reply struct {
+	Text string
+	Raw  string
 }
 
 // Interpreter turns free player text into a structured Intent.
@@ -263,6 +277,10 @@ const (
 	reasonAsks      = "pytanie, choć kazano nie pytać"
 	reasonEcho      = "powtarza własne słowa"
 	reasonDenies    = "przeczy temu, co już o sobie mówił"
+	reasonSlots     = "slot spoza bloku [GRA]"
+	// reasonUnaskedSlot is reasonUnasked in v28, by a slot: unlike a price
+	// in digits, it is no slip to keep but a deal the line must not offer.
+	reasonUnaskedSlot = "slot kwoty, o którą nikt nie pytał"
 )
 
 // soft are the reasons a line is still spoken for when every try had one
@@ -357,7 +375,8 @@ func asks(text, said string) bool {
 }
 
 // Narrate asks the narrator for a reply and checks it against the decision.
-// The reply is cleaned up and cut to a few sentences. If it quotes amounts
+// The reply is cleaned up and, in v27, cut to a few sentences (v28 asks for
+// a length instead and cuts only a runaway reply). If it quotes amounts
 // the rules never produced, the narrator is told so and asked again; if
 // that fails too, or the narrator cannot be reached, a canned line is
 // returned together with the reason.
@@ -369,9 +388,37 @@ func Narrate(ctx context.Context, narrator Narrator, request NarrateRequest) (st
 // function to deliver to, hands the first attempt over piece by piece as it
 // is written. The pieces are raw: only the returned text has been checked.
 func NarrateLive(ctx context.Context, narrator Narrator, request NarrateRequest, deliver func(piece string)) (string, error) {
+	reply, err := NarrateReply(ctx, narrator, request, deliver)
+
+	return reply.Text, err
+}
+
+// NarrateReply is NarrateLive that also returns the line as the narrator
+// wrote it. In the v28 format the narrator writes slots for amounts and no
+// mood tag; the line it gets back has the amounts filled in with their
+// Polish forms and the voice tag of the speaker's mood in front, and so do
+// the pieces it delivers.
+func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest, deliver func(piece string)) (Reply, error) {
+	v28 := request.Decision.v28()
+	slots := request.slots()
+
 	// What the merchant knows may hold numbers of its own ("Schron 7").
 	known := request.Lore + " " + request.Merchant.Persona
 	allowed := append(request.Decision.Numbers(), numbersIn(known)...)
+	if v28 {
+		// The amounts of the decision are slots now; numbers the speaker
+		// knows, and those of a ware's description, stay numbers.
+		allowed = numbersIn(known)
+		if request.Decision.Outcome == OutcomeInfo {
+			allowed = append(allowed, numbersIn(request.Decision.Item.Description)...)
+		}
+
+		if deliver != nil {
+			stream := &slotStream{deliver: deliver, tag: request.Decision.Mood.Tag(), slots: slots}
+			deliver = stream.write
+		}
+	}
+
 	allowed = slices.DeleteFunc(allowed, func(number int) bool { return slices.Contains(request.Forbidden, number) })
 	if request.Quiet {
 		allowed = nil
@@ -380,12 +427,38 @@ func NarrateLive(ctx context.Context, narrator Narrator, request NarrateRequest,
 	brief := request.Decision.BriefFor(request.Role) + " " + request.Hint
 	known = Fold(known)
 
+	// A v28 line is compared with the keeper's past lines as written, slots
+	// and all.
+	history := request.History
+	if v28 {
+		history = RawHistory(request.History)
+	}
+
 	// Told to quote no amount at all ("Nie jest jasne, co i za ile…", a
 	// farewell), the narrator may not echo the player's sum either: on
 	// test18 the judges counted "Za 70? Najpierw powiedz wyraźnie" a heavy
 	// error.
 	if strings.Contains(brief, "Nie podawaj żadnych kwot") {
 		allowed = nil
+	}
+
+	// In v28 the hint keeps the numbers that are no money, such as the hour
+	// a witness saw something ("o 22:15"): the speaker may say them. Money
+	// goes through slots all the same.
+	if v28 {
+		currency := request.Merchant.Currency + " " + request.Decision.Currency
+		money := request.Decision.Numbers()
+		for _, slot := range slots {
+			if slot.Money {
+				money = append(money, numbersIn(slot.Text)...)
+			}
+		}
+
+		for _, number := range hintNumbers(request.Hint, currency, money) {
+			if !slices.Contains(request.Forbidden, number) {
+				allowed = append(allowed, number)
+			}
+		}
 	}
 
 	// An anchored reply may name what it was told and what the world has.
@@ -426,11 +499,32 @@ func NarrateLive(ctx context.Context, narrator Narrator, request NarrateRequest,
 		// A reply that quotes the game's own note to the narrator is no line
 		// of dialogue at all.
 		leaked := strings.Contains(text, VerdictMark)
-		text = tidy(text, request.Merchant.Name, request.Decision.sentences())
+
+		// raw is the line as the narrator wrote it; text the line as it is
+		// said, which in v28 has its slots filled. Numbers are checked in
+		// what the narrator wrote itself.
+		var raw, written string
+		if v28 {
+			raw = tidy28(text, request.Merchant.Name, request.Decision.Sentences)
+			text, written = Fill(raw, slots), withoutSlots(raw)
+		} else {
+			text = tidy(text, request.Merchant.Name, request.Decision.sentences())
+			raw, written = text, text
+		}
 
 		var made []string
 		if request.Anchored {
 			made = strangers(text, vocabulary)
+		}
+
+		var unknown []string
+		if v28 {
+			unknown = unknownSlots(raw, slots)
+		}
+
+		quoted := request.Decision.quotes(text)
+		if v28 {
+			quoted = request.Decision.quotesSlot(raw)
 		}
 
 		reason := ""
@@ -439,9 +533,13 @@ func NarrateLive(ctx context.Context, narrator Narrator, request NarrateRequest,
 			reason = reasonEmpty
 		case leaked:
 			reason = reasonLeak
-		case !numbersOK(text, allowed, known):
+		case len(unknown) > 0:
+			reason = reasonSlots
+		case !numbersOK(written, allowed, known):
 			reason = reasonNumbers
-		case unasked(brief, request.Quiet) && priceIn(text, request.Merchant.Currency):
+		case v28 && unasked(brief, request.Quiet) && usesMoney(raw, slots):
+			reason = reasonUnaskedSlot
+		case unasked(brief, request.Quiet) && priceIn(written, request.Merchant.Currency):
 			reason = reasonUnasked
 		case !namesOK(text, request.Required) || !namesIntact(text, request.Guarded):
 			reason = reasonNames
@@ -453,20 +551,27 @@ func NarrateLive(ctx context.Context, narrator Narrator, request NarrateRequest,
 			reason = reasonFallen
 		case request.Decision.Outcome == OutcomeScene && flipped(text, request.Decision.Scene) != "":
 			reason = reasonFlipped
-		case !request.Quiet && !request.Decision.quotes(text):
+		case !request.Quiet && !quoted:
 			reason = reasonPrice
 		case strings.Contains(brief, "nie pytaj") && asks(text, request.Text):
 			reason = reasonAsks
-		case echo(text, request.History) != "":
+		case echo(raw, history) != "":
 			reason = reasonEcho
 		case contradicts(text, request.Bio, request.Merchant.Name) != "":
 			reason = reasonDenies
+		case v28:
+			return Reply{Text: request.voiced(ctx, text), Raw: raw}, nil
 		default:
-			return fitMood(text, request.Decision.Mood), nil
+			text = fitMood(text, request.Decision.Mood)
+
+			return Reply{Text: text, Raw: text}, nil
 		}
 
-		refused = append(refused, Attempt{Text: text, Reason: reason})
+		refused = append(refused, Attempt{Text: raw, Reason: reason})
 		request.Correction = correction
+		if v28 {
+			request.Correction = v28Correction(request.offered())
+		}
 		if reason == reasonNames {
 			request.Correction = nameCorrection + join(append(append([]string(nil), request.Required...), request.Guarded...)) + "."
 		}
@@ -483,15 +588,29 @@ func NarrateLive(ctx context.Context, narrator Narrator, request NarrateRequest,
 			request.Correction = flipCorrection + flipped(text, request.Decision.Scene) + "."
 		}
 
+		switch {
+		case !v28:
+		case reason == reasonPrice:
+			request.Correction = v28PriceCorrection(request.Decision)
+		case reason == reasonUnasked, reason == reasonUnaskedSlot:
+			request.Correction = v28UnaskedCorrection
+		case reason == reasonSlots:
+			request.Correction = slotsCorrection(unknown, request.offered())
+		}
+
 		switch reason {
 		case reasonPrice:
-			request.Correction = priceCorrection + strconv.Itoa(request.Decision.Price) + "."
+			if !v28 {
+				request.Correction = priceCorrection + strconv.Itoa(request.Decision.Price) + "."
+			}
 		case reasonUnasked:
-			request.Correction = unaskedCorrection
+			if !v28 {
+				request.Correction = unaskedCorrection
+			}
 		case reasonAsks:
 			request.Correction = asksCorrection
 		case reasonEcho:
-			request.Correction = echoCorrection + "„" + echo(text, request.History) + "”."
+			request.Correction = echoCorrection + "„" + echo(raw, history) + "”."
 		case reasonDenies:
 			request.Correction = deniesCorrection(request.Merchant.Name, contradicts(text, request.Bio, request.Merchant.Name))
 		}
@@ -506,13 +625,24 @@ func NarrateLive(ctx context.Context, narrator Narrator, request NarrateRequest,
 		if line, ok := kept(refused); ok {
 			rejection.Kept = true
 
-			return fitMood(line, request.Decision.Mood), rejection
+			if v28 {
+				return Reply{Text: request.voiced(ctx, Fill(line, slots)), Raw: line}, rejection
+			}
+
+			line = fitMood(line, request.Decision.Mood)
+
+			return Reply{Text: line, Raw: line}, rejection
 		}
 
 		problem = rejection
 	}
 
-	return fallbackFor(request), problem
+	canned := fallbackFor(request)
+	if v28 {
+		return Reply{Text: request.voiced(ctx, canned), Raw: fallbackRaw(request)}, problem
+	}
+
+	return Reply{Text: canned, Raw: canned}, problem
 }
 
 // skipped lists the blows of a round that a narration of it leaves out:
@@ -611,31 +741,66 @@ func echoN(text string, history []Line, n int) string {
 }
 
 // phrases lists the runs of n words in a line, folded, with at most one
-// capitalised word besides the first of the line.
+// capitalised word besides the first of the line. Slots are no words: a
+// run stops at one, so "{cena:miecz}" said twice is no parroting.
 func phrases(text string, n int) []string {
 	if _, rest, tagged := strings.Cut(text, "] "); tagged && strings.HasPrefix(text, "[") {
 		text = rest
 	}
 
-	words := strings.FieldsFunc(text, func(char rune) bool { return !unicode.IsLetter(char) })
-
 	var out []string
 
-	for start := 0; start+n <= len(words); start++ {
-		capitals := 0
+	offset := 0
+	for _, piece := range slotPattern.Split(text, -1) {
+		words := strings.FieldsFunc(piece, func(char rune) bool { return !unicode.IsLetter(char) })
 
-		for k, word := range words[start : start+n] {
-			if start+k > 0 && unicode.IsUpper([]rune(word)[0]) {
-				capitals++
+		for start := 0; start+n <= len(words); start++ {
+			capitals := 0
+
+			for k, word := range words[start : start+n] {
+				if offset+start+k > 0 && unicode.IsUpper([]rune(word)[0]) {
+					capitals++
+				}
+			}
+
+			if capitals < 2 {
+				out = append(out, Fold(strings.Join(words[start:start+n], " ")))
 			}
 		}
 
-		if capitals < 2 {
-			out = append(out, Fold(strings.Join(words[start:start+n], " ")))
-		}
+		offset += len(words)
 	}
 
 	return out
+}
+
+// hintNumbers lists the numbers of a hint that are no money: the hour or
+// the day a witness speaks of. A number next to the currency or after "za"
+// or "po" is money, and so is one of the decision's sums.
+func hintNumbers(hint, currency string, money []int) []int {
+	units := strings.Fields(Fold(currency))
+	words := strings.Fields(Fold(slotPattern.ReplaceAllString(hint, " ")))
+
+	var numbers []int
+
+	for index, word := range words {
+		number, err := strconv.Atoi(word)
+		if err != nil || !isDigits(word) || slices.Contains(money, number) {
+			continue
+		}
+
+		if index > 0 && (words[index-1] == "za" || words[index-1] == "po") {
+			continue
+		}
+
+		if index+1 < len(words) && slices.ContainsFunc(units, func(unit string) bool { return len(unit) >= minQueryWord && formOf(words[index+1], unit) }) {
+			continue
+		}
+
+		numbers = append(numbers, number)
+	}
+
+	return numbers
 }
 
 // namesOnly reports attempts that were all refused for a name alone.
@@ -767,10 +932,40 @@ func fallbackFor(request NarrateRequest) string {
 	return request.Decision.Fallback()
 }
 
+// fallbackRaw is fallbackFor as a v28 narrator would have written it, with
+// slots, for the history the narrator is shown.
+func fallbackRaw(request NarrateRequest) string {
+	if canned := fallbackFor(request); request.Quiet || canned != request.Decision.Fallback() {
+		return canned
+	}
+
+	return request.Decision.FallbackSlots()
+}
+
+// RawHistory is a history as a v28 narrator is shown it: the keeper's lines
+// as it wrote them, with slots, where they were kept so.
+func RawHistory(history []Line) []Line {
+	out := make([]Line, 0, len(history))
+	for _, line := range history {
+		if line.Raw != "" {
+			line.Text = line.Raw
+		}
+
+		out = append(out, line)
+	}
+
+	return out
+}
+
 // tidy strips what models like to wrap a line in (quotes, emphasis marks,
 // markup, the speaker's name before or after it) and keeps its first
 // sentences.
 func tidy(text, speaker string, sentences int) string {
+	return cut(clean(text, speaker), sentences)
+}
+
+// clean strips what models like to wrap a line in.
+func clean(text, speaker string) string {
 	text = markup.ReplaceAllString(text, " ")
 	text = strings.Join(strings.Fields(strings.ReplaceAll(text, "*", "")), " ")
 	text = strings.TrimPrefix(text, speaker+":")
@@ -779,7 +974,11 @@ func tidy(text, speaker string, sentences int) string {
 		text = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(strings.TrimSuffix(text, speaker)), dash))
 	}
 
-	text = strings.Trim(text, " \"„”«»")
+	return strings.Trim(text, " \"„”«»")
+}
+
+// cut keeps the first sentences of a line; 0 keeps them all.
+func cut(text string, sentences int) string {
 	kept := 0
 
 	for index, char := range text {
@@ -1026,6 +1225,10 @@ var chatBriefs = map[string]string{
 // BriefFor is the brief for somebody in a role: the same as Brief, except
 // that plain talk is briefed by the role.
 func (d Decision) BriefFor(role string) string {
+	if d.v28() {
+		return d.briefFor28(role)
+	}
+
 	if brief, ok := chatBriefs[role]; ok && d.Outcome == OutcomeChat {
 		return brief + " Nastrój twojej postaci: " + string(d.Mood) + "."
 	}
@@ -1080,6 +1283,10 @@ func (d Decision) hireBrief() string {
 }
 
 func (d Decision) Brief() string {
+	if d.v28() {
+		return d.brief28()
+	}
+
 	var brief string
 
 	switch outcome := d.Outcome; {
@@ -1142,8 +1349,19 @@ func withoutDice(scene string) string {
 	})
 }
 
-// Fallback is the merchant's reply used when no model can provide one.
+// Fallback is the merchant's reply used when no model can provide one. In
+// v28 its amounts have their Polish forms ("3 sztuki", "22 złote").
 func (d Decision) Fallback() string {
+	if d.v28() {
+		return Fill(d.fallback28(), d.Slots())
+	}
+
+	return d.fallback27()
+}
+
+// fallback27 is the canned line of v27, amounts after the currency as the
+// world names it.
+func (d Decision) fallback27() string {
 	switch d.Outcome {
 	case OutcomeSold:
 		return fmt.Sprintf("Niech będzie. %s za %s i jesteśmy kwita.", d.what(), d.amount(d.Price))

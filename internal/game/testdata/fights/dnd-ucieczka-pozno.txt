@@ -1,0 +1,9 @@
+Okaz atakuje: Ala traci 5 zdrowia.
+Ala atakuje (k20: 12): Okaz traci 2 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia.
+Ala atakuje (k20: 15): Okaz traci 4 zdrowia.
+Okaz atakuje: Ala traci 10 zdrowia.
+Okaz wyprowadza atak okazyjny na uciekającego.
+Okaz atakuje: Ala. Pudło (k20: 5 przeciw KP 10).
+Ala ucieka z walki.
+== koniec: Ala 19/40

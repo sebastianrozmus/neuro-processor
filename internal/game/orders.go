@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -95,6 +96,13 @@ func (r *Realm) Order(name, text string) bool {
 func (r *Realm) carry(current *fight, member *companion, command Command) bool {
 	leader := member.owner
 
+	if r.refuses(member, command) {
+		r.tellFight(current, combat.RefusalLine(member.spec().Name))
+		r.autoAct(current, member)
+
+		return true
+	}
+
 	switch command.Verb {
 	case VerbHeal:
 		power, ok := r.healing(member)
@@ -132,6 +140,25 @@ func (r *Realm) carry(current *fight, member *companion, command Command) bool {
 	}
 
 	return false
+}
+
+// refuses reports whether a companion refuses an order to attack (run29,
+// with loyalty on): the less they trust and respect the hero, and the less
+// honour they have, the sooner their wounds win. They then fend for
+// themselves.
+func (r *Realm) refuses(member *companion, command Command) bool {
+	if !r.combatFeatures.Loyalty || (command.Verb != VerbAttack && command.Verb != VerbCast) {
+		return false
+	}
+
+	var trust, respect float64
+	if rel := member.owner.relations[member.spec().Name]; rel != nil {
+		trust, respect = rel.Trust, rel.Respect
+	}
+
+	loyalty := combat.Loyalty(member.spec().Traits.Of(world.TraitHonor), trust, respect)
+
+	return combat.Refuses(loyalty, float64(member.hp)/float64(max(member.maxHealth(), 1)))
 }
 
 // calmOrder follows an order outside a fight: only healing and potions

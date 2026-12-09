@@ -4,6 +4,7 @@
 package world
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -150,6 +151,10 @@ type MonsterSpec struct {
 	Description string `json:"description"`
 	Shape       Shape  `json:"shape"`
 	Tier        int    `json:"tier"`
+	// Temperament names a preset of how it fights and Element what its
+	// blow is made of (run29); both optional, read by internal/combat.
+	Temperament string `json:"temperament,omitempty"`
+	Element     string `json:"element,omitempty"`
 }
 
 // BossSpec is the monster whose defeat wins the game.
@@ -157,19 +162,78 @@ type BossSpec struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	Shape       Shape  `json:"shape"`
+	Temperament string `json:"temperament,omitempty"`
+	Element     string `json:"element,omitempty"`
 }
 
 // CompanionSpec is a hero for hire, waiting in a settlement's inn. A legend
 // is far stronger than the rest and is not bought but paid by the day.
 type CompanionSpec struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	Role        Role   `json:"role"`
-	Tier        int    `json:"tier"`
-	Legend      bool   `json:"legend,omitempty"`
+	Name        string    `json:"name"`
+	Description string    `json:"description"`
+	Role        Role      `json:"role"`
+	Tier        int       `json:"tier"`
+	Legend      bool      `json:"legend,omitempty"`
+	Sentences   Sentences `json:"zdania,omitempty"`
+	Traits      Traits    `json:"cechy,omitempty"`
 	// Gender is "f" for a woman, "m" for a man; without it the game reads
 	// the name and the description (see speech.Female).
 	Gender string `json:"gender,omitempty"`
+}
+
+// Traits is a character's personality, each trait from 0 to 1; a trait
+// left out is neutral (NeutralTrait). It decides how the character takes
+// what the player says and does (v28).
+type Traits map[string]float64
+
+// The traits a character may have.
+const (
+	TraitIrritable = "drazliwosc"   // takes offence easily
+	TraitBanter    = "lubi_docinki" // takes a gibe as a game
+	TraitPride     = "duma"
+	TraitGreed     = "chciwosc"
+	TraitTrusting  = "ufnosc"
+	TraitTalkative = "gadatliwosc"
+	TraitHumor     = "humor"
+	TraitHonor     = "honor"
+	TraitFear      = "lek"
+)
+
+// TraitNames are every trait, in the order they are listed.
+var TraitNames = []string{TraitIrritable, TraitBanter, TraitPride, TraitGreed, TraitTrusting, TraitTalkative, TraitHumor, TraitHonor, TraitFear}
+
+// NeutralTrait is the value of a trait a character has no word on.
+const NeutralTrait = 0.5
+
+// Of is a trait's value, neutral when unknown, clamped to 0..1.
+func (t Traits) Of(name string) float64 {
+	value, ok := t[name]
+	if !ok {
+		return NeutralTrait
+	}
+
+	return min(max(value, 0), 1)
+}
+
+// Sentences is how long a character talks: at least and at most so many
+// sentences a line, e.g. [1, 3] for a curt smith and [2, 6] for a
+// storyteller. Empty or invalid means DefaultSentences. Only the v28 talk
+// format uses it; v27 keeps its fixed limits.
+type Sentences []int
+
+// DefaultSentences is the length of a line of anyone without a budget.
+var DefaultSentences = [2]int{1, 3}
+
+// maxSentences caps a budget: a line longer than that is a monologue.
+const maxSentences = 10
+
+// Range is the budget as the lowest and highest count of sentences.
+func (s Sentences) Range() (int, int) {
+	if len(s) != 2 || s[0] < 1 || s[1] < s[0] || s[1] > maxSentences {
+		return DefaultSentences[0], DefaultSentences[1]
+	}
+
+	return s[0], s[1]
 }
 
 // ItemSpec is a kind of item of tier 1 to 3.
@@ -188,6 +252,9 @@ type ItemSpec struct {
 	// Strength, when set, is the item's power instead of the one its tier
 	// gives: an artifact's, or one made by hand in the inspector.
 	Strength int `json:"strength,omitempty"`
+	// Element is what a weapon's blow or a spell is made of (run29), one
+	// of the world's elements; empty is plain.
+	Element string `json:"element,omitempty"`
 }
 
 // ShopSpec is a building found in every settlement, with its keeper.
@@ -197,6 +264,10 @@ type ShopSpec struct {
 	Keeper   string   `json:"keeper"`
 	Persona  string   `json:"persona"`
 	Greeting string   `json:"greeting"`
+	// Sentences is how long the keeper talks (v28); empty means the default.
+	Sentences Sentences `json:"zdania,omitempty"`
+	// Traits is the keeper's personality (v28).
+	Traits Traits `json:"cechy,omitempty"`
 	// Gender is the keeper's, as a companion's.
 	Gender string `json:"gender,omitempty"`
 }
@@ -267,6 +338,11 @@ type Spec struct {
 	Intro string `json:"intro"`
 	// Currency is the phrase put after an amount, e.g. "kredytów".
 	Currency string `json:"currency"`
+	// CurrencyForms are the forms of the currency after a number, for the
+	// lines the game fills in: the nominative singular, the accusative
+	// singular, after 2–4 and after 5, e.g. ["minuta", "minutę", "minuty",
+	// "minut"]. Without them the game looks the currency up, or guesses.
+	CurrencyForms []string `json:"currency_forms,omitempty"`
 	// Season, when set ("zima"), is the only season the world knows: the
 	// winter that never ends, the summer of a desert.
 	Season string `json:"season,omitempty"`
@@ -311,6 +387,12 @@ type Spec struct {
 	Case     *CaseSpec `json:"case,omitempty"`
 	Deadline int       `json:"deadline,omitempty"`
 	Loss     string    `json:"loss,omitempty"`
+
+	// Elements is the world's dictionary of elements and Temperaments its
+	// presets of fighting (run29), as internal/combat reads them; a world
+	// without them fights as before.
+	Elements     json.RawMessage `json:"elementy,omitempty"`
+	Temperaments json.RawMessage `json:"temperamenty,omitempty"`
 }
 
 // Sells reports whether a shop of this kind trades in items of the given kind.
@@ -341,6 +423,15 @@ func (s *Spec) Normalize() error {
 
 	if s.Currency == "" {
 		s.Currency = defaultCurrency
+	}
+
+	// Forms are four words or none.
+	if len(s.CurrencyForms) != 4 || slices.ContainsFunc(s.CurrencyForms, func(form string) bool { return clip(form, maxName) == "" }) {
+		s.CurrencyForms = nil
+	}
+
+	for index := range s.CurrencyForms {
+		s.CurrencyForms[index] = clip(s.CurrencyForms[index], maxName)
 	}
 
 	if s.Style != nil {

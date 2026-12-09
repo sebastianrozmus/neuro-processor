@@ -14,6 +14,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/avatars"
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/config"
 	"github.com/sebastianrozmus/neuro-processor/internal/gallery"
 	"github.com/sebastianrozmus/neuro-processor/internal/game"
@@ -39,6 +40,7 @@ func main() {
 	listen := flag.String("listen", "", "udostępnij świat innym graczom przez SSH pod tym adresem, np. :2222")
 	name := flag.String("name", os.Getenv("USER"), "proponowane imię twojej postaci")
 	showVersion := flag.Bool("version", false, "wypisz wersję gry i zakończ")
+	demoFight := flag.String("demo-fight", "", "odegraj nagraną walkę z pliku JSON (np. internal/ui/testdata/walki/pojedynek.json) i zakończ; bez modelu")
 	flag.Parse()
 
 	if *showVersion {
@@ -46,10 +48,35 @@ func main() {
 		return
 	}
 
+	if *demoFight != "" {
+		if err := demo(*demoFight); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+
+		return
+	}
+
 	if err := run(*listen, *name); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+// demo plays a recorded fight in the terminal: the arena of run29 acting
+// out the engine's events, with no world and no model.
+func demo(path string) error {
+	cfg := config.Load()
+	pix.Configure(cfg.Blocks, cfg.TrueColor)
+
+	recording, err := ui.LoadRecording(path)
+	if err != nil {
+		return err
+	}
+
+	_, err = tea.NewProgram(ui.NewDemo(recording), tea.WithAltScreen()).Run()
+
+	return err
 }
 
 func run(listen, name string) error {
@@ -119,7 +146,10 @@ func run(listen, name string) error {
 		}
 	}
 	worldsDir := filepath.Join(dataDir, "worlds")
-	host := &host{brain: brain, name: name, listen: listen, dataDir: dataDir}
+	host := &host{brain: brain, name: name, listen: listen, dataDir: dataDir, format: game.FormatV27, combat29: cfg.Combat29, combatNarration: cfg.CombatNarration}
+	if split != nil {
+		host.format = game.ParseFormat(cfg.TalkFormat)
+	}
 	if cfg.ShareURL != "" {
 		host.share = &sharing{client: share.NewClient(cfg.ShareURL), dataDir: dataDir, path: settingsPath}
 	}
@@ -257,6 +287,13 @@ type host struct {
 	// share sends conversations the player agreed to share; nil when no
 	// server is set (NEURO_SHARE_URL).
 	share *sharing
+	// format is the convention the talking model was trained in
+	// (NEURO_TALK_FORMAT); offline it is always v27.
+	format game.Format
+	// combat29 switches the fights of run29 on (NEURO_WALKA29), told as
+	// combatNarration says (NEURO_NARRATOR_WALKI).
+	combat29        bool
+	combatNarration string
 }
 
 func (h *host) savesDir() string {
@@ -320,6 +357,9 @@ func (h *host) paint(spec world.Spec) {
 // game master when a model is configured; canned narration would add
 // nothing to the rules' own lines.
 func (h *host) play(realm *game.Realm, hero, invite string) (tea.Model, tea.Cmd) {
+	// No voice director exists yet: v28 lines are voiced in the rules' mood.
+	realm.SetFormat(h.format, nil)
+
 	if _, offline := h.brain.(llm.Mock); !offline {
 		master := h.master
 		if master == nil {
@@ -328,6 +368,8 @@ func (h *host) play(realm *game.Realm, hero, invite string) (tea.Model, tea.Cmd)
 
 		realm.SetMaster(master, h.record)
 	}
+
+	h.fights(realm)
 
 	save := func() (string, error) {
 		return game.WriteState(h.savesDir(), realm.State(hero))
@@ -349,6 +391,28 @@ func (h *host) play(realm *game.Realm, hero, invite string) (tea.Model, tea.Cmd)
 	scene := ui.NewGame(realm, hero, h.brain, h.library, save, h.voice, h.ear, h.record).Inline(inline.Enabled()).Debug(h.inspector != nil).Pause(pause)
 
 	return scene, scene.Init()
+}
+
+// fights switches the fights of run29 on for a realm, when asked to:
+// elements, statuses, stances, morale, the utility AI, the narration of
+// templates with a model's moments, and the fight acted out on screen.
+func (h *host) fights(realm *game.Realm) {
+	if !h.combat29 {
+		return
+	}
+
+	realm.SetCombat(combat.All(), true)
+
+	_, offline := h.brain.(llm.Mock)
+
+	switch narration := game.CombatNarration(h.combatNarration); {
+	case narration == game.NarrationTemplates || narration == game.NarrationLLM || narration == game.NarrationSmall:
+		realm.SetCombatNarration(narration)
+	case offline:
+		realm.SetCombatNarration(game.NarrationTemplates)
+	default:
+		realm.SetCombatNarration(game.NarrationLLM)
+	}
 }
 
 // open lets guests join the realm over SSH, if the game was started with

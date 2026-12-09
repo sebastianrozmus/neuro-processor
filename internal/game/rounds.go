@@ -33,7 +33,9 @@ var (
 	// before rather than something new: a blow's damage, a fall, a miss,
 	// a note on a hit, a spell's effect.
 	sequel = regexp.MustCompile(`^(Pudło\b|Odpoczynek w osadzie|Kwas przeżera|Trafienie krytyczne|Jad działa!|Jad przestaje|Rzut obronny udany|Drużyna odzyskuje)|` +
-		` pada(\.| nieprzytomn| bez sił)`)
+		` pada(\.| nieprzytomn| bez sił)|` +
+		// What a status or a combination does to the one just hit (run29).
+		` (jest|są) (mokr|porażon|zatru)| płon(ie|ą)\.$| zamarza(ją)?\.$| zostaj(e|ą) oplątan| traci zamach`)
 	// bareBlow is damage with no one dealing it in the same sentence: one
 	// of a spell's victims ("Goblin traci 9 zdrowia.").
 	bareBlow = regexp.MustCompile(`^[^:]* traci \d+ zdrowia`)
@@ -156,6 +158,10 @@ func roundSentences(scene string) []string {
 func (d Decision) Limit() string {
 	if d.Part {
 		return PartLimit
+	}
+
+	if d.v28() {
+		return d.lengthLimit()
 	}
 
 	return ReplyLimit

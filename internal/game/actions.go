@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -33,6 +34,14 @@ func (r *Realm) Execute(name string, command Command) {
 	case VerbLook:
 		r.look(actor)
 	case VerbAttack:
+		// "zabij go" after a won fight, with someone begging for mercy here,
+		// means finishing them, not starting a new fight.
+		if !fighting && len(r.yielded[actor.pos]) > 0 {
+			r.judge(actor, command.Arg, false)
+
+			break
+		}
+
 		r.attack(actor, command.Arg, command.Index)
 	case VerbCast:
 		r.cast(actor, command)
@@ -40,6 +49,10 @@ func (r *Realm) Execute(name string, command Command) {
 		r.heal(actor)
 	case VerbFlee:
 		r.flee(actor)
+	case VerbSpare, VerbExecute:
+		r.judge(actor, command.Arg, command.Verb == VerbSpare)
+	case VerbStance:
+		r.stance(actor, StanceOf(command.Arg))
 	case VerbUse:
 		r.use(actor, command.Arg)
 	case VerbSay:
@@ -495,7 +508,7 @@ func (r *Realm) castOutside(caster *player, power world.ItemSpec) {
 
 // castPower uses a power of a unit at a monster picked by name or
 // position. It reports whether the power was cast; the caller ends the
-// turn.
+// turn. What the power does is internal/combat's.
 func (r *Realm) castPower(current *fight, who unit, power world.ItemSpec, named string, index int) bool {
 	cost := power.Cost()
 	if isInnate(power) {
@@ -509,84 +522,29 @@ func (r *Realm) castPower(current *fight, who unit, power world.ItemSpec, named 
 		return false
 	}
 
-	switch power.Effect {
-	case world.EffectBolt:
-		foe := r.target(leader, current, named, index)
-		if foe == nil {
+	var target *monster
+
+	switch {
+	case power.Effect == world.EffectBolt:
+		if target = r.target(leader, current, named, index); target == nil {
 			return false
 		}
 
-		if r.dnd() && distance(r.cellOf(current, who), r.cellOf(current, foe)) > boltRange {
-			r.tell(leader, fmt.Sprintf("%s jest poza zasięgiem mocy (%d pól).", foe.name, boltRange))
+		if r.dnd() && distance(r.cellOf(current, who), r.cellOf(current, target)) > boltRange {
+			r.tell(leader, fmt.Sprintf("%s jest poza zasięgiem mocy (%d pól).", target.name, boltRange))
 
 			return false
 		}
-
-		damage := power.Power() + r.rng.Intn(power.Power()/4+1)
-
-		if r.dnd() {
-			// A spell attack: the d20 plus proficiency and intellect.
-			hit, crit, roll := r.attackRoll(proficiency(levelOf(who))+Modifier(who.scores()[Intelligence]), monsterClass(foe))
-
-			switch {
-			case !hit:
-				r.tellFight(current, fmt.Sprintf("%s rzuca: %s. Pudło (k20: %d przeciw KP %d).", who.label(), power.Name, roll, monsterClass(foe)))
-				who.setEnergy(who.energy() - cost)
-
-				return true
-			case crit:
-				damage *= 2
-			}
+	case power.Effect == world.EffectBlast && r.dnd():
+		// The blast bursts around a target.
+		if target = r.target(leader, current, named, index); target == nil {
+			return false
 		}
-
-		r.hit(current, foe, damage, BlowBolt, who.label(), fmt.Sprintf("%s rzuca: %s. ", who.label(), power.Name))
-	case world.EffectBlast:
-		r.tellFight(current, fmt.Sprintf("%s rzuca: %s.", who.label(), power.Name))
-
-		caught := r.foes(current.pos)
-
-		if r.dnd() {
-			// The blast bursts around a target; the quick take half.
-			centre := r.target(leader, current, named, index)
-			if centre == nil {
-				return false
-			}
-
-			caught = nil
-			for _, foe := range r.foes(current.pos) {
-				if distance(r.cellOf(current, centre), r.cellOf(current, foe)) <= blastRadius {
-					caught = append(caught, foe)
-				}
-			}
-		}
-
-		difficulty := 8 + proficiency(levelOf(who)) + Modifier(who.scores()[Intelligence])
-
-		for _, foe := range caught {
-			damage := power.Power()
-			if r.dnd() && r.save(foe.tier, difficulty) {
-				r.hit(current, foe, max(1, damage/2), BlowBlast, who.label(), "Rzut obronny udany, ")
-
-				continue
-			}
-
-			r.hit(current, foe, damage, BlowBlast, who.label(), "")
-		}
-	default:
-		// Wisdom strengthens healing.
-		healed := max(1, power.Power()+Modifier(who.scores()[Wisdom]))
-
-		for _, name := range current.members {
-			for _, ally := range r.units(r.players[name]) {
-				ally.setHealth(min(ally.maxHealth(), ally.health()+healed))
-			}
-		}
-
-		r.blowBy(current.pos, -1, healed, BlowHeal, who.label(), "")
-		r.tellFight(current, fmt.Sprintf("%s rzuca: %s. Drużyna odzyskuje do %d zdrowia.", who.label(), power.Name, healed))
 	}
 
-	who.setEnergy(who.energy() - cost)
+	r.combatAct(current, who, func(snap *snapshot, _ int) combat.Action {
+		return combat.Action{Kind: combat.Cast, Power: powerIndex(who, power), Target: snap.ids[target]}
+	})
 
 	return true
 }

@@ -1,0 +1,8 @@
+Okaz atakuje: Ala traci 7 zdrowia.
+Ala rzuca: Zwój Iskry. Okaz traci 10 zdrowia.
+Okaz atakuje: Ala traci 5 zdrowia.
+Ala rzuca: Zwój Iskry. Okaz traci 11 zdrowia.
+Okaz pada.
+Zwycięstwo! Łup na głowę: 15 kapsli, doświadczenie: 10.
+Na ziemi leży: Księga Fali.
+== koniec: Ala 28/40

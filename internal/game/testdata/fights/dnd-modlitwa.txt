@@ -1,0 +1,21 @@
+Okaz atakuje: Ala traci 5 zdrowia.
+Ala atakuje (k20: 12): Okaz traci 2 zdrowia.
+Okaz atakuje: Ala traci 6 zdrowia.
+Ala atakuje (k20: 15): Okaz traci 4 zdrowia.
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala rzuca: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
+Okaz atakuje: Ala traci 11 zdrowia. Trafienie krytyczne!
+Ala atakuje: Okaz. Pudło (k20: 2 przeciw KP 14).
+Okaz atakuje: Ala traci 6 zdrowia. Trafienie krytyczne!
+Ala rzuca: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
+Okaz atakuje: Ala traci 11 zdrowia.
+Ala atakuje (k20: 16): Okaz traci 4 zdrowia.
+Okaz atakuje: Ala traci 8 zdrowia.
+Ala atakuje: Okaz. Pudło (k20: 7 przeciw KP 14).
+Okaz atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
+Ala atakuje: Okaz. Pudło (k20: 3 przeciw KP 14).
+Okaz atakuje: Ala traci 7 zdrowia.
+Ala atakuje (k20: 17): Okaz traci 3 zdrowia.
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala pada bez sił.
+== koniec: Ala 20/40

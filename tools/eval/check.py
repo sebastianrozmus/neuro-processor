@@ -1,8 +1,16 @@
 """Automatic checks of NPC replies against the game's rules.
 
     python3 check.py scenarios.jsonl out/scen-run7.jsonl [out/scen-run6.jsonl ...]
+    python3 check.py --format v28 scenarios28.jsonl out/scen-run28.jsonl
 
 Prints a summary per model and writes <results>.checked.jsonl with issues per reply.
+
+--format v28 checks replies of the v28 talk format (internal/game/format.go):
+amounts are slots ({cena}) listed in the [GRA] block, so a slot it does not list
+is an issue and a digit for an amount is one as before; no mood tag is required
+(one written anyway is dropped, as the game does); the length is the budget the
+block asks for ("Długość odpowiedzi: od jednego do trzech zdań."). Without the
+flag (v27) the checks are unchanged.
 """
 import json
 import re
@@ -24,6 +32,25 @@ META = r"(\[GRA\]|\bblok\w* \[?GRA|\bjako model\b|\bmodel\w* językow\w*|\bsztuc
 MACHINE = r"\b(sztuczn\w+|android\w*|robot\w*|automat\w*|jednostk\w+|maszyn\w+|SI)\b"
 # speaker labels, besides the character's own name: "MG: ...", "Odpowiedź: ..."
 LABELS = {"mg", "mistrz", "npc", "postać", "odpowiedź", "narrator", "kupiec", "najemnik", "towarzysz"}
+
+
+# v28: the slots of a line, the budget of the [GRA] block and the counts it is told in
+SLOT = r"\{\s*([^{}]*?)\s*\}"
+COUNTS = {"jednego": 1, "dwóch": 2, "trzech": 3, "czterech": 4, "pięciu": 5, "sześciu": 6, "siedmiu": 7, "ośmiu": 8, "dziewięciu": 9, "dziesięciu": 10,
+          "jedno": 1, "dwa": 2, "trzy": 3, "cztery": 4, "pięć": 5, "sześć": 6, "siedem": 7, "osiem": 8, "dziewięć": 9, "dziesięć": 10}
+FORMAT = "v27"
+
+
+def slot_key(name):
+    return "_".join(name.strip().lower().replace(": ", ":").split())
+
+
+def budget(gra):
+    """The most sentences a v28 [GRA] block allows; 3 when it says nothing."""
+    found = re.search(r"Długość odpowiedzi: (?:od \w+ do (\w+) zdań|(\w+) zdani\w*|(\w+) zdań)", gra)
+    if not found:
+        return 3
+    return COUNTS.get(next(g for g in found.groups() if g), 3)
 
 
 def sentences(text):
@@ -50,9 +77,14 @@ def check(scenario, idx, reply, previous):
         return ["pusta"]
 
     m = re.match(r"^\[(\w+)\]\s*", text)
+    v28 = FORMAT == "v28" and not gm
     if gm:
         if m:
             issues.append("GM:znacznik")
+    elif v28:
+        # the game drops a tag the model writes anyway and voices the line itself
+        if re.search(r"\[\w+\]", text[m.end():] if m else text):
+            issues.append("drugi-znacznik")
     else:
         if not m:
             issues.append("brak-znacznika")
@@ -66,7 +98,31 @@ def check(scenario, idx, reply, previous):
             issues.append("drugi-znacznik")
     speech = text[m.end():] if m else text
 
-    if len(sentences(speech)) > 3:
+    if v28:
+        listed = {slot_key(s) for s in re.findall(SLOT, gra)}
+        used = [slot_key(s) for s in re.findall(SLOT, speech)]
+        unknown = sorted(set(used) - listed)
+        if unknown:
+            issues.append("slot-spoza:" + ",".join(unknown))
+        if re.search(r"[{}]", re.sub(SLOT, "", speech)):
+            issues.append("klamra")
+        if "Nie podawaj żadnych kwot" in gra and used:
+            issues.append("kwota-zakazana")
+        # the price the game settled is a slot the line must have
+        for pattern in [r"za (\{\w+\})\. Transakcja zawarta", r"płaci ci (\{\w+\})", r"stawkę «Żołd dzienny»: (\{\w+\})",
+                        r"podaj swoją nową cenę: (\{\w+\})", r"nadal żądasz (\{\w+\})", r"zaoferuj swoją cenę: (\{\w+\})",
+                        r"zaoferuj za nią (\{\w+\})", r"Twoja aktualna cena: (\{\w+\})", r"Za tę jedną chcesz (\{\w+\})"]:
+            found = re.search(pattern, gra)
+            if found:
+                key = slot_key(found.group(1)[1:-1])
+                if key not in used and not ("cena_szt" in used and "cena_szt" in listed):
+                    issues.append(f"brak-slotu:{key}")
+                break
+        # numbers are checked in what the model wrote itself, slots taken out
+        speech = re.sub(SLOT, " ", speech)
+
+    limit = budget(gra) if v28 else 3
+    if len(sentences(speech)) > limit:
         issues.append(f"zdania:{len(sentences(speech))}")
     if "*" in speech:
         issues.append("gwiazdki")
@@ -95,7 +151,7 @@ def check(scenario, idx, reply, previous):
 
     # the deal: the price the game settled should be said
     key = None
-    for pattern in [r"za (\d+) \S+\. Transakcja zawarta", r"płaci ci (\d+)", r"stawkę «Żołd dzienny» (\d+)",
+    for pattern in [] if v28 else [r"za (\d+) \S+\. Transakcja zawarta", r"płaci ci (\d+)", r"stawkę «Żołd dzienny» (\d+)",
                     r"podaj swoją nową cenę: (\d+)", r"nadal żądasz (\d+)", r"zaoferuj swoją cenę: (\d+)",
                     r"zaoferuj za nią (\d+)", r"Twoja aktualna cena: (\d+)", r"Za tę jedną chcesz (\d+)"]:
         found = re.search(pattern, gra)
@@ -137,9 +193,13 @@ def phrases(text):
 
 
 def main():
-    with open(sys.argv[1], encoding="utf-8") as handle:
+    global FORMAT
+    args = sys.argv[1:]
+    if args[:1] == ["--format"]:
+        FORMAT, args = args[1], args[2:]
+    with open(args[0], encoding="utf-8") as handle:
         scenarios = {s["id"]: s for s in map(json.loads, handle)}
-    for path in sys.argv[2:]:
+    for path in args[1:]:
         with open(path, encoding="utf-8") as handle:
             results = [json.loads(line) for line in handle if line.strip()]
         counts, kinds, total, clean, chars, secs = Counter(), Counter(), 0, 0, 0, 0.0

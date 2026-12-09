@@ -7,6 +7,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/combat"
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
@@ -101,6 +102,52 @@ type Realm struct {
 	// master narrates rounds of combat when the world has one.
 	master Narrator
 	record func(NarrateRequest, string)
+
+	// format is the convention the talk model was trained in; every talk
+	// request is stamped with it (SetFormat). Empty means v27.
+	format Format
+	// director, when set, gives v28 lines their voice direction.
+	director speech.Director
+
+	// fightTap, when set, receives every rules' line of every fight as it
+	// is told, numbers and all: the golden fight logs record through it.
+	fightTap func(string)
+
+	// seed is the world's seed; every fight's own dice are seeded from it,
+	// the tile and fightSerial, the number of fights begun so far.
+	// legacyRNG makes fights roll the world's dice, as before run29.
+	seed        int64
+	fightSerial int
+	legacyRNG   bool
+
+	// combatFeatures are the features of run29 the fights play with and
+	// tactics whether monsters choose by the utility AI (SetCombat);
+	// elements and presets are the world's dictionaries, read once.
+	combatFeatures combat.Features
+	tactics        bool
+	elements       *combat.Elements
+	presets        combat.Presets
+	// yielded are the monsters of each tile that threw down their weapons
+	// and wait for the heroes to spare or finish them.
+	yielded map[world.Point][]*monster
+	// narration is how fights are told and bank the templates it uses.
+	narration CombatNarration
+	bank      combat.Bank
+	// steps are the latest steps of fights, kept for the screens that act
+	// them out (§6c) while the features of run29 are on; stepSerial numbers
+	// them.
+	steps      []CombatStepView
+	stepSerial int
+}
+
+// SetLegacyCombatRNG makes fights roll the world's shared dice instead of
+// their own stream, as the game did before run29: for comparing with old
+// logs only.
+func (r *Realm) SetLegacyCombatRNG(legacy bool) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	r.legacyRNG = legacy
 }
 
 type player struct {
@@ -148,6 +195,9 @@ type player struct {
 	// following names the person of a town the hero shadows.
 	following string
 	updates   chan struct{}
+	// relations are what each character, by name, thinks of the hero and
+	// which of the hero's deeds they know (v28).
+	relations map[string]*relation
 }
 
 // talk is a hero's conversation with one shopkeeper.
@@ -208,6 +258,7 @@ func NewRealm(built *world.World, seed int64) *Realm {
 		markup:       map[string]int{},
 		slain:        map[string]int{},
 		rng:          rand.New(rand.NewSource(seed)),
+		seed:         seed,
 		roundTimeout: DefaultRoundTimeout,
 		players:      map[string]*player{},
 		monsters:     make([][]*monster, len(built.Tiles)),

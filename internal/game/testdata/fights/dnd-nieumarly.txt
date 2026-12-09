@@ -1,0 +1,14 @@
+Okaz zbliża się.
+Ala atakuje: Okaz. Pudło (k20: 10 przeciw KP 14).
+Okaz atakuje: Ala traci 11 zdrowia.
+Ala atakuje: Okaz. Pudło (k20: 6 przeciw KP 14).
+Okaz atakuje: Ala traci 6 zdrowia.
+Ala atakuje (k20: 15): Okaz traci 4 zdrowia.
+Okaz zrasta się: odzyskuje 4 zdrowia.
+Okaz atakuje: Ala traci 10 zdrowia.
+Ala atakuje: Okaz. Pudło (k20: 5 przeciw KP 14).
+Okaz atakuje: Ala traci 9 zdrowia.
+Ala atakuje: Okaz. Pudło (k20: 2 przeciw KP 14).
+Okaz atakuje: Ala traci 6 zdrowia. Trafienie krytyczne!
+Ala pada bez sił.
+== koniec: Ala 20/40

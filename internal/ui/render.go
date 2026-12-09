@@ -58,6 +58,10 @@ func (g Game) View() string {
 			height := min(g.fightHeight(), rest-3)
 			parts = append(parts, panel(rightWidth, height, g.fightView(rightWidth-4), false))
 			rest -= height
+		} else if g.mercyOpen() {
+			height := min(len(g.view.Combat.Yielded)+4, rest-3)
+			parts = append(parts, panel(rightWidth, height, g.mercyView(), false))
+			rest -= height
 		}
 
 		right = lipgloss.JoinVertical(lipgloss.Left, append(parts, panel(rightWidth, rest, g.logView(), true))...)
@@ -344,6 +348,10 @@ func (g Game) sceneView(width int) string {
 		title = g.view.World.Sites[g.view.Tile.Site].Name
 	}
 
+	if g.arenaOn() {
+		return titleStyle.Render(title) + "\n" + arenaView(g.arenaPicture(), &g.arena, width)
+	}
+
 	picture := lipgloss.PlaceHorizontal(width, lipgloss.Center, scene(g.view, g.target, g.effects, g.frame, g.step == stepMove, g.inline))
 
 	return titleStyle.Render(title) + "\n" + picture
@@ -526,6 +534,8 @@ func (g Game) helpView() string {
 		help = "Karta postaci   ↑↓ wybór w plecaku · Enter użyj, załóż albo naucz się · F1-F3 czyja karta · Esc wróć"
 	case g.view.Fight != nil:
 		help = g.fightHelp()
+	case g.mercyOpen():
+		help = mercyHelp()
 	case g.view.Investigation():
 		help = "rozmawiaj z Y · zbadaj X · czekaj · śledź Y · dziennik · oskarżam Y · pomoc   Strzałki ruch · Tab plecak · Esc kończy rozmowę"
 	case g.view.Rooms():

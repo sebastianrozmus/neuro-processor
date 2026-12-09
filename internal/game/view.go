@@ -179,6 +179,9 @@ type View struct {
 	Won  bool
 	// Blows are the latest blows struck where the viewer stands.
 	Blows []BlowView
+	// Combat is what a screen needs to act fights out step by step; nil
+	// with the features of run29 off.
+	Combat *CombatView
 	// People are who stands in the viewer's room of an adventure.
 	People []string
 	// Night is whether it is dark where the viewer is; Day the world's day.
@@ -290,6 +293,8 @@ func (r *Realm) View(name string) View {
 			view.Blows = append(view.Blows, struck)
 		}
 	}
+
+	view.Combat = r.combatView(viewer)
 
 	for _, other := range r.order {
 		if found := r.players[other]; found != viewer && found.connected {

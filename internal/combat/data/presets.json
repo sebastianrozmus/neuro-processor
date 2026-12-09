@@ -1,0 +1,7 @@
+{
+  "berserker": {"agresja": 0.95, "ostroznosc": 0.05, "przebieglosc": 0.2, "honor": 0.3, "lek": 0.0, "bez_kapitulacji": true},
+  "tchorz": {"agresja": 0.3, "ostroznosc": 0.9, "przebieglosc": 0.6, "honor": 0.1, "lek": 0.9},
+  "taktyk": {"agresja": 0.55, "ostroznosc": 0.5, "przebieglosc": 0.95, "honor": 0.4, "lek": 0.3},
+  "rycerz": {"agresja": 0.6, "ostroznosc": 0.4, "przebieglosc": 0.6, "honor": 0.95, "lek": 0.2},
+  "zwierze": {"agresja": 0.7, "ostroznosc": 0.6, "przebieglosc": 0.1, "honor": 0.5, "lek": 0.5, "temperatura": 0.15, "bez_kapitulacji": true}
+}

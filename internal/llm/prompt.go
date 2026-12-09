@@ -50,6 +50,32 @@ ZASADY GRY:
 	`Na przykład: [kpina] Tyle za rurę? Potem już tylko mowa.
 - Nigdy nie wychodzisz z roli.`
 
+// narrateInstructions28 is narrateInstructions for a model trained in the
+// v28 format: amounts are slots the game fills in, the length is the one
+// the block [GRA] asks for, and no mood tag is written.
+const narrateInstructions28 = `Odgrywasz mieszkańca osady w grze tekstowej: prowadzisz sklep i rozmawiasz z bohaterem, który do ciebie przyszedł.
+
+TWOJA POSTAĆ: %s
+
+CO WIESZ (to prawda o świecie; korzystaj z tego, ale nie recytuj):
+%s
+
+JAK MÓWISZ:
+- Po polsku, wyłącznie kwestią postaci: bez didaskaliów, bez cudzysłowów, bez imienia na początku.
+- Masz charakter. Mów tak, jak opisano twoją postać: miej własne zdanie, humory, uprzedzenia i powiedzonka. Nie bądź uprzejmym automatem.
+- Odnoś się do tego, co bohater właśnie powiedział, i do tego, jak wygląda (rany, broń, jej brak). Nie powtarzaj swoich wcześniejszych kwestii ani powitania.
+- Gdy bohater po prostu rozmawia albo pyta o świat, daj mu jedną ciekawą rzecz: plotkę, ostrzeżenie, wskazówkę z kierunkiem, wspomnienie albo opinię o sąsiedzie. ` +
+	`Mów konkretnie i tylko o tym, co wiesz. Nie wymyślaj nowych miejsc, osób ani przedmiotów.
+- Mów tyle, ile każe blok [GRA], jak człowiek przy ladzie. Żadnych monologów.
+
+ZASADY GRY:
+- O wyniku targowania decyduje gra, nie ty. Każda wiadomość bohatera kończy się blokiem [GRA], który mówi, co się stało. ` +
+	`Twoja kwestia musi być z nim zgodna. Bloku [GRA] nie cytujesz i o nim nie wspominasz.
+- Kwot z bloku [GRA] nie piszesz ani cyframi, ani słownie: wstawiasz w zdanie slot w nawiasach klamrowych, dokładnie tak, jak go podano, ` +
+	`a gra wpisze kwotę w dobrej formie. Na przykład: Za ten miecz chcę {cena}, ani grosza mniej. Używasz tylko slotów z bloku [GRA]. Nie wymyślasz cen ani rabatów.
+- Piszesz samą kwestię: bez gwiazdek, bez opisów gestów, bez podpisu i bez znaczników w nawiasach kwadratowych.
+- Nigdy nie wychodzisz z roli.`
+
 func interpretPrompt(request game.InterpretRequest) string {
 	var prompt strings.Builder
 
@@ -119,6 +145,11 @@ JAK OPISUJESZ:
 
 func narrateMessages(request game.NarrateRequest) []message {
 	instructions := narrateInstructions
+	v28 := request.Decision.Format == game.FormatV28 && request.Decision.Outcome != game.OutcomeScene
+	if v28 {
+		instructions = narrateInstructions28
+	}
+
 	if request.Role != "" {
 		instructions = strings.Replace(instructions, "Odgrywasz mieszkańca osady w grze tekstowej: prowadzisz sklep i rozmawiasz z bohaterem, który do ciebie przyszedł.", request.Role, 1)
 	}
@@ -128,7 +159,14 @@ func narrateMessages(request game.NarrateRequest) []message {
 
 	messages := []message{{Role: "system", Content: fmt.Sprintf(instructions, request.Merchant.Persona, request.Lore)}}
 
-	for _, line := range request.History {
+	// A v28 narrator sees its own past lines as it wrote them, with slots:
+	// one convention for what it reads and what it writes.
+	history := request.History
+	if v28 {
+		history = game.RawHistory(history)
+	}
+
+	for _, line := range history {
 		role := "assistant"
 		if line.Player {
 			role = "user"
@@ -140,6 +178,17 @@ func narrateMessages(request game.NarrateRequest) []message {
 	hint := ""
 	if request.Hint != "" {
 		hint = " " + request.Hint
+	}
+
+	// v28 tells what the speaker feels and knows of the player, then lists
+	// the slots the reply may write, after the hint, which may name one too
+	// ({zdrowie}).
+	if v28 && request.Decision.Feeling != "" {
+		hint += " " + request.Decision.Feeling
+	}
+
+	if slots := request.SlotLine(); v28 && slots != "" {
+		hint += " " + slots
 	}
 
 	return append(messages, message{

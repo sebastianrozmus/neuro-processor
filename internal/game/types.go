@@ -108,6 +108,10 @@ const (
 	MoodImpatient Mood = "zniecierpliwiona"
 	MoodAnnoyed   Mood = "poirytowana"
 	MoodOffended  Mood = "obrażona"
+	// MoodAmused and MoodAfraid come only from a character's personality
+	// (v28): a gibe that amused, a threat that frightened.
+	MoodAmused Mood = "rozbawiona"
+	MoodAfraid Mood = "przestraszona"
 )
 
 // moodTags are, for each mood, the voice tags that would contradict it and
@@ -124,6 +128,8 @@ var moodTags = map[Mood]struct {
 	MoodImpatient: {[]string{"radość", "czułość"}, "kpina"},
 	MoodAnnoyed:   {[]string{"radość", "czułość"}, "gniew"},
 	MoodOffended:  {[]string{"radość", "czułość", "spokój"}, "gniew"},
+	MoodAmused:    {[]string{"gniew", "smutek", "strach"}, "kpina"},
+	MoodAfraid:    {[]string{"radość", "kpina", "czułość"}, "strach"},
 }
 
 // FitTag returns the voice tag a line spoken in this mood should carry:
@@ -134,6 +140,17 @@ func (m Mood) FitTag(tag string) string {
 	}
 
 	return tag
+}
+
+// Tag is the voice tag a line spoken in this mood carries when the narrator
+// writes none (v28): the tag fitMood puts in place of a contradicting one,
+// and calm for a calm mood or none.
+func (m Mood) Tag() string {
+	if rule, ok := moodTags[m]; ok && m != MoodCalm {
+		return rule.fit
+	}
+
+	return "spokój"
 }
 
 // fitMood puts the right tag in front of a line: "[gniew] …" from a calm
@@ -193,10 +210,24 @@ type Decision struct {
 	// Aside marks talk that is no occasion to sell: an apology, a
 	// threat, a question from outside the world.
 	Aside bool
+	// Format is the convention the talk model was trained in: empty or
+	// FormatV27 for amounts in digits and a mood tag, FormatV28 for slots.
+	Format Format
+	// Sentences is how long the speaker talks, in the v28 format.
+	Sentences world.Sentences
+	// CurrencyForms are the world's forms of the currency after a number
+	// (world.Spec.CurrencyForms), for the amounts a v28 line is filled with.
+	CurrencyForms []string
+	// Feeling is what the speaker feels and knows about the player, for a
+	// v28 brief (1–2 sentences); empty says nothing.
+	Feeling string
 }
 
 // Line is one entry of the dialogue history.
 type Line struct {
 	Player bool
 	Text   string
+	// Raw is a keeper's line as the v28 narrator wrote it, with its slots;
+	// the narrator is shown that, the rest (the Mind, the screen) Text.
+	Raw string
 }

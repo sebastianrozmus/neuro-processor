@@ -1,0 +1,3805 @@
+{
+ "tytul": "Bagienna zasadzka (ziarno 21)",
+ "teren": "swamp",
+ "elementy": [
+  {
+   "id": "ogien",
+   "nazwa": "ogień",
+   "narzednik": "ogniem",
+   "biernik": "ogień",
+   "status": "podpalenie",
+   "kolor": 202
+  },
+  {
+   "id": "woda",
+   "nazwa": "woda",
+   "narzednik": "wodą",
+   "biernik": "wodę",
+   "status": "mokry",
+   "kolor": 39
+  },
+  {
+   "id": "ziemia",
+   "nazwa": "ziemia",
+   "narzednik": "ziemią",
+   "biernik": "ziemię",
+   "kolor": 136
+  },
+  {
+   "id": "blyskawica",
+   "nazwa": "błyskawica",
+   "narzednik": "błyskawicą",
+   "biernik": "błyskawicę",
+   "status": "porazenie",
+   "kolor": 226
+  },
+  {
+   "id": "lod",
+   "nazwa": "lód",
+   "narzednik": "lodem",
+   "biernik": "lód",
+   "status": "zamrozenie",
+   "kolor": 123
+  },
+  {
+   "id": "natura",
+   "nazwa": "natura",
+   "narzednik": "naturą",
+   "biernik": "naturę",
+   "status": "oplatanie",
+   "kolor": 70
+  }
+ ],
+ "kroki": [
+  {
+   "runda": 1,
+   "zdarzenia": [
+    {
+     "Kind": 19,
+     "How": 0,
+     "Actor": "",
+     "Target": "",
+     "ActorID": 0,
+     "TargetID": 0,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "mokry",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": "Bagno: wszyscy są mokrzy."
+    }
+   ],
+   "linie": [
+    "Bagno: wszyscy są mokrzy."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 22,
+     "max_mana": 22
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 38,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 55,
+     "max_hp": 55
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 22,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 38,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 55,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 1,
+   "zdarzenia": [
+    {
+     "Kind": 0,
+     "How": 2,
+     "Actor": "Ala",
+     "Target": "Herszt",
+     "ActorID": 1,
+     "TargetID": 10,
+     "Amount": 27,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "Głaz",
+     "Status": "",
+     "Element": "ziemia",
+     "Note": " — słabość na ziemię!",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Ala rzuca: Głaz. Herszt traci 27 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 22,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 38,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 55,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 38,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 28,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 1,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Herszt",
+     "Target": "Bogna Topór",
+     "ActorID": 10,
+     "TargetID": 2,
+     "Amount": 7,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "ogien",
+     "Note": " (ogień syczy na mokrym)",
+     "Combo": "ogień syczy na mokrym",
+     "Deed": "",
+     "Line": ""
+    },
+    {
+     "Kind": 19,
+     "How": 0,
+     "Actor": "",
+     "Target": "Bogna Topór",
+     "ActorID": 0,
+     "TargetID": 2,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "podpalenie",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": "Bogna Topór płonie."
+    }
+   ],
+   "linie": [
+    "Bogna Topór dostaje cios: 7 zdrowia mniej.",
+    "Bogna Topór nie zdoła się otrząsnąć: podpalenie."
+   ],
+   "chwila": "Bogna Topór zatacza się po ciosie: 7 zdrowia mniej.",
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 38,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 28,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 31,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 28,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 1,
+   "zdarzenia": [
+    {
+     "Kind": 0,
+     "How": 0,
+     "Actor": "Bogna Topór",
+     "Target": "Herszt",
+     "ActorID": 2,
+     "TargetID": 10,
+     "Amount": 8,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bogna Topór nie daje chwili wytchnienia: Herszt traci 8 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 31,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 28,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 31,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 1,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Bandyta 1",
+     "Target": "Bogna Topór",
+     "ActorID": 11,
+     "TargetID": 2,
+     "Amount": 8,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bogna Topór zatacza się po ciosie: 8 zdrowia mniej."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 31,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 23,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 1,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Bandyta 2",
+     "Target": "Bogna Topór",
+     "ActorID": 12,
+     "TargetID": 2,
+     "Amount": 8,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bandyta 2 nie odpuszcza; Bogna Topór krwawi i traci 8 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 23,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 15,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 2,
+   "zdarzenia": [
+    {
+     "Kind": 20,
+     "How": 0,
+     "Actor": "",
+     "Target": "Bogna Topór",
+     "ActorID": 0,
+     "TargetID": 2,
+     "Amount": 3,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "podpalenie",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Podpalenie: Bogna Topór traci 3 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 15,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 12,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 2,
+   "zdarzenia": [
+    {
+     "Kind": 0,
+     "How": 2,
+     "Actor": "Ala",
+     "Target": "Herszt",
+     "ActorID": 1,
+     "TargetID": 10,
+     "Amount": 27,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "Głaz",
+     "Status": "",
+     "Element": "ziemia",
+     "Note": " — słabość na ziemię!",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    },
+    {
+     "Kind": 3,
+     "How": 0,
+     "Actor": "",
+     "Target": "Herszt",
+     "ActorID": 0,
+     "TargetID": 10,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Herszt dostaje pełną siłą: Głaz, 27 zdrowia mniej.",
+    "Herszt nieruchomieje na dobre."
+   ],
+   "chwila": "Herszt pada i już się nie podnosi.",
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 16,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 12,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 20,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 12,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 2,
+   "zdarzenia": [
+    {
+     "Kind": 24,
+     "How": 0,
+     "Actor": "Bogna Topór",
+     "Target": "",
+     "ActorID": 2,
+     "TargetID": 0,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "",
+     "Note": "przyjmuje gardę",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    },
+    {
+     "Kind": 0,
+     "How": 0,
+     "Actor": "Bogna Topór",
+     "Target": "Bandyta 1",
+     "ActorID": 2,
+     "TargetID": 11,
+     "Amount": 9,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bogna Topór przyjmuje gardę.",
+    "Bandyta 1 nie zdąża z obroną i traci 9 zdrowia od ciosu, który Bogna Topór wyprowadza."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 12,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 12,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 2,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Bandyta 1",
+     "Target": "Bogna Topór",
+     "ActorID": 11,
+     "TargetID": 2,
+     "Amount": 4,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bandyta 1 rzuca się do ataku, a Bogna Topór traci 4 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 12,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 8,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 2,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Bandyta 2",
+     "Target": "Bogna Topór",
+     "ActorID": 12,
+     "TargetID": 2,
+     "Amount": 5,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bogna Topór zatacza się po ciosie: 5 zdrowia mniej."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 8,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 3,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 3,
+   "zdarzenia": [
+    {
+     "Kind": 20,
+     "How": 0,
+     "Actor": "",
+     "Target": "Bogna Topór",
+     "ActorID": 0,
+     "TargetID": 2,
+     "Amount": 3,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "podpalenie",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    },
+    {
+     "Kind": 5,
+     "How": 0,
+     "Actor": "",
+     "Target": "Bogna Topór",
+     "ActorID": 0,
+     "TargetID": 2,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": true,
+     "Power": "",
+     "Status": "",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Podpalenie: Bogna Topór traci 3 zdrowia.",
+    "Bogna Topór pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi."
+   ],
+   "chwila": "Bogna Topór pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.",
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 3,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 3,
+   "zdarzenia": [
+    {
+     "Kind": 0,
+     "How": 2,
+     "Actor": "Ala",
+     "Target": "Bandyta 1",
+     "ActorID": 1,
+     "TargetID": 11,
+     "Amount": 9,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "Kula ognia",
+     "Status": "",
+     "Element": "ogien",
+     "Note": " (ogień syczy na mokrym)",
+     "Combo": "ogień syczy na mokrym",
+     "Deed": "",
+     "Line": ""
+    },
+    {
+     "Kind": 19,
+     "How": 0,
+     "Actor": "",
+     "Target": "Bandyta 1",
+     "ActorID": 0,
+     "TargetID": 11,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "podpalenie",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": "Bandyta 1 płonie."
+    }
+   ],
+   "linie": [
+    "Powietrze drży, gdy Ala uwalnia moc (Kula ognia): Bandyta 1 traci 9 zdrowia.",
+    "Bandyta 1: podpalenie."
+   ],
+   "chwila": "Ala splata moc: Kula ognia. Bandyta 1 traci 9 zdrowia.",
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 10,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 25,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 16,
+     "max_hp": 34,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 3,
+   "zdarzenia": [
+    {
+     "Kind": 26,
+     "How": 0,
+     "Actor": "Bandyta 1",
+     "Target": "",
+     "ActorID": 11,
+     "TargetID": 0,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bandyta 1 unosi ręce: poddaje się."
+   ],
+   "chwila": "Bandyta 1 nie chce już walczyć i czeka na wyrok.",
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 16,
+     "max_hp": 34,
+     "statusy": [
+      "podpalenie"
+     ]
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 16,
+     "max_hp": 34,
+     "statusy": [
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 3,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Bandyta 2",
+     "Target": "Ala",
+     "ActorID": 12,
+     "TargetID": 1,
+     "Amount": 12,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Ala dostaje cios: 12 zdrowia mniej."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 55,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 16,
+     "max_hp": 34,
+     "statusy": [
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 43,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 16,
+     "max_hp": 34,
+     "statusy": [
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 4,
+   "zdarzenia": [
+    {
+     "Kind": 20,
+     "How": 0,
+     "Actor": "",
+     "Target": "Bandyta 1",
+     "ActorID": 0,
+     "TargetID": 11,
+     "Amount": 3,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "podpalenie",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Podpalenie: Bandyta 1 traci 3 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 43,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 16,
+     "max_hp": 34,
+     "statusy": [
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 43,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 13,
+     "max_hp": 34,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 4,
+   "zdarzenia": [
+    {
+     "Kind": 0,
+     "How": 0,
+     "Actor": "Ala",
+     "Target": "Bandyta 2",
+     "ActorID": 1,
+     "TargetID": 12,
+     "Amount": 3,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": " (tarcza)",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Ala tnie szybko i celnie, a Bandyta 2 traci 3 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 43,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 13,
+     "max_hp": 34,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 34,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 43,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 13,
+     "max_hp": 34,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 31,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 4,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Bandyta 2",
+     "Target": "Ala",
+     "ActorID": 12,
+     "TargetID": 1,
+     "Amount": 9,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bandyta 2 nie odpuszcza; Ala krwawi i traci 9 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 43,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 13,
+     "max_hp": 34,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 31,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 34,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 13,
+     "max_hp": 34,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 31,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 5,
+   "zdarzenia": [
+    {
+     "Kind": 20,
+     "How": 0,
+     "Actor": "",
+     "Target": "Bandyta 1",
+     "ActorID": 0,
+     "TargetID": 11,
+     "Amount": 2,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "podpalenie",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Podpalenie: Bandyta 1 traci 2 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 34,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 13,
+     "max_hp": 34,
+     "statusy": [
+      "mokry",
+      "podpalenie"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 31,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 34,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 31,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 5,
+   "zdarzenia": [
+    {
+     "Kind": 0,
+     "How": 0,
+     "Actor": "Ala",
+     "Target": "Bandyta 2",
+     "ActorID": 1,
+     "TargetID": 12,
+     "Amount": 7,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Ala uderza z rozmachem: Bandyta 2 traci 7 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 34,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 31,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 34,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 24,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 5,
+   "zdarzenia": [
+    {
+     "Kind": 4,
+     "How": 0,
+     "Actor": "Bandyta 2",
+     "Target": "Ala",
+     "ActorID": 12,
+     "TargetID": 1,
+     "Amount": 10,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bandyta 2 rzuca się do ataku, a Ala traci 10 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 34,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 24,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 24,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 24,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 6,
+   "zdarzenia": [
+    {
+     "Kind": 0,
+     "How": 0,
+     "Actor": "Ala",
+     "Target": "Bandyta 2",
+     "ActorID": 1,
+     "TargetID": 12,
+     "Amount": 7,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "fizyczny",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Ala wpada w zwarcie; Bandyta 2 zostaje ranny na 7 zdrowia."
+   ],
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 24,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 24,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 24,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 17,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ]
+  },
+  {
+   "runda": 6,
+   "zdarzenia": [
+    {
+     "Kind": 27,
+     "How": 0,
+     "Actor": "Bandyta 2",
+     "Target": "",
+     "ActorID": 12,
+     "TargetID": 0,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Bandyta 2 odwraca się i pierzcha."
+   ],
+   "chwila": "Bandyta 2 nie wytrzymuje i znika w mroku.",
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 24,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 17,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ]
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 24,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 17,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "odszedl": true
+    }
+   ]
+  },
+  {
+   "runda": 6,
+   "zdarzenia": [
+    {
+     "Kind": 28,
+     "How": 0,
+     "Actor": "Ala",
+     "Target": "Bandyta 1",
+     "ActorID": 1,
+     "TargetID": 11,
+     "Amount": 0,
+     "Roll": 0,
+     "Class": 0,
+     "Crit": false,
+     "Saved": false,
+     "Female": false,
+     "Power": "",
+     "Status": "",
+     "Element": "",
+     "Note": "",
+     "Combo": "",
+     "Deed": "oszczedzenie",
+     "Line": ""
+    }
+   ],
+   "linie": [
+    "Ala nie podnosi ręki na bezbronnego: Bandyta 1 jest wolny."
+   ],
+   "chwila": "Ala kiwa głową; Bandyta 1 ucieka, wdzięczny za życie.",
+   "przed": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 24,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 17,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "odszedl": true
+    }
+   ],
+   "po": [
+    {
+     "imie": "Ala",
+     "strona": 0,
+     "rodzaj": 0,
+     "hp": 24,
+     "max_hp": 55,
+     "mana": 4,
+     "max_mana": 22,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bogna Topór",
+     "strona": 0,
+     "rodzaj": 1,
+     "rola": "fighter",
+     "hp": 0,
+     "max_hp": 38,
+     "mana": 8,
+     "max_mana": 8,
+     "statusy": [
+      "mokry"
+     ],
+     "postawa": 2
+    },
+    {
+     "imie": "Herszt",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 0,
+     "max_hp": 55,
+     "statusy": [
+      "mokry"
+     ]
+    },
+    {
+     "imie": "Bandyta 1",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 11,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "poddany": true,
+     "odszedl": true
+    },
+    {
+     "imie": "Bandyta 2",
+     "strona": 1,
+     "rodzaj": 2,
+     "ksztalt": "humanoid",
+     "hp": 17,
+     "max_hp": 34,
+     "statusy": [
+      "mokry"
+     ],
+     "odszedl": true
+    }
+   ]
+  }
+ ]
+}

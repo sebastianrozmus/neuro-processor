@@ -11,6 +11,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"math/rand"
@@ -55,11 +56,27 @@ func main() {
 		fights = flag.Int("fights", 0, "how many fights to narrate")
 		seed   = flag.Int64("seed", time.Now().UnixNano(), "seed of the situations")
 		out    = flag.String("out", "", "file to append the talks to (default: synth.jsonl in the game's data folder)")
+		format = flag.String("format", "", "talk format of the prompts and replies: v27 or v28 (default: NEURO_TALK_FORMAT, else v27)")
+		only   = flag.Bool("prompts-only", false, "call no model: write each turn's prompt (system, history, [GRA], slots) for a writer to answer; the talk goes on with the game's canned lines")
 	)
 	flag.Parse()
 
 	cfg := config.Load()
-	if cfg.Offline() {
+	if *format == "" {
+		*format = cfg.TalkFormat
+	}
+
+	talkFormat := game.ParseFormat(*format)
+	if *only {
+		if *fights > 0 {
+			fmt.Fprintln(os.Stderr, "synth: -prompts-only writes talks only, not fights")
+			os.Exit(1)
+		}
+
+		if *out == "" {
+			*out = "synth-prompts.jsonl"
+		}
+	} else if cfg.Offline() {
 		fmt.Fprintln(os.Stderr, "synth: a model is needed: set NEURO_LLM_MODEL (and NEURO_LLM_BASE_URL) or put them in .env.local")
 		os.Exit(1)
 	}
@@ -100,6 +117,7 @@ func main() {
 		}
 
 		realm := game.NewRealm(built, rng.Int63())
+		realm.SetFormat(talkFormat, nil)
 		hero := realm.Join(heroNames[rng.Intn(len(heroNames))], avatarIDs[rng.Intn(len(avatarIDs))])
 		shop := built.Shops[rng.Intn(len(built.Shops))]
 		realm.Execute(hero, game.Parse("idź do "+shop.Name))
@@ -108,10 +126,20 @@ func main() {
 			continue
 		}
 
-		for _, line := range plan(rng, realm, hero) {
+		for turn, line := range plan(rng, realm, hero) {
 			tried++
 
-			reply, ok := exchange(client, sink, realm, hero, line)
+			var (
+				reply string
+				ok    bool
+			)
+
+			if *only {
+				reply, ok = prompt(sink, realm, hero, line, spec.Name, talk, turn)
+			} else {
+				reply, ok = exchange(client, sink, realm, hero, line)
+			}
+
 			if !ok {
 				break
 			}
@@ -248,17 +276,72 @@ func exchange(client *llm.Client, sink *sink, realm *game.Realm, hero, line stri
 	ctx, cancel := context.WithTimeout(context.Background(), turnTimeout)
 	defer cancel()
 
-	reply, err := game.Narrate(ctx, client, narrate)
+	reply, err := game.NarrateReply(ctx, client, narrate, nil)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "   odrzucone: %v\n", err)
 
 		return "", false
 	}
 
-	realm.HaggleRemember(hero, line, reply)
-	sink.write(narrate, reply)
+	// The talk goes on with the line as said; the record keeps it as the
+	// model wrote it, which in v28 is with slots and without a tag.
+	realm.HaggleRememberReply(hero, line, reply)
+	sink.write(narrate, reply.Raw)
 
-	return reply, true
+	return reply.Text, true
+}
+
+// silent is a narrator that never answers: the game says its canned line.
+type silent struct{}
+
+func (silent) Narrate(context.Context, game.NarrateRequest) (string, error) {
+	return "", errors.New("prompts only")
+}
+
+// prompt plays one line of the player without a model: the rules read it
+// and decide, and the prompt the narrator would get is written as a task
+// for a writer, with the slots of the brief. The talk goes on with the
+// game's canned line in place of a reply, so a later turn's history holds
+// canned lines (stand_in) for the writer's pipeline to replace.
+func prompt(sink *sink, realm *game.Realm, hero, line, worldName string, talk, turn int) (string, bool) {
+	request, ok := realm.HaggleRequest(hero, line)
+	if !ok {
+		return "", false
+	}
+
+	_, narrate, ok := realm.Haggle(hero, line, request.Sanitize(game.Read(request).Alone()))
+	if !ok {
+		return "", false
+	}
+
+	reply, _ := game.NarrateReply(context.Background(), silent{}, narrate, nil)
+
+	messages := llm.Transcript(narrate, "")
+	slots := map[string]string{}
+	for _, slot := range append(narrate.Decision.Slots(), narrate.Slots...) {
+		slots[slot.Name] = slot.Text
+	}
+
+	sink.writeTask(map[string]any{
+		"id":           fmt.Sprintf("t%d-%d", talk, turn),
+		"source":       "synth-prompts",
+		"world":        worldName,
+		"keeper":       narrate.Merchant.Name,
+		"turn":         turn,
+		"outcome":      narrate.Decision.Outcome,
+		"player":       line,
+		"messages":     messages[:len(messages)-1],
+		"slot_line":    narrate.SlotLine(),
+		"slots":        slots,
+		"sentences":    narrate.Decision.Sentences,
+		"feeling":      narrate.Decision.Feeling,
+		"stand_in":     turn > 0,
+		"canned_reply": reply.Raw,
+	})
+
+	realm.HaggleRememberReply(hero, line, reply)
+
+	return reply.Text, true
 }
 
 // brawl walks a hero with a hired companion into the nearest monsters and
@@ -341,6 +424,27 @@ func (s *sink) write(request game.NarrateRequest, reply string) {
 	}
 
 	if err := os.MkdirAll(filepath.Dir(s.path), 0o755); err != nil {
+		return
+	}
+
+	file, err := os.OpenFile(s.path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	if err != nil {
+		return
+	}
+	defer file.Close()
+
+	if _, err := file.Write(append(line, '\n')); err == nil {
+		s.n++
+	}
+}
+
+// writeTask appends one writer's task of the prompts-only mode.
+func (s *sink) writeTask(task map[string]any) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	line, err := json.Marshal(task)
+	if err != nil {
 		return
 	}
 
