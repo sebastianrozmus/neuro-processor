@@ -26,6 +26,7 @@ import (
 	"github.com/sebastianrozmus/neuro-processor/internal/settings"
 	"github.com/sebastianrozmus/neuro-processor/internal/share"
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
+	"github.com/sebastianrozmus/neuro-processor/internal/straznik"
 	"github.com/sebastianrozmus/neuro-processor/internal/trace"
 	"github.com/sebastianrozmus/neuro-processor/internal/ui"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
@@ -149,6 +150,11 @@ func run(listen, name string) error {
 	host := &host{brain: brain, name: name, listen: listen, dataDir: dataDir, format: game.FormatV27, combat29: cfg.Combat29, combatNarration: cfg.CombatNarration}
 	if split != nil {
 		host.format = game.ParseFormat(cfg.TalkFormat)
+
+		// The price guard checks the keepers' lines of any model, run23 too.
+		if cfg.StraznikURL != "" {
+			game.SetPriceGuard(straznik.New(cfg.StraznikURL, cfg.StraznikTries))
+		}
 	}
 	if cfg.ShareURL != "" {
 		host.share = &sharing{client: share.NewClient(cfg.ShareURL), dataDir: dataDir, path: settingsPath}

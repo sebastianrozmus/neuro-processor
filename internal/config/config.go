@@ -92,6 +92,13 @@ type Config struct {
 	// szablony, duzy or maly); empty picks duzy with a model, else szablony.
 	Combat29        bool
 	CombatNarration string
+	// StraznikURL is the price guard (tools/straznik/serve.py) that checks
+	// every keeper's line by the rules of the model's tests; empty keeps it
+	// off (NEURO_STRAZNIK_URL). StraznikTries is how many times a faulted
+	// line is written anew before the best one is repaired
+	// (NEURO_STRAZNIK_PROBY, 2).
+	StraznikURL   string
+	StraznikTries int
 }
 
 // Offline reports whether no model is configured, in which case the game
@@ -131,6 +138,10 @@ func Load() Config {
 	window, _ := strconv.Atoi(get("NEURO_LLM_CONTEXT", "8192"))
 	talkWindow, _ := strconv.Atoi(get("NEURO_TALK_CONTEXT", ""))
 	worldWindow, _ := strconv.Atoi(get("NEURO_WORLD_CONTEXT", strconv.Itoa(max(window, 0))))
+	guardTries, err := strconv.Atoi(get("NEURO_STRAZNIK_PROBY", "2"))
+	if err != nil {
+		guardTries = 2
+	}
 
 	return Config{
 		BaseURL:       get("NEURO_LLM_BASE_URL", defaultBaseURL),
@@ -165,6 +176,9 @@ func Load() Config {
 
 		Combat29:        isOn(get("NEURO_WALKA29", "")),
 		CombatNarration: strings.ToLower(strings.TrimSpace(get("NEURO_NARRATOR_WALKI", ""))),
+
+		StraznikURL:   strings.TrimSpace(get("NEURO_STRAZNIK_URL", "")),
+		StraznikTries: max(guardTries, 0),
 	}
 }
 
