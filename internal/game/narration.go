@@ -478,7 +478,29 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 		streamer, streams = narrator.(Streamer)
 	)
 
-	for attempt := range narrateAttempts {
+	// The price guard (NEURO_STRAZNIK_URL) checks what passed the game's own
+	// checks by the rules of the tests; a line it faults is written anew up
+	// to Rerolls times, and then the best one is repaired where the repair
+	// is unambiguous. Fights are no talk.
+	guard := currentGuard()
+	if request.Decision.Outcome == OutcomeScene {
+		guard = nil
+	}
+
+	var (
+		held    []guarded
+		rerolls int
+	)
+
+	finish := func(line string) Reply {
+		if v28 {
+			return Reply{Text: request.voiced(ctx, Fill(line, slots)), Raw: line}
+		}
+
+		return Reply{Text: line, Raw: line}
+	}
+
+	for attempt := 0; attempt < narrateAttempts+rerolls; attempt++ {
 		var (
 			text string
 			err  error
@@ -559,12 +581,29 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 			reason = reasonEcho
 		case contradicts(text, request.Bio, request.Merchant.Name) != "":
 			reason = reasonDenies
-		case v28:
-			return Reply{Text: request.voiced(ctx, text), Raw: raw}, nil
 		default:
-			text = fitMood(text, request.Decision.Mood)
+			line := raw
+			if !v28 {
+				line = fitMood(text, request.Decision.Mood)
+			}
 
-			return Reply{Text: text, Raw: text}, nil
+			if guard != nil {
+				checked, issues, ok := guardLine(ctx, guard, request, line)
+				if !ok {
+					held = append(held, guarded{line: line, issues: len(issues)})
+					if rerolls < guard.Rerolls() {
+						rerolls++
+
+						continue
+					}
+
+					checked = repairBest(ctx, guard, request, held)
+				}
+
+				line = checked
+			}
+
+			return finish(line), nil
 		}
 
 		refused = append(refused, Attempt{Text: raw, Reason: reason})
@@ -618,6 +657,11 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 		if reason == reasonStrangers {
 			request.Correction = strangerCorrection + join(made) + ". Trzymaj się tego, co wiesz z bloku [GRA], albo powiedz, że więcej nie wiesz."
 		}
+	}
+
+	// A line the game's checks passed beats one they refused.
+	if len(held) > 0 {
+		return finish(repairBest(ctx, guard, request, held)), nil
 	}
 
 	if problem == nil || len(refused) > 0 && errors.Is(problem, context.DeadlineExceeded) {

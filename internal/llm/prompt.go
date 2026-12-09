@@ -175,26 +175,13 @@ func narrateMessages(request game.NarrateRequest) []message {
 		messages = append(messages, message{Role: role, Content: line.Text})
 	}
 
-	hint := ""
-	if request.Hint != "" {
-		hint = " " + request.Hint
-	}
-
 	// v28 tells what the speaker feels and knows of the player, then lists
 	// the slots the reply may write, after the hint, which may name one too
-	// ({zdrowie}).
-	if v28 && request.Decision.Feeling != "" {
-		hint += " " + request.Decision.Feeling
-	}
-
-	if slots := request.SlotLine(); v28 && slots != "" {
-		hint += " " + slots
-	}
-
+	// ({zdrowie}); Brief puts it together, the same text the price guard
+	// reads.
 	return append(messages, message{
-		Role: "user",
-		Content: strings.TrimSpace(request.Text + "\n\n" + game.VerdictMark + " " + request.Decision.BriefFor(request.Role) + hint +
-			" " + request.Decision.Limit() + " " + request.Correction),
+		Role:    "user",
+		Content: strings.TrimSpace(request.Text + "\n\n" + game.VerdictMark + " " + request.Brief() + " " + request.Correction),
 	})
 }
 
