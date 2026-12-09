@@ -33,6 +33,7 @@ Mały model wystarcza do rozmów, ale światy generuje wyraźnie słabsze niż d
 | `NEURO_WORLD_DUMP` | plik na surową odpowiedź modelu przy generowaniu świata (do diagnozy) |
 | `NEURO_WALKA29` | `1` włącza walkę run29: żywioły, statusy, postawy, morale i kapitulację, utility AI potworów oraz walkę odegraną na scenie (animacja ze zdarzeń silnika) |
 | `NEURO_NARRATOR_WALKI` | jak opowiadać walkę run29: `szablony`, `duzy` (szablony + chwile postaci od Mistrza) albo `maly`; domyślnie `duzy` z modelem, `szablony` offline |
+| `NEURO_SLOWOTWORSTWO` | `1` włącza słowotwórstwo z Raroga (tabela `internal/slowo/data/slowo.json`, liczona zawczasu): żeńska nazwa roli towarzyszki („wojowniczka”, „uzdrowicielka”) i zdanie o mieszkańcach i przymiotniku osady w wiedzy sklepikarza; domyślnie wyłączone |
 
 **Demo walki.** `go run ./cmd/neuro -demo-fight internal/ui/testdata/walki/pojedynek.json` odgrywa nagraną walkę bez świata i bez modelu (spacja pauza, → następne zdarzenie, `+`/`-` tempo, `r` od nowa, `q` wyjście). Nagranie odświeża `go test ./internal/ui -run TestDemoRecording -update`.
 

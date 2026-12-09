@@ -1,0 +1,281 @@
+{
+ "feminine": {
+  "alchemik": {
+   "confidence": 0.351,
+   "form": "alchemiczka",
+   "source": "sgjp"
+  },
+  "czarodziej": {
+   "confidence": 1.0,
+   "form": "czarodziejka",
+   "source": "lista"
+  },
+  "druid": {
+   "confidence": 0.5,
+   "form": "druidka",
+   "source": "sgjp"
+  },
+  "felczer": {
+   "confidence": 0.853,
+   "form": "felczerka",
+   "source": "sgjp"
+  },
+  "handlarz": {
+   "confidence": 1.0,
+   "form": "handlarka",
+   "source": "lista"
+  },
+  "kapłan": {
+   "confidence": 1.0,
+   "form": "kapłanka",
+   "source": "lista"
+  },
+  "karczmarz": {
+   "confidence": 0.809,
+   "form": "karczmarka",
+   "source": "sgjp"
+  },
+  "kowal": {
+   "confidence": 0.521,
+   "form": "kowalka",
+   "source": "sgjp"
+  },
+  "mnich": {
+   "confidence": 1.0,
+   "form": "mniszka",
+   "source": "lista"
+  },
+  "myśliwy": {
+   "confidence": 0.582,
+   "form": "myśliwa",
+   "source": "sgjp"
+  },
+  "najemnik": {
+   "confidence": 1.0,
+   "form": "najemniczka",
+   "source": "lista"
+  },
+  "nekromanta": {
+   "confidence": 0.961,
+   "form": "nekromantka",
+   "source": "sgjp"
+  },
+  "obrońca": {
+   "confidence": 0.474,
+   "form": "obrończyni",
+   "source": "sgjp"
+  },
+  "przewodnik": {
+   "confidence": 0.368,
+   "form": "przewodniczka",
+   "source": "sgjp"
+  },
+  "przyjaciel": {
+   "confidence": 1.0,
+   "form": "przyjaciółka",
+   "source": "lista"
+  },
+  "rybak": {
+   "confidence": 0.63,
+   "form": "rybaczka",
+   "source": "sgjp"
+  },
+  "rycerz": {
+   "confidence": 0.853,
+   "form": "rycerka",
+   "source": "sgjp"
+  },
+  "rzemieślnik": {
+   "confidence": 0.368,
+   "form": "rzemieślniczka",
+   "source": "sgjp"
+  },
+  "sternik": {
+   "confidence": 0.458,
+   "form": "sternica",
+   "source": "sgjp"
+  },
+  "strażnik": {
+   "confidence": 1.0,
+   "form": "strażniczka",
+   "source": "lista"
+  },
+  "szaman": {
+   "confidence": 0.779,
+   "form": "szamanka",
+   "source": "sgjp"
+  },
+  "sąsiad": {
+   "confidence": 1.0,
+   "form": "sąsiadka",
+   "source": "lista"
+  },
+  "towarzysz": {
+   "confidence": 0.824,
+   "form": "towarzyszka",
+   "source": "sgjp"
+  },
+  "tropiciel": {
+   "confidence": 0.923,
+   "form": "tropicielka",
+   "source": "sgjp"
+  },
+  "uzdrowiciel": {
+   "confidence": 0.923,
+   "form": "uzdrowicielka",
+   "source": "sgjp"
+  },
+  "wieszcz": {
+   "confidence": 0.702,
+   "form": "wieszczka",
+   "source": "sgjp"
+  },
+  "wojak": {
+   "confidence": 0.461,
+   "form": "wojaczka",
+   "source": "sgjp"
+  },
+  "wojownik": {
+   "confidence": 1.0,
+   "form": "wojowniczka",
+   "source": "lista"
+  },
+  "zabójca": {
+   "confidence": 0.715,
+   "form": "zabójczyni",
+   "source": "sgjp"
+  },
+  "zegarmistrz": {
+   "confidence": 0.353,
+   "form": "zegarmistrzyni",
+   "source": "sgjp"
+  },
+  "zielarz": {
+   "confidence": 1.0,
+   "form": "zielarka",
+   "source": "lista"
+  },
+  "złodziej": {
+   "confidence": 1.0,
+   "form": "złodziejka",
+   "source": "lista"
+  },
+  "łowca": {
+   "confidence": 1.0,
+   "form": "łowczyni",
+   "source": "lista"
+  },
+  "łucznik": {
+   "confidence": 1.0,
+   "form": "łuczniczka",
+   "source": "lista"
+  },
+  "żołnierz": {
+   "confidence": 0.853,
+   "form": "żołnierka",
+   "source": "sgjp"
+  }
+ },
+ "places": {
+  "Kamienny Jaz": {
+   "inhabitant_f": {
+    "confidence": 0.727,
+    "form": "kamiennojazanka",
+    "head": {
+     "confidence": 0.909,
+     "form": "jazanka",
+     "source": "guess"
+    },
+    "source": "guess"
+   },
+   "inhabitant_m": {
+    "confidence": 0.8,
+    "form": "kamiennojazanin",
+    "head": {
+     "confidence": 1.0,
+     "form": "jazanin",
+     "source": "guess"
+    },
+    "source": "guess"
+   }
+  },
+  "Karwin": {
+   "place_adj": {
+    "confidence": 0.692,
+    "form": "karwiński",
+    "source": "sgjp"
+   }
+  },
+  "Krater": {
+   "place_adj": {
+    "confidence": 0.944,
+    "form": "kraterski",
+    "source": "guess"
+   }
+  },
+  "Kurhany": {
+   "place_adj": {
+    "confidence": 0.734,
+    "form": "kurhański",
+    "source": "guess"
+   }
+  },
+  "Martwy Las": {
+   "place_adj": {
+    "confidence": 0.696,
+    "form": "martwolaski",
+    "head": {
+     "confidence": 0.87,
+     "form": "laski",
+     "source": "sgjp"
+    },
+    "source": "guess"
+   }
+  },
+  "Maszynownia": {
+   "inhabitant_f": {
+    "confidence": 0.575,
+    "form": "maszynownianka",
+    "source": "guess"
+   },
+   "inhabitant_m": {
+    "confidence": 0.687,
+    "form": "maszynownianin",
+    "source": "guess"
+   }
+  },
+  "Szary Bród": {
+   "inhabitant_f": {
+    "confidence": 0.71,
+    "form": "szarobrodzianka",
+    "head": {
+     "confidence": 0.887,
+     "form": "brodzianka",
+     "source": "sgjp"
+    },
+    "source": "guess"
+   },
+   "inhabitant_m": {
+    "confidence": 0.637,
+    "form": "szarobrodzianin",
+    "head": {
+     "confidence": 0.796,
+     "form": "brodzianin",
+     "source": "sgjp"
+    },
+    "source": "guess"
+   },
+   "place_adj": {
+    "confidence": 0.551,
+    "form": "szarobrodzki",
+    "head": {
+     "confidence": 0.689,
+     "form": "brodzki",
+     "source": "sgjp"
+    },
+    "source": "guess"
+   }
+  }
+ },
+ "source": "Raróg rarog.slowotworstwo (SGJP/Morfeusz 2, BSD-2); tools/slowo/export_game.py"
+}

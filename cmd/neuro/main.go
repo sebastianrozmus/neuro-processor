@@ -25,6 +25,7 @@ import (
 	"github.com/sebastianrozmus/neuro-processor/internal/server"
 	"github.com/sebastianrozmus/neuro-processor/internal/settings"
 	"github.com/sebastianrozmus/neuro-processor/internal/share"
+	"github.com/sebastianrozmus/neuro-processor/internal/slowo"
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/straznik"
 	"github.com/sebastianrozmus/neuro-processor/internal/trace"
@@ -146,6 +147,8 @@ func run(listen, name string) error {
 			go split.Warm(context.Background())
 		}
 	}
+	slowo.Enable(cfg.WordFormation)
+
 	worldsDir := filepath.Join(dataDir, "worlds")
 	host := &host{brain: brain, name: name, listen: listen, dataDir: dataDir, format: game.FormatV27, combat29: cfg.Combat29, combatNarration: cfg.CombatNarration}
 	if split != nil {

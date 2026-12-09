@@ -590,7 +590,7 @@ func (r *Realm) bioCard(index int) string {
 	if kind, ok := r.mateOf(index); ok {
 		spec := r.world.Companions[kind]
 
-		return fmt.Sprintf("%s, %s. %s", spec.Name, roleName(spec.Role), spec.Description)
+		return fmt.Sprintf("%s, %s. %s", spec.Name, mateRoleName(spec), spec.Description)
 	}
 
 	shop := r.world.Shops[index]
@@ -603,7 +603,7 @@ func (r *Realm) bioCard(index int) string {
 func (r *Realm) cardOf(speaker string) string {
 	for _, spec := range r.world.Companions {
 		if spec.Name == speaker {
-			return fmt.Sprintf("%s, %s. %s", spec.Name, roleName(spec.Role), spec.Description)
+			return fmt.Sprintf("%s, %s. %s", spec.Name, mateRoleName(spec), spec.Description)
 		}
 	}
 

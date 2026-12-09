@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/slowo"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -193,7 +194,7 @@ func (r *Realm) innLine(town int) string {
 		if spec.Legend {
 			names = append(names, fmt.Sprintf("%s (legenda, żołd %d %s dziennie)", spec.Name, spec.Wage(), r.world.Currency))
 		} else {
-			names = append(names, fmt.Sprintf("%s (%s, %d %s)", spec.Name, roleName(spec.Role), spec.Stats().Price, r.world.Currency))
+			names = append(names, fmt.Sprintf("%s (%s, %d %s)", spec.Name, mateRoleName(spec), spec.Stats().Price, r.world.Currency))
 		}
 	}
 
@@ -553,6 +554,19 @@ func (r *Realm) rewardParty(leader *player, xp int) {
 			r.tell(leader, fmt.Sprintf("%s awansuje na poziom %d.", member.spec().Name, member.level))
 		}
 	}
+}
+
+// mateRoleName is a companion's role as their card has it, in the feminine
+// for a woman while the word formation is on ("wojowniczka").
+func mateRoleName(spec world.CompanionSpec) string {
+	name := roleName(spec.Role)
+	if slowo.On() && mateFeminine(spec) {
+		if feminine, ok := slowo.Feminine(name); ok {
+			return feminine
+		}
+	}
+
+	return name
 }
 
 func roleName(role world.Role) string {

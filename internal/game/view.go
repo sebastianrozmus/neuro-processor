@@ -361,7 +361,7 @@ func (r *Realm) partyView(leader *player) []CompanionView {
 	for _, member := range leader.party {
 		spec := member.spec()
 		party = append(party, CompanionView{
-			Name: spec.Name, Role: roleName(spec.Role), Description: spec.Description, Avatar: member.avatar(),
+			Name: spec.Name, Role: mateRoleName(spec), Description: spec.Description, Avatar: member.avatar(),
 			Abilities: member.abilities, Legend: spec.Legend, Wage: member.wage,
 			Level: member.level, XP: member.xp, NextXP: member.nextLevel(),
 			HP: member.hp, MaxHP: member.maxHealth(), Mana: member.mana, MaxMana: member.maxEnergy(),

@@ -376,7 +376,7 @@ func (r *Realm) Inspect() Inspection {
 	}
 
 	for kind, mate := range built.Companions {
-		info := MateInfo{Kind: kind, Name: mate.Name, Description: mate.Description, Role: roleName(mate.Role), Tier: mate.Tier, Legend: mate.Legend, HiredBy: r.hired[kind]}
+		info := MateInfo{Kind: kind, Name: mate.Name, Description: mate.Description, Role: mateRoleName(mate), Tier: mate.Tier, Legend: mate.Legend, HiredBy: r.hired[kind]}
 		if len(built.Towns) > 0 && !built.Mode.Rooms() {
 			info.Inn = r.placeAt(built.Towns[r.innOf(kind)]).Name
 		}

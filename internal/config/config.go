@@ -99,6 +99,10 @@ type Config struct {
 	// (NEURO_STRAZNIK_PROBY, 2).
 	StraznikURL   string
 	StraznikTries int
+	// WordFormation switches on the word formation worked out by Raróg
+	// (NEURO_SLOWOTWORSTWO, off by default): feminine roles of women
+	// companions and the inhabitants and adjective of a keeper's settlement.
+	WordFormation bool
 }
 
 // Offline reports whether no model is configured, in which case the game
@@ -175,6 +179,7 @@ func Load() Config {
 		ShareURL:      strings.TrimSpace(get("NEURO_SHARE_URL", "")),
 
 		Combat29:        isOn(get("NEURO_WALKA29", "")),
+		WordFormation:   isOn(get("NEURO_SLOWOTWORSTWO", "")),
 		CombatNarration: strings.ToLower(strings.TrimSpace(get("NEURO_NARRATOR_WALKI", ""))),
 
 		StraznikURL:   strings.TrimSpace(get("NEURO_STRAZNIK_URL", "")),

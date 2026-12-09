@@ -188,7 +188,7 @@ func (r *Realm) sceneLore(current *fight, members []string) string {
 
 		for _, member := range hero.party {
 			spec := member.spec()
-			fmt.Fprintf(&lore, "- %s, %s w drużynie %s, zdrowie %d/%d\n", spec.Name, roleName(spec.Role), hero.name, max(member.hp, 0), member.maxHealth())
+			fmt.Fprintf(&lore, "- %s, %s w drużynie %s, zdrowie %d/%d\n", spec.Name, mateRoleName(spec), hero.name, max(member.hp, 0), member.maxHealth())
 		}
 	}
 

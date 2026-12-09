@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/slowo"
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
@@ -54,6 +55,10 @@ func (r *Realm) lore(customer *player, wares []Ware) string {
 		fmt.Fprintf(&lore, "Jesteś wędrownym kupcem; twoja karawana stoi dziś w miejscu: %s. %s\n", r.placeAt(here).Name, r.placeAt(here).Description)
 	} else {
 		fmt.Fprintf(&lore, "Osada, w której mieszkasz: %s. %s\n", built.PlaceAt(here).Name, built.PlaceAt(here).Description)
+
+		if words := slowo.PlaceLore(built.PlaceAt(here).Name); words != "" {
+			lore.WriteString(words + "\n")
+		}
 	}
 
 	fmt.Fprintln(&lore, strings.TrimSpace(fmt.Sprintf("Dzień %d. %s", r.day, r.sky())))
