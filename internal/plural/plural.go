@@ -15,9 +15,12 @@ import (
 
 // Forms are the forms of a noun after a number: after one (One, in the
 // accusative), after numbers ending in 2, 3 or 4 but not 12, 13, 14 (Few),
-// after the rest (Many), and the nominative singular (Nominative).
+// after the rest (Many), and the nominative singular (Nominative). Cases,
+// when set, are the oblique ones (CountIn); nil keeps every amount in the
+// accusative.
 type Forms struct {
 	One, Few, Many, Nominative string
+	Cases                      *Cases
 }
 
 // New makes forms from the nominative singular, the accusative singular,

@@ -33,6 +33,7 @@ Mały model wystarcza do rozmów, ale światy generuje wyraźnie słabsze niż d
 | `NEURO_WORLD_DUMP` | plik na surową odpowiedź modelu przy generowaniu świata (do diagnozy) |
 | `NEURO_WALKA29` | `1` włącza walkę run29: żywioły, statusy, postawy, morale i kapitulację, utility AI potworów oraz walkę odegraną na scenie (animacja ze zdarzeń silnika) |
 | `NEURO_NARRATOR_WALKI` | jak opowiadać walkę run29: `szablony`, `duzy` (szablony + chwile postaci od Mistrza) albo `maly`; domyślnie `duzy` z modelem, `szablony` offline |
+| `NEURO_SLOT_PRZYPADEK` | `1` wstawia kwotę slotu w przypadku, którego wymagają 1–2 wyrazy przed nim: „do 142 pławików”, „przy 150 pławikach”, „nie dam 24 pławików”, „razem z 3 pławikami”; przy niejednoznacznych (z, o, na, po) zostaje biernik jak dotąd. Działa tylko w `v28`. Formy z pola świata `currency_case_forms` (`{"dop": ["pławika", "pławików"], "cel": […], "narz": […], "msc": […]}`, generuje je raz `tools/straznik/case_forms.py` z SGJP) albo z tabeli walut gry; bez nich biernik |
 
 **Demo walki.** `go run ./cmd/neuro -demo-fight internal/ui/testdata/walki/pojedynek.json` odgrywa nagraną walkę bez świata i bez modelu (spacja pauza, → następne zdarzenie, `+`/`-` tempo, `r` od nowa, `q` wyjście). Nagranie odświeża `go test ./internal/ui -run TestDemoRecording -update`.
 

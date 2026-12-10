@@ -64,3 +64,15 @@ func TestFightsMayHaveAModelOfTheirOwn(t *testing.T) {
 		t.Errorf("an empty NEURO_GM_MODEL should leave the fights to the talking model, got %q", cfg.MasterModel)
 	}
 }
+
+func TestSlotCasesAreOffUnlessAsked(t *testing.T) {
+	t.Setenv("NEURO_SLOT_PRZYPADEK", "")
+	if cfg := Load(); cfg.SlotCases {
+		t.Error("an empty NEURO_SLOT_PRZYPADEK should leave the slots in the accusative")
+	}
+
+	t.Setenv("NEURO_SLOT_PRZYPADEK", "1")
+	if cfg := Load(); !cfg.SlotCases {
+		t.Error("NEURO_SLOT_PRZYPADEK=1 should switch the cases of slots on")
+	}
+}

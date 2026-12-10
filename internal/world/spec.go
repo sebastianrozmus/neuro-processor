@@ -343,6 +343,14 @@ type Spec struct {
 	// singular, after 2–4 and after 5, e.g. ["minuta", "minutę", "minuty",
 	// "minut"]. Without them the game looks the currency up, or guesses.
 	CurrencyForms []string `json:"currency_forms,omitempty"`
+	// CurrencyCaseForms are the oblique forms of the currency after a
+	// number, generated once from SGJP (tools/straznik/case_forms.py): "dop",
+	// "cel", "narz" and "msc", each [after one, after any other number], e.g.
+	// "dop": ["pławika", "pławików"]. A slot of a v28 line is filled in the
+	// case its preposition asks for ("do 142 pławików") when
+	// NEURO_SLOT_PRZYPADEK is on; without them the game looks the currency
+	// up, or keeps the accusative.
+	CurrencyCaseForms map[string][]string `json:"currency_case_forms,omitempty"`
 	// Season, when set ("zima"), is the only season the world knows: the
 	// winter that never ends, the summer of a desert.
 	Season string `json:"season,omitempty"`
@@ -433,6 +441,8 @@ func (s *Spec) Normalize() error {
 	for index := range s.CurrencyForms {
 		s.CurrencyForms[index] = clip(s.CurrencyForms[index], maxName)
 	}
+
+	s.CurrencyCaseForms = caseForms(s.CurrencyCaseForms)
 
 	if s.Style != nil {
 		s.Style.normalize()
@@ -735,4 +745,27 @@ func knownOr[T comparable](known []T, value T) T {
 // otherwise.
 func KnownTerrain(terrain Terrain) Terrain {
 	return knownOr(Terrains, terrain)
+}
+
+// caseKeys are the keys of currency_case_forms.
+var caseKeys = []string{"dop", "cel", "narz", "msc"}
+
+// caseForms keeps currency_case_forms only whole: the four keys, two
+// forms each, none empty; anything else is dropped.
+func caseForms(listed map[string][]string) map[string][]string {
+	if len(listed) == 0 {
+		return nil
+	}
+
+	kept := make(map[string][]string, len(caseKeys))
+	for _, key := range caseKeys {
+		forms := listed[key]
+		if len(forms) != 2 || clip(forms[0], maxName) == "" || clip(forms[1], maxName) == "" {
+			return nil
+		}
+
+		kept[key] = []string{clip(forms[0], maxName), clip(forms[1], maxName)}
+	}
+
+	return kept
 }

@@ -92,6 +92,11 @@ type Config struct {
 	// szablony, duzy or maly); empty picks duzy with a model, else szablony.
 	Combat29        bool
 	CombatNarration string
+	// SlotCases fills the amounts of v28 lines in the case the words
+	// before their slot ask for ("do 142 pławików", not "do 142 pławiki")
+	// (NEURO_SLOT_PRZYPADEK); off, they stay in the accusative. Models of
+	// the v27 format write digits and are never filled.
+	SlotCases bool
 	// StraznikURL is the price guard (tools/straznik/serve.py) that checks
 	// every keeper's line by the rules of the model's tests; empty keeps it
 	// off (NEURO_STRAZNIK_URL). StraznikTries is how many times a faulted
@@ -176,6 +181,7 @@ func Load() Config {
 
 		Combat29:        isOn(get("NEURO_WALKA29", "")),
 		CombatNarration: strings.ToLower(strings.TrimSpace(get("NEURO_NARRATOR_WALKI", ""))),
+		SlotCases:       isOn(get("NEURO_SLOT_PRZYPADEK", "")),
 
 		StraznikURL:   strings.TrimSpace(get("NEURO_STRAZNIK_URL", "")),
 		StraznikTries: max(guardTries, 0),

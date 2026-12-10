@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/plural"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -218,6 +219,10 @@ type Decision struct {
 	// CurrencyForms are the world's forms of the currency after a number
 	// (world.Spec.CurrencyForms), for the amounts a v28 line is filled with.
 	CurrencyForms []string
+	// CurrencyCases are the oblique forms of the currency, set only when
+	// slots are filled in the case their context asks for
+	// (NEURO_SLOT_PRZYPADEK); nil keeps every amount in the accusative.
+	CurrencyCases *plural.Cases
 	// Feeling is what the speaker feels and knows about the player, for a
 	// v28 brief (1–2 sentences); empty says nothing.
 	Feeling string

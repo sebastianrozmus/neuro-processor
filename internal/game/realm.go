@@ -108,6 +108,9 @@ type Realm struct {
 	format Format
 	// director, when set, gives v28 lines their voice direction.
 	director speech.Director
+	// slotCases fills the amounts of v28 lines in the case their context
+	// asks for (SetSlotCases, NEURO_SLOT_PRZYPADEK).
+	slotCases bool
 
 	// fightTap, when set, receives every rules' line of every fight as it
 	// is told, numbers and all: the golden fight logs record through it.

@@ -61,6 +61,35 @@ func (r *Realm) SetFormat(format Format, director speech.Director) {
 	r.format, r.director = format, director
 }
 
+// SetSlotCases makes the realm fill the amounts of v28 lines in the case
+// the words before them ask for ("do 142 pławików", not "do 142
+// pławiki"); off, every amount stays in the accusative, as before.
+func (r *Realm) SetSlotCases(on bool) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	r.slotCases = on
+}
+
+// caseForms are the oblique forms of the world's currency when the realm
+// fills slots by case: as the world lists them (currency_case_forms), or
+// as the table knows them; nil when off or unknown.
+func (r *Realm) caseForms() *plural.Cases {
+	if !r.slotCases {
+		return nil
+	}
+
+	if cases, ok := plural.CasesFromMap(r.world.CurrencyCaseForms); ok {
+		return &cases
+	}
+
+	if cases, ok := plural.LookupCases(r.world.Currency); ok {
+		return &cases
+	}
+
+	return nil
+}
+
 // slotted reports a realm whose text for the talk model (lore, hints)
 // names amounts by their slots: the model never sees a bare amount it
 // could copy. Numbers that are no amounts (a day, a count of wolves) stay.
@@ -128,6 +157,11 @@ type Slot struct {
 	// Money marks an amount of money, which a line that was to name no
 	// price must not hold.
 	Money bool
+	// Amount and Forms, when Forms know the oblique cases, let Fill put the
+	// amount in the case the words before the slot ask for; otherwise Text
+	// goes in.
+	Amount int
+	Forms  plural.Forms
 }
 
 // Names of the slots a decision gives.
@@ -159,7 +193,7 @@ var priceAbout = map[Outcome]string{
 
 // forms are the forms of the decision's currency after a number.
 func (d Decision) forms() plural.Forms {
-	return currencyForms(d.Currency, d.CurrencyForms)
+	return currencyForms(d.Currency, d.CurrencyForms).WithCases(d.CurrencyCases)
 }
 
 // guessed are the currencies whose forms had to be guessed, logged once.
@@ -197,7 +231,7 @@ func (d Decision) priceSlot() string {
 // same ones Numbers allows in v27, each by name.
 func (d Decision) Slots() []Slot {
 	money := func(name, about string, value int) Slot {
-		return Slot{Name: name, About: about, Text: d.forms().Count(value), Money: true}
+		return countSlot(name, about, d.forms(), value, true)
 	}
 
 	var slots []Slot
@@ -238,7 +272,12 @@ func (d Decision) Slots() []Slot {
 			about = "ile sztuk chce gracz"
 		}
 
-		slots = append(slots, Slot{Name: slotPieces, About: about, Text: plural.Piece.Count(d.Quantity)})
+		pieces := plural.Piece
+		if d.CurrencyCases != nil {
+			pieces = pieces.WithCases(&plural.PieceCases)
+		}
+
+		slots = append(slots, countSlot(slotPieces, about, pieces, d.Quantity, false))
 
 		if d.Outcome != OutcomeShort {
 			slots = append(slots, money(slotPiece, "cena jednej sztuki u ciebie (hurtem taniej)", d.Item.Price))
@@ -251,6 +290,13 @@ func (d Decision) Slots() []Slot {
 	return slots
 }
 
+// countSlot is a slot of an amount counted in forms: its text is the
+// accusative one, and Fill may put it in another case when the forms know
+// it.
+func countSlot(name, about string, forms plural.Forms, n int, money bool) Slot {
+	return Slot{Name: name, About: about, Text: forms.Count(n), Money: money, Amount: n, Forms: forms}
+}
+
 // wareSlot names the slot of the price of a ware: "cena:bosak_strazacki".
 func wareSlot(name string) string {
 	return slotWarePrefix + strings.Join(strings.Fields(Fold(name)), "_")
@@ -261,7 +307,7 @@ func wareSlot(name string) string {
 func WareSlots(wares []Ware, forms plural.Forms) []Slot {
 	slots := make([]Slot, 0, len(wares))
 	for _, ware := range wares {
-		slots = append(slots, Slot{Name: wareSlot(ware.Name), About: "cena «" + ware.Name + "» za sztukę", Text: forms.Count(ware.Price), Money: true})
+		slots = append(slots, countSlot(wareSlot(ware.Name), "cena «"+ware.Name+"» za sztukę", forms, ware.Price, true))
 	}
 
 	return slots
@@ -378,18 +424,42 @@ func withoutSlots(text string) string {
 }
 
 // Fill puts the slots' text in place of the slots of a line. Slots it does
-// not know stay as they are.
+// not know stay as they are. An amount whose forms know the oblique cases
+// goes in the case the words before its slot ask for (caseBefore).
 func Fill(text string, slots []Slot) string {
-	return slotPattern.ReplaceAllStringFunc(text, func(found string) string {
-		key := slotKey(slotPattern.FindStringSubmatch(found)[1])
+	var out strings.Builder
+
+	last := 0
+	for _, match := range slotPattern.FindAllStringSubmatchIndex(text, -1) {
+		out.WriteString(text[last:match[0]])
+
+		filled := text[match[0]:match[1]]
+		key := slotKey(text[match[2]:match[3]])
+
 		for _, slot := range slots {
 			if slot.Name == key {
-				return slot.Text
+				filled = slot.fill(text[:match[0]])
+
+				break
 			}
 		}
 
-		return found
-	})
+		out.WriteString(filled)
+		last = match[1]
+	}
+
+	out.WriteString(text[last:])
+
+	return out.String()
+}
+
+// fill is the text of a slot written after the given words.
+func (s Slot) fill(before string) string {
+	if s.Forms.Cases == nil {
+		return s.Text
+	}
+
+	return s.Forms.CountIn(caseBefore(before), s.Amount)
 }
 
 // quotesSlot reports whether a v28 line writes the price its decision has

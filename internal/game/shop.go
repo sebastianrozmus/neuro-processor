@@ -411,8 +411,9 @@ func (r *Realm) stamp(request *NarrateRequest, customer *player, text string, se
 
 	request.Decision.Sentences = r.sentencesOf(customer.shop)
 	request.Decision.CurrencyForms = r.world.CurrencyForms
+	request.Decision.CurrencyCases = r.caseForms()
 	request.Director = r.director
-	forms := currencyForms(r.world.Currency, r.world.CurrencyForms)
+	forms := currencyForms(r.world.Currency, r.world.CurrencyForms).WithCases(request.Decision.CurrencyCases)
 
 	// The lore and the hints name the keeper's prices by these slots.
 	if !r.investigation() {
@@ -420,7 +421,7 @@ func (r *Realm) stamp(request *NarrateRequest, customer *player, text string, se
 	}
 
 	for _, job := range r.openQuests(customer.shop) {
-		request.Slots = append(request.Slots, Slot{Name: rewardSlot(job), About: "nagroda za zlecenie: " + job.subject, Text: forms.Count(job.reward), Money: true})
+		request.Slots = append(request.Slots, countSlot(rewardSlot(job), "nagroda za zlecenie: "+job.subject, forms, job.reward, true))
 	}
 
 	if _, ok := r.wounds(customer, text); ok {

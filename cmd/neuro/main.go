@@ -147,7 +147,7 @@ func run(listen, name string) error {
 		}
 	}
 	worldsDir := filepath.Join(dataDir, "worlds")
-	host := &host{brain: brain, name: name, listen: listen, dataDir: dataDir, format: game.FormatV27, combat29: cfg.Combat29, combatNarration: cfg.CombatNarration}
+	host := &host{brain: brain, name: name, listen: listen, dataDir: dataDir, format: game.FormatV27, combat29: cfg.Combat29, combatNarration: cfg.CombatNarration, slotCases: cfg.SlotCases}
 	if split != nil {
 		host.format = game.ParseFormat(cfg.TalkFormat)
 
@@ -300,6 +300,9 @@ type host struct {
 	// combatNarration says (NEURO_NARRATOR_WALKI).
 	combat29        bool
 	combatNarration string
+	// slotCases fills the amounts of v28 lines in the case their context
+	// asks for (NEURO_SLOT_PRZYPADEK).
+	slotCases bool
 }
 
 func (h *host) savesDir() string {
@@ -365,6 +368,7 @@ func (h *host) paint(spec world.Spec) {
 func (h *host) play(realm *game.Realm, hero, invite string) (tea.Model, tea.Cmd) {
 	// No voice director exists yet: v28 lines are voiced in the rules' mood.
 	realm.SetFormat(h.format, nil)
+	realm.SetSlotCases(h.slotCases)
 
 	if _, offline := h.brain.(llm.Mock); !offline {
 		master := h.master
