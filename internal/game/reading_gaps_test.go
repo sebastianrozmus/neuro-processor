@@ -183,3 +183,37 @@ func TestAFollowUpAboutKinWithNothingKeptFromGaps(t *testing.T) {
 		t.Errorf("the follow-up with a bio: %q", hint)
 	}
 }
+
+// A keeper is told to ask what brings the player only once: not after
+// asking it already, nor of one who said where they go (run39 review, 36).
+func TestAKeeperAsksThePurposeOnce(t *testing.T) {
+	realm := testRealm(t)
+	hero := enlist(realm, "Ala")
+	do(realm, hero, "idź do zielarki")
+	customer := realm.players[hero]
+	session := customer.talks[customer.shop].session
+
+	session.Remember(true, "dzień dobry")
+	session.Remember(false, "Dzień dobry. Ziółka na kaszel mam świeże.")
+
+	if hint, _, _ := realm.hint(customer, "ciężki dzień dziś miałem", Decision{Outcome: OutcomeChat}, nil); !strings.Contains(hint, "zagadnij go o jedno") {
+		t.Fatalf("no question asked yet: %q", hint)
+	}
+
+	for _, said := range []struct {
+		player bool
+		text   string
+	}{{true, "idę jutro na kurhany"}, {false, "A dokąd to cię niesie, dziecko? Bo pogoda nie najlepsza."}} {
+		realm := testRealm(t)
+		hero := enlist(realm, "Ala")
+		do(realm, hero, "idź do zielarki")
+		customer := realm.players[hero]
+		session := customer.talks[customer.shop].session
+		session.Remember(said.player, said.text)
+		session.Remember(!said.player, "No.")
+
+		if hint, _, _ := realm.hint(customer, "ciężki dzień dziś miałem", Decision{Outcome: OutcomeChat}, nil); strings.Contains(hint, "zagadnij") {
+			t.Errorf("after %q: %q", said.text, hint)
+		}
+	}
+}

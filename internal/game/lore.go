@@ -868,7 +868,7 @@ func (r *Realm) hint(customer *player, text string, decision Decision, wares []W
 			return "Gracz zagaduje bez konkretnego pytania. Odpowiedz krótko i po swojemu na to, co powiedział; nie pytaj go o nic.", nil, false
 		}
 
-		if !lastAsked(customer) {
+		if !lastAsked(customer) && !purposeKnown(customer) {
 			return "Gracz zagaduje bez konkretnego pytania o świat. Odpowiedz krótko i po swojemu na to, co powiedział, " +
 				"i sam zagadnij go o jedno: po co przyszedł albo dokąd idzie.", nil, false
 		}
@@ -994,6 +994,39 @@ func asked(text string) bool {
 // then this turn the keeper does not ask another.
 func lastAsked(customer *player) bool {
 	return strings.HasSuffix(strings.TrimSpace(lastReply(customer)), "?")
+}
+
+// purposeAsks are folded phrases a keeper asks what brings the player with;
+// purposeTells the stems of words a player tells it with.
+var (
+	purposeAsks  = []string{"po co", "czego szukasz", "czego chcesz", "czego potrzeb", "dokad", "co cie sprowadza", "co cie tu", "gdzie idziesz", "gdzie zmierzasz", "skad idziesz"}
+	purposeTells = []string{"ide", "idziem", "idziemy", "zmierzam", "wybieram", "szukam", "przyszedlem", "przyszlam", "jade", "plyne", "wracam", "wedruje", "podrozuje", "musze dotrzec", "chce dotrzec", "chce ubic", "chce zabic", "poluje"}
+)
+
+// purposeKnown reports a talk in which the keeper has already asked what
+// brings the player, or the player has told where they go or what they
+// seek: told again "zagadnij go: po co przyszedł", the model asked twice or
+// asked one who had just said it (run39 review, 36).
+func purposeKnown(customer *player) bool {
+	talk := customer.talks[customer.shop]
+	if talk == nil || talk.session == nil {
+		return false
+	}
+
+	// The greeting ("Czego szukasz?") asks what the player would buy, not
+	// what brings them.
+	for index, line := range talk.session.History() {
+		folded := " " + Fold(line.Text) + " "
+		if !line.Player && index > 0 && strings.Contains(line.Text, "?") && slices.ContainsFunc(purposeAsks, func(ask string) bool { return strings.Contains(folded, " "+ask) }) {
+			return true
+		}
+
+		if line.Player && slices.ContainsFunc(purposeTells, func(tell string) bool { return strings.Contains(folded, " "+tell+" ") || strings.Contains(folded, " "+tell) && len(tell) > 6 }) {
+			return true
+		}
+	}
+
+	return false
 }
 
 // lastReply is the keeper's last line in the talk the customer is in,
