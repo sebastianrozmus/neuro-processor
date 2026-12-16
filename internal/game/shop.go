@@ -242,7 +242,7 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 	var turn personalTurn
 	if r.format == FormatV28 {
 		early := Fold(text)
-		turn = r.personal(customer, session, intent, early, threatening(early), rude(early) || stung)
+		turn = r.personal(customer, session, intent, early, threatening(early), rude(early) || stung, stung)
 
 		if turn.refused && (intent.Action == ActionOffer || intent.Action == ActionAccept || intent.Action == ActionSell || intent.Action == ActionAsk) {
 			intent = Intent{Action: ActionChat, Persuasion: intent.Persuasion}

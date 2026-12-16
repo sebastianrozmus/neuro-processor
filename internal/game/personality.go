@@ -434,7 +434,11 @@ type personalTurn struct {
 // heart: the relation moves by the event they are, the keeper's prices
 // lean by the utility of traits and relation, and the brief gets what the
 // keeper feels and knows.
-func (r *Realm) personal(hero *player, session *Session, intent Intent, folded string, threat, insult bool) personalTurn {
+//
+// A word the keeper's card says stings them (stung) never amuses them:
+// "szarlatan" to Pąk, whom it offends, made him "rozbawiona" by his
+// temper alone (run39 review, 59).
+func (r *Realm) personal(hero *player, session *Session, intent Intent, folded string, threat, insult, stung bool) personalTurn {
 	name := r.keeperName(hero.shop)
 	t := r.temperOf(name)
 	rel := r.relationOf(hero, name)
@@ -452,6 +456,10 @@ func (r *Realm) personal(hero *player, session *Session, intent Intent, folded s
 		rel.Relation = moved(rel.Relation, taken.delta)
 		rel.events++
 		turn.stance = taken.stance
+
+		if stung && turn.stance == stanceAmused {
+			turn.stance = stanceOffended
+		}
 	}
 
 	turn.refused = refuses(t, rel.Relation, turn.stance)

@@ -599,3 +599,27 @@ func TestCurseAtAPrude(t *testing.T) {
 		t.Errorf("a greeting to a prude: %s, %q", decision.Mood, request.Hint)
 	}
 }
+
+// A word the card says stings never amuses, whatever the temper: Pąk, who
+// loves banter, was "rozbawiona" at "szarlatan" (run39 review, 59).
+func TestCardWordsNeverAmuse(t *testing.T) {
+	realm := partyRealm(t)
+	realm.SetFormat(FormatV28, nil)
+	hero := enlist(realm, "Ala")
+	customer := realm.players[hero]
+	realm.world.Companions[0].Description = "Kpiarz, który obraża się śmiertelnie, gdy ktoś nazwie go szarlatanem."
+	realm.world.Companions[0].Traits = world.Traits{world.TraitBanter: 1, world.TraitHumor: 1}
+	realm.Join(hero, "")
+
+	customer.shop = realm.mateTalk(0)
+	customer.talks = map[int]*talk{customer.shop: {session: NewSession(realm.mateMerchant(customer, 0), 100)}}
+
+	if decision, _, _ := realm.Haggle(hero, "ty szarlatanie", Intent{Action: ActionChat}); decision.Mood == MoodAmused || strings.Contains(decision.Feeling, "ze śmiechem") {
+		t.Errorf("a sting amused: %+v", decision)
+	}
+
+	customer.talks = map[int]*talk{customer.shop: {session: NewSession(realm.mateMerchant(customer, 0), 100)}}
+	if decision, _, _ := realm.Haggle(hero, "ty durniu", Intent{Action: ActionChat}); decision.Mood != MoodAmused {
+		t.Errorf("banter of no sting: %+v", decision)
+	}
+}
