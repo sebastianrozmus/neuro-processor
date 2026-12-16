@@ -444,6 +444,19 @@ func (r *Realm) uncalled(words []string, keeper int) []string {
 	return kept
 }
 
+// aboutSpeaker reports a fact that names the keeper of a talk by their
+// first name, in any form ("Ludwik", "Ludwika").
+func (r *Realm) aboutSpeaker(keeper int, fact *Fact) bool {
+	names := strings.Fields(Fold(r.keeperName(keeper)))
+	if len(names) == 0 || len(names[0]) < minQueryWord {
+		return false
+	}
+
+	return slices.ContainsFunc(strings.Fields(Fold(fact.Subject+" "+fact.Text)), func(word string) bool {
+		return word == names[0] || sameWord(word, names[0])
+	})
+}
+
 // ownPast tells whether a fact is part of a companion's own story: a place
 // or a thing their description names, as the crypts Gniewomir came back
 // from. A creature or a person is not: the knight is no Upiorny Rycerz, and
@@ -819,6 +832,13 @@ func (r *Realm) hint(customer *player, text string, decision Decision, wares []W
 
 				return fmt.Sprintf("Gracz mówi o: %s. %s tylko tyle: „%s”. Odpowiedz na to, o co pyta, jak ktoś, kto idzie z nim w drogę; nie odsyłaj go do nikogo i nie zmyślaj więcej.", fact.Subject, gendered(she, "Słyszałeś", "Słyszałaś"), crumb(fact)), nil, true
 			}
+		}
+
+		// A secret about the speaker is no rumour they heard: Ludwik was
+		// told "Słyszałeś tylko tyle" of his own packed bag and sent the
+		// detective to the one who saw it (run39 review, 71).
+		if r.aboutSpeaker(customer.shop, fact) {
+			return fmt.Sprintf("Gracz pyta o: %s. To sprawa o tobie %s, nie zasłyszana plotka: mów o niej tylko tyle, ile mówi twoja karta, albo się wykręć; nie odsyłaj go do nikogo.", fact.Subject, gendered(she, "samym", "samej")), nil, false
 		}
 
 		return r.referral(fact, keeper, false, she), &lead{fact: fact, keeper: keeper}, true

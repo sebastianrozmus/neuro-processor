@@ -445,11 +445,24 @@ func crumb(fact *Fact) string {
 
 	words := strings.Fields(text)
 	if len(words) > crumbWords {
-		words = append(words[:crumbWords], "…")
+		// Cut after a word that carries something: "…i od …" left the
+		// model to finish the sentence from what it knew (run39 review, 28).
+		words = words[:crumbWords]
+		for len(words) > 1 && slices.Contains(crumbTail, strings.ToLower(strings.TrimRight(words[len(words)-1], ",;:"))) {
+			words = words[:len(words)-1]
+		}
+
+		words[len(words)-1] = strings.TrimRight(words[len(words)-1], ",;:")
+		words = append(words, "…")
 	}
 
 	return strings.Join(words, " ")
 }
+
+// crumbTail are the words a cut rumour may not end on: conjunctions,
+// prepositions and pronouns that only open what follows.
+var crumbTail = []string{"i", "a", "oraz", "ale", "lecz", "albo", "lub", "czy", "że", "żeby", "by", "bo", "gdy", "kiedy", "jak", "który", "która", "które", "którzy", "gdzie",
+	"od", "do", "w", "we", "z", "ze", "na", "po", "o", "u", "przy", "przez", "za", "pod", "nad", "przed", "dla", "bez", "ku", "się", "jego", "jej", "ich", "swoją", "swój", "swoje", "nie"}
 
 // whereIs says where a keeper can be found, for a lead.
 func (r *Realm) whereIs(keeper int) string {

@@ -1,6 +1,7 @@
 package game
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -168,5 +169,40 @@ func TestHealerTalksOfHealingAsTheGameHeals(t *testing.T) {
 	hint, ok := realm.wounds(ala, "jestem ranna, opatrzysz mnie?")
 	if !ok || !strings.Contains(hint, "na rozkaz gracza") || !strings.Contains(hint, "odpoczynek tutaj, w osadzie") {
 		t.Errorf("wounds: %q", hint)
+	}
+}
+
+// A rumour cut short ends on a word that says something, not on "i" or
+// "od" for the model to finish (run39 review, 28).
+func TestCrumbEndsOnAWordThatSaysSomething(t *testing.T) {
+	fact := &Fact{Text: "Helena zauważyła, że Ludwik po ostatnim koncercie przygotował małą podróżną torbę i od tamtej pory unika ludzi na deptaku."}
+	words := strings.Fields(fact.Text)
+
+	got := crumb(fact)
+	if !strings.HasSuffix(got, " …") {
+		t.Fatalf("crumb = %q", got)
+	}
+
+	last := strings.Fields(strings.TrimSuffix(got, " …"))
+	if tail := last[len(last)-1]; slices.Contains(crumbTail, tail) || len(last) >= len(words) {
+		t.Errorf("crumb = %q", got)
+	}
+}
+
+// A fact naming the keeper is about them, not a rumour (run39 review, 71).
+func TestAFactAboutTheSpeakerIsTheirOwn(t *testing.T) {
+	realm := testRealm(t)
+	realm.world.Shops[0].Keeper = "Ludwik Kasprzak"
+
+	if !realm.aboutSpeaker(0, &Fact{Subject: "Tajemnica fotografa", Text: "Helena widziała, że Ludwik spakował torbę."}) {
+		t.Error("Ludwik's own secret is a rumour to him")
+	}
+
+	if !realm.aboutSpeaker(0, &Fact{Subject: "Torba Ludwika", Text: "Spakowana."}) {
+		t.Error("an inflected name is missed")
+	}
+
+	if realm.aboutSpeaker(0, &Fact{Subject: "Młyn", Text: "W młynie nocą świeci światło."}) {
+		t.Error("a fact about the mill is about the keeper")
 	}
 }
