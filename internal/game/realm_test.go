@@ -956,8 +956,10 @@ func TestKeepersKnowTheWorld(t *testing.T) {
 		"Twój towar i ceny za sztukę (kapsli): «Kij» 40, «Kaftan» 35,",
 		"Świat: Test.", "Osada, w której mieszkasz: Osada.", "Twoi sąsiedzi w osadzie: Jagna (Chata Zielarki).",
 		"Inna osada: Przystań, kierunek południe, blisko.",
-		"Największe zagrożenie: Szef.", "Siedziba: kierunek północny zachód, daleko.",
-		"Wiesz: Szef.", "Twój rozmówca: Ala, ciężko ranna. Broń: Kij. Pancerz: brak.",
+		"Największe zagrożenie: Szef.", "Siedziba: Las, kierunek północny zachód, daleko.",
+		// The rumour names the lair, with no bearing of its own to clash
+		// with the one from here (run39 review, 21).
+		"Wiesz: Szef. Siedziba: Las.", "Twój rozmówca: Ala, ciężko ranna. Broń: Kij. Pancerz: brak.",
 	} {
 		if !strings.Contains(request.Lore, want) {
 			t.Errorf("lore misses %q:\n%s", want, request.Lore)

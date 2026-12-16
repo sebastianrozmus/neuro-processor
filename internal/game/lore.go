@@ -95,7 +95,7 @@ func (r *Realm) lore(customer *player, wares []Ware) string {
 		}
 	}
 
-	fmt.Fprintf(&lore, "Największe zagrożenie: %s. %s Siedziba: %s.\n", built.Boss.Name, built.Boss.Description, bearing(here, built.Lair))
+	fmt.Fprintf(&lore, "Największe zagrożenie: %s. %s Siedziba: %s, %s.\n", built.Boss.Name, built.Boss.Description, built.PlaceAt(built.Lair).Name, bearing(here, built.Lair))
 
 	for _, fact := range r.knownBy(customer.shop) {
 		fmt.Fprintf(&lore, "Wiesz: %s. %s\n", fact.Subject, r.told(fact))

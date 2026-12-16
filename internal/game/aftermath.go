@@ -102,7 +102,7 @@ func (r *Realm) rise() {
 		r.tell(r.players[name], fmt.Sprintf("Nowe zagrożenie: %s zbiera siły w miejscu, które nazywa się %s. Świat znów czeka na ratunek.", leader.name, r.placeAt(r.world.Lair).Name))
 	}
 
-	r.add(leader.name, fmt.Sprintf("Przywódca stworzeń: %s. Siedziba: %s, %s.", r.world.Monsters[kind].Name, r.placeAt(r.world.Lair).Name, bearing(r.world.Start(), r.world.Lair)), "wydarzenie", r.everyone()...)
+	r.add(leader.name, fmt.Sprintf("Przywódca stworzeń: %s. Siedziba: %s.", r.world.Monsters[kind].Name, r.placeAt(r.world.Lair).Name), "wydarzenie", r.everyone()...)
 }
 
 // heirMonster makes a boss out of a kind of monster.

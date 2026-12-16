@@ -276,7 +276,10 @@ func (r *Realm) seedKnowledge() {
 	}
 
 	all := r.everyone()
-	r.add(built.Boss.Name, built.Boss.Description+" Siedziba: "+bearing(built.Start(), built.Lair)+".", "", all...)
+	// The lair by its name: a bearing from the first settlement, told in
+	// another one, contradicted the bearing the lore gives from there
+	// (run39 review, 21).
+	r.add(built.Boss.Name, built.Boss.Description+" Siedziba: "+built.PlaceAt(built.Lair).Name+".", "", all...)
 
 	for _, place := range built.Places {
 		if place.Danger > 0 {
