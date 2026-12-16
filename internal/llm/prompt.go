@@ -368,8 +368,9 @@ const selfNoteInstructions = `Czytasz kwestię towarzysza, najemnika albo kupca 
 	`Krótka albo przecząca odpowiedź na pytanie gracza też jest faktem, czytanym razem z pytaniem: „a mąż żyje?” – „Nie żyje, dawno” to „Mąż Bogny nie żyje”; ` +
 	`„masz żonę?” – „Żonę? A kto by ze mną wytrzymał” to „Bogna nie ma żony”; „ma pani dzieci?” – „Miałam męża, a dzieci nie” to „Bogna nie ma dzieci”. ` +
 	`Zbycie bez odpowiedzi („nie twoja sprawa”, „zostawmy to”) to nic. ` +
+	`Dawne zajęcia i służba to przeszłość, więc fakt: „Służyłam w straży miejskiej” to „Bogna służyła w straży miejskiej”. ` +
 	`Pomijasz to, co już jest w karcie albo na liście tego, co już o sobie mówił, i wszystko, co mówi o graczu, o świecie, o cenach, towarze, ` +
-	`służbie i walce. Gdy w kwestii nic takiego nie ma, facts to pusta lista.`
+	`o obecnej służbie u gracza, o walce i o bieżącym przebiegu zadania. Gdy w kwestii nic takiego nie ma, facts to pusta lista.`
 
 func selfNotePrompt(request game.SelfNoteRequest) string {
 	var prompt strings.Builder
