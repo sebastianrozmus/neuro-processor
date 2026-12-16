@@ -6,6 +6,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/trace"
 )
 
@@ -85,7 +86,16 @@ func (r NarrateRequest) Brief() string {
 		hint += " " + slots
 	}
 
-	return r.Decision.BriefFor(r.Role) + hint + " " + r.Decision.Limit()
+	return r.decision().BriefFor(r.Role) + hint + " " + r.Decision.Limit()
+}
+
+// decision is the request's decision as the speaker words it: the mood in
+// their gender, as their card tells it.
+func (r NarrateRequest) decision() Decision {
+	decision := r.Decision
+	decision.masculine = r.Merchant.Name != MasterName && !speech.FeminineOf(r.Merchant.Name, r.Merchant.Persona)
+
+	return decision
 }
 
 // guardTurn is the request and a line as the guard checks it. The system

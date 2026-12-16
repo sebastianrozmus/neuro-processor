@@ -528,7 +528,7 @@ func (r *Realm) mateLore(leader *player, kind int, wares []Ware) string {
 		fmt.Fprintf(&lore, "Znasz tylko z opowieści, sam%s nie %s: %s.\n", gendered(she, "", "a"), gendered(she, "walczyłeś", "walczyłaś"), join(tales))
 	}
 
-	fmt.Fprintf(&lore, "Największe zagrożenie: %s. %s Jego siedziba: %s.\n", built.Boss.Name, built.Boss.Description, bearing(here, built.Lair))
+	fmt.Fprintf(&lore, "Największe zagrożenie: %s. %s Siedziba: %s.\n", built.Boss.Name, built.Boss.Description, bearing(here, built.Lair))
 
 	if member := r.mateByKind(leader, kind); member != nil {
 		fmt.Fprintf(&lore, "Masz poziom %d, zdrowie %d/%d. ", member.level, member.hp, member.maxHealth())

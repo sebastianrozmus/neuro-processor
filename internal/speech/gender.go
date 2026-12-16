@@ -90,6 +90,21 @@ func Feminine(name string) bool {
 	return Female("", name, "")
 }
 
+// FeminineOf is Feminine for a character whose card is at hand: their
+// cast gender, otherwise what the name or the description tells ("Siedemdziesięciodwuletni
+// zaklinacz" with no name is a man, "Nastoletnia hakerka" a woman).
+func FeminineOf(name, description string) bool {
+	cast.RLock()
+	female, known := cast.female[strings.TrimSpace(name)]
+	cast.RUnlock()
+
+	if known {
+		return female
+	}
+
+	return Female("", name, description)
+}
+
 // Female reports whether a character is a woman. A gender on the card ("f"
 // or "m", see Gender) decides. Without one, a gendered title or noun in any
 // word of the name tells ("Babcia Kastet", "Wiedźma z Bagien", "Saran

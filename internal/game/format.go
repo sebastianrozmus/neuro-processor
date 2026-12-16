@@ -296,7 +296,7 @@ func (r NarrateRequest) slots() []Slot {
 // unasked (a mercenary's small talk), though the lore may name his fee by
 // its slot.
 func (r NarrateRequest) offered() []Slot {
-	brief := r.Decision.BriefFor(r.Role)
+	brief := r.decision().BriefFor(r.Role)
 	if r.Quiet || strings.Contains(brief, "Nie podawaj żadnych kwot") {
 		return nil
 	}
@@ -556,7 +556,7 @@ func (d Decision) what28() string {
 }
 
 func (d Decision) briefFor28(role string) string {
-	mood := " Nastrój twojej postaci: " + string(d.Mood) + "."
+	mood := " Nastrój twojej postaci: " + d.moodWord() + "."
 
 	if brief, ok := chatBriefs[role]; ok && d.Outcome == OutcomeChat {
 		return brief + mood
@@ -651,7 +651,7 @@ func (d Decision) brief28() string {
 		brief += fmt.Sprintf(" Kwoty dotyczą wszystkich sztuk razem ({%s}); pojedyncza sztuka kosztuje u ciebie {%s}, hurtem jest taniej.", slotPieces, slotPiece)
 	}
 
-	return brief + " Nastrój twojej postaci: " + string(d.Mood) + "."
+	return brief + " Nastrój twojej postaci: " + d.moodWord() + "."
 }
 
 func (d Decision) waresBrief28() string {

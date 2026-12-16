@@ -109,7 +109,7 @@ func (r *Realm) ExchangeBy(name, model string, request NarrateRequest, reply str
 	r.exchangeSerial++
 	entry := Exchange{
 		ID: r.exchangeSerial, Day: r.day, Player: name, Keeper: request.Merchant.Name, Role: request.Role,
-		Said: request.Text, Reply: reply, Brief: request.Decision.BriefFor(request.Role), Hint: request.Hint, Model: model,
+		Said: request.Text, Reply: reply, Brief: request.decision().BriefFor(request.Role), Hint: request.Hint, Model: model,
 	}
 
 	if rejection != nil {

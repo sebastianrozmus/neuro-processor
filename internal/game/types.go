@@ -221,6 +221,22 @@ type Decision struct {
 	// Feeling is what the speaker feels and knows about the player, for a
 	// v28 brief (1–2 sentences); empty says nothing.
 	Feeling string
+	// masculine is the speaker's gender, for the mood the brief names
+	// (NarrateRequest.decision): "obrażony" for a man.
+	masculine bool
+}
+
+// moodWord is the mood as the brief names it, in the speaker's gender: the
+// moods are written as a woman's ("obrażona"), and a man copied them. The
+// v27 briefs stay as the run23 model learnt them.
+func (d Decision) moodWord() string {
+	if d.masculine && d.v28() {
+		if stem, ok := strings.CutSuffix(string(d.Mood), "a"); ok {
+			return stem + "y"
+		}
+	}
+
+	return string(d.Mood)
 }
 
 // Line is one entry of the dialogue history.

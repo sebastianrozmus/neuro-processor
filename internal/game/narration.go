@@ -424,7 +424,7 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 		allowed = nil
 	}
 
-	brief := request.Decision.BriefFor(request.Role) + " " + request.Hint
+	brief := request.decision().BriefFor(request.Role) + " " + request.Hint
 	known = Fold(known)
 
 	// A v28 line is compared with the keeper's past lines as written, slots
@@ -1274,7 +1274,7 @@ func (d Decision) BriefFor(role string) string {
 	}
 
 	if brief, ok := chatBriefs[role]; ok && d.Outcome == OutcomeChat {
-		return brief + " Nastrój twojej postaci: " + string(d.Mood) + "."
+		return brief + " Nastrój twojej postaci: " + d.moodWord() + "."
 	}
 
 	// A mercenary's deal is a hire, not a sale: told to "potwierdź
@@ -1286,18 +1286,18 @@ func (d Decision) BriefFor(role string) string {
 			brief = fmt.Sprintf("Gracz przyjmuje twoją stawkę %s %s za każdy dzień, płatne o świcie; nic z góry. Umowa stoi: potwierdź, że dołączasz do drużyny. Teraz nie bierzesz pieniędzy.", d.what(), d.amount(d.Price))
 		}
 
-		return brief + " Nastrój twojej postaci: " + string(d.Mood) + "."
+		return brief + " Nastrój twojej postaci: " + d.moodWord() + "."
 	}
 
 	if role == RoleMercenary {
 		if brief := d.hireBrief(); brief != "" {
-			return brief + " Nastrój twojej postaci: " + string(d.Mood) + "."
+			return brief + " Nastrój twojej postaci: " + d.moodWord() + "."
 		}
 	}
 
 	// A companion who hears "dobra, ruszamy" goes along: no goodbye.
 	if role == RoleCompanion && d.Outcome == OutcomeFarewell {
-		return "Gracz kończy rozmowę i ruszacie dalej. Odpowiedz jednym krótkim zdaniem jak ktoś, kto idzie z nim w drogę. Nie podawaj żadnych kwot. Nastrój twojej postaci: " + string(d.Mood) + "."
+		return "Gracz kończy rozmowę i ruszacie dalej. Odpowiedz jednym krótkim zdaniem jak ktoś, kto idzie z nim w drogę. Nie podawaj żadnych kwot. Nastrój twojej postaci: " + d.moodWord() + "."
 	}
 
 	return d.Brief()
@@ -1375,7 +1375,7 @@ func (d Decision) Brief() string {
 		brief += fmt.Sprintf(" Kwoty dotyczą wszystkich %d sztuk razem; pojedyncza sztuka kosztuje u ciebie %d, hurtem jest taniej.", d.Quantity, d.Item.Price)
 	}
 
-	return brief + " Nastrój twojej postaci: " + string(d.Mood) + "."
+	return brief + " Nastrój twojej postaci: " + d.moodWord() + "."
 }
 
 // dice are the rolls in a round's log: "(k20: 3 przeciw KP 13)", "(k20: 10)".
