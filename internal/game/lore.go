@@ -1059,7 +1059,9 @@ func purposeKnown(customer *player) bool {
 			return true
 		}
 
-		if line.Player && slices.ContainsFunc(purposeTells, func(tell string) bool { return strings.Contains(folded, " "+tell+" ") || strings.Contains(folded, " "+tell) && len(tell) > 6 }) {
+		if line.Player && slices.ContainsFunc(purposeTells, func(tell string) bool {
+			return strings.Contains(folded, " "+tell+" ") || strings.Contains(folded, " "+tell) && len(tell) > 6
+		}) {
 			return true
 		}
 	}

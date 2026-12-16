@@ -105,6 +105,11 @@ type InterpretRequest struct {
 	History []Line
 	// Currency is the phrase put after an amount, e.g. "kapsli".
 	Currency string
+	// Party marks words to a companion already in the player's party: they
+	// sell nothing, and the rules read the words themselves (Haggle), so
+	// no model is asked: asked, it parsed "Słucham. Co robimy dalej?" as a
+	// shop with no wares (run39 review, 32).
+	Party bool
 }
 
 // NarrateRequest is what a model needs to word the merchant's reply.

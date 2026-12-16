@@ -298,7 +298,7 @@ func (c *Client) Models(ctx context.Context) ([]string, error) {
 // fails, the rules' own reading is used whenever they were sure of it.
 func (c *Client) Interpret(ctx context.Context, request game.InterpretRequest) (game.Intent, error) {
 	reading := game.Read(request)
-	if !reading.Open(len(strings.Fields(request.Text)) >= wordy) {
+	if request.Party || !reading.Open(len(strings.Fields(request.Text)) >= wordy) {
 		return reading.Intent, nil
 	}
 

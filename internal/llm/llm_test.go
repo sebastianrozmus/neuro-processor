@@ -120,6 +120,13 @@ func TestClientInterpretTrustsTheRulesFirst(t *testing.T) {
 	if _, err := client.Interpret(context.Background(), session.InterpretRequest("podobno w zeszłym roku było ich tu ze 12")); err == nil || calls != 2 {
 		t.Errorf("a bare number with the model down should report the failure: %v after %d calls", err, calls)
 	}
+	// Words to a companion in the party are the rules' to read, even a
+	// bare number (run39 review, 32).
+	party := session.InterpretRequest("podobno w zeszłym roku było ich tu ze 12")
+	party.Party = true
+	if _, err := client.Interpret(context.Background(), party); err != nil || calls != 2 {
+		t.Errorf("a companion's talk went to the model: %v after %d calls", err, calls)
+	}
 }
 
 func TestClientNeverSendsMinPrice(t *testing.T) {

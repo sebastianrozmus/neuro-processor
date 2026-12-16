@@ -16,7 +16,7 @@ func TestSlottedLore(t *testing.T) {
 	cases := map[string]string{
 		"Twoja służba kosztuje: «Umowa najmu» 80 kapsli, płatne raz, przy dołączeniu.": "Twoja służba kosztuje: «Umowa najmu» {cena:umowa_najmu}, płatne raz, przy dołączeniu.",
 		"Twoja służba kosztuje: «Umowa najmu» 75 kapsli, płatne raz.":                  "Twoja służba kosztuje: «Umowa najmu» 75 kapsli, płatne raz.",
-		"Masz: «Kij» 12 kapsli.":                                                        "Masz: «Kij» 12 kapsli.",
+		"Masz: «Kij» 12 kapsli.": "Masz: «Kij» 12 kapsli.",
 	}
 
 	for lore, want := range cases {

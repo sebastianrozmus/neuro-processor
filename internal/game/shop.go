@@ -161,8 +161,13 @@ func (r *Realm) HaggleRequest(name, text string) (InterpretRequest, bool) {
 	}
 
 	session.Owned = r.owned(r.players[name])
+	request := session.InterpretRequest(text)
 
-	return session.InterpretRequest(text), true
+	if kind, ok := r.mateOf(r.players[name].shop); ok && r.hired[kind] == name {
+		request.Party = true
+	}
+
+	return request, true
 }
 
 // owned lists what a customer carries unequipped, as things a merchant

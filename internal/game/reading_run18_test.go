@@ -623,3 +623,28 @@ func TestCardWordsNeverAmuse(t *testing.T) {
 		t.Errorf("banter of no sting: %+v", decision)
 	}
 }
+
+// Words to a companion in the party are marked so: no model parses them as
+// a shop (run39 review, 32); a mercenary still for hire is a deal to read.
+func TestPartyTalkIsNotParsed(t *testing.T) {
+	realm := partyRealm(t)
+	hero := enlist(realm, "Ala")
+	ala := realm.players[hero]
+	ala.gold = 500
+	do(realm, hero, "s", "s", "najmij jaromira")
+
+	ala.shop = realm.mateTalk(ala.party[0].kind)
+	ala.talks = map[int]*talk{ala.shop: {session: NewSession(realm.mateMerchant(ala, ala.party[0].kind), 100)}}
+
+	if request, ok := realm.HaggleRequest(hero, "co robimy dalej?"); !ok || !request.Party {
+		t.Errorf("party talk: %+v, %t", request, ok)
+	}
+
+	other := (ala.party[0].kind + 1) % len(realm.world.Companions)
+	ala.shop = realm.mateTalk(other)
+	ala.talks = map[int]*talk{ala.shop: {session: NewSession(realm.mateMerchant(ala, other), 100)}}
+
+	if request, ok := realm.HaggleRequest(hero, "ile chcesz?"); !ok || request.Party {
+		t.Errorf("a mercenary for hire: %+v, %t", request, ok)
+	}
+}
