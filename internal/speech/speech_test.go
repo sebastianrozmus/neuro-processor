@@ -3,6 +3,7 @@ package speech
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 )
@@ -66,6 +67,11 @@ func TestCommandSpeakerPipesTheLine(t *testing.T) {
 // recorder script, speaking the given word when stopped.
 func fakeRecorder(t *testing.T, script string) string {
 	t.Helper()
+
+	// The fake is a shell script, which Windows cannot run.
+	if runtime.GOOS == "windows" {
+		t.Skip("a fake recorder needs a POSIX shell")
+	}
 
 	path := filepath.Join(t.TempDir(), "python3")
 	if err := os.WriteFile(path, []byte("#!/bin/sh\n"+script), 0o755); err != nil {

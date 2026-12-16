@@ -1,6 +1,7 @@
 package world
 
 import (
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -245,7 +246,7 @@ func TestSaveAndLoadSpec(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if want := dir + "/zolta-lodz-7.json"; path != want {
+	if want := filepath.Join(dir, "zolta-lodz-7.json"); path != want {
 		t.Errorf("path = %s, want %s", path, want)
 	}
 
