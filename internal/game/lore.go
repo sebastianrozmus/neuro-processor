@@ -449,6 +449,16 @@ func (r *Realm) uncalled(words []string, keeper int) []string {
 // from. A creature or a person is not: the knight is no Upiorny Rycerz, and
 // Kaliber's past is not Iskra.
 func (r *Realm) ownPast(mate world.CompanionSpec, fact *Fact) bool {
+	past, _ := r.pastOf(mate, fact)
+
+	return past
+}
+
+// pastOf is ownPast, and whether the card names the thing itself (its
+// head word: "krypty" for the Zatopione Krypty) rather than only a name
+// in it: the scholar who reads the glyphs "Tamurów" knows of the Schody
+// Tamurów, but was never said to have been there (run39 review, 51).
+func (r *Realm) pastOf(mate world.CompanionSpec, fact *Fact) (past, named bool) {
 	subject := Fold(fact.Subject)
 	people := []string{Fold(r.world.Boss.Name)}
 
@@ -465,7 +475,7 @@ func (r *Realm) ownPast(mate world.CompanionSpec, fact *Fact) bool {
 	}
 
 	if slices.Contains(people, subject) {
-		return false
+		return false, false
 	}
 
 	// The head of the name, not a word of it: the "Siwy tropiciel" never was
@@ -480,21 +490,21 @@ func (r *Realm) ownPast(mate world.CompanionSpec, fact *Fact) bool {
 	// A proper name the card writes out names the past whatever its place
 	// in the subject: the deserter of "ochrony Zenitu" knows the Wieża
 	// Zenitu, the monk "Białej Pani" her spring.
-	if slices.ContainsFunc(strings.Fields(subject), func(word string) bool {
-		return len(word) > minQueryWord && described(properNames(mate.Description))(word)
-	}) {
-		return true
-	}
-
 	for _, word := range strings.Fields(subject) {
 		if len(word) <= minQueryWord || namingAdjective(word) {
 			continue
 		}
 
-		return described(strings.Fields(Fold(mate.Description)))(word)
+		if described(strings.Fields(Fold(mate.Description)))(word) {
+			return true, true
+		}
+
+		break
 	}
 
-	return false
+	return slices.ContainsFunc(strings.Fields(subject), func(word string) bool {
+		return len(word) > minQueryWord && described(properNames(mate.Description))(word)
+	}), false
 }
 
 // endings are what Polish puts after a stem to inflect a noun or an
@@ -783,10 +793,14 @@ func (r *Realm) hint(customer *player, text string, decision Decision, wares []W
 			// the Krater: their own past is no rumour heard at the inn,
 			// whether they are hired yet or not.
 			spec := r.world.Companions[kind]
-			if r.ownPast(spec, fact) {
+			if past, named := r.pastOf(spec, fact); past && named {
 				r.learn(customer, fact)
 
 				return fmt.Sprintf("Gracz mówi o: %s. To twoja własna przeszłość: %s Inni wiedzą o tym tyle: „%s”. Odpowiedz jak ktoś, kto to przeżył, ale nie zmyślaj szczegółów spoza tego i nie odsyłaj go do nikogo.", fact.Subject, spec.Description, crumb(fact)), nil, true
+			} else if past {
+				r.learn(customer, fact)
+
+				return fmt.Sprintf("Gracz mówi o: %s. Twoja karta mówi o tym, co się z tym wiąże: %s Inni wiedzą o tym tyle: „%s”. Odpowiedz jak ktoś, kto zna tę sprawę, ale nie mów, że tam %s, jeśli karta tego nie mówi; nie zmyślaj szczegółów spoza tego i nie odsyłaj go do nikogo.", fact.Subject, spec.Description, crumb(fact), gendered(she, "byłeś", "byłaś")), nil, true
 			}
 
 			// The places a companion has been to and the creatures they

@@ -451,6 +451,17 @@ func TestNamesAfterTheReplayFromRun18(t *testing.T) {
 			t.Errorf("%q is no past of %q", subject, description)
 		}
 	}
+
+	// Only a name, not the place itself: the scholar of the Tamurów glyphs
+	// was never said to have climbed their stairs (run39 review, 51); the
+	// knight back from the crypts was in them.
+	if past, named := realm.pastOf(world.CompanionSpec{Description: "Chudy uczony, który czyta glify Tamurów."}, &Fact{Subject: "Schody Tamurów"}); !past || named {
+		t.Errorf("Schody Tamurów: past %t, named %t", past, named)
+	}
+
+	if past, named := realm.pastOf(world.CompanionSpec{Description: "Rycerz, który wrócił z krypt."}, &Fact{Subject: "Zatopione Krypty"}); !past || !named {
+		t.Errorf("Zatopione Krypty: past %t, named %t", past, named)
+	}
 }
 
 func TestPluralNamesAfterTheReplayFromRun18(t *testing.T) {
