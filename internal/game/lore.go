@@ -750,8 +750,12 @@ func (r *Realm) hint(customer *player, text string, decision Decision, wares []W
 			}
 
 			return "Gracz mówi o twoim towarze, ale nie wiadomo o którym: " + join(fitting) + ". Zapytaj, o którą z tych rzeczy mu chodzi.", nil, false
-		} else if len(fitting) > 0 {
+		} else if len(fitting) > 0 && slices.ContainsFunc(fitting, func(ware string) bool { return strings.HasSuffix(ware, ")") }) {
 			return "Gracz pyta o twój towar. Pasuje: " + join(fitting) + ". Poleć jedną z tych rzeczy, powiedz, do czego jest, i podaj jej cenę z listy.", nil, false
+		} else if len(fitting) > 0 {
+			// With no description there is nothing to say what it is for:
+			// told to, the model guessed (run39 review, 48).
+			return "Gracz pyta o twój towar. Pasuje: " + join(fitting) + ". Poleć jedną z tych rzeczy i podaj jej cenę z listy; nie wymyślaj, do czego służy.", nil, false
 		}
 	}
 
@@ -1222,7 +1226,11 @@ func pricedWaresAsked(words []string, wares []Ware, price func(Ware) string) []s
 			continue
 		}
 
-		fitting = append(fitting, fmt.Sprintf("«%s» %s (%s)", ware.Name, price(ware), strings.TrimSuffix(ware.Description, ".")))
+		if description := strings.TrimSuffix(strings.TrimSpace(ware.Description), "."); description != "" {
+			fitting = append(fitting, fmt.Sprintf("«%s» %s (%s)", ware.Name, price(ware), description))
+		} else {
+			fitting = append(fitting, fmt.Sprintf("«%s» %s", ware.Name, price(ware)))
+		}
 	}
 
 	return fitting

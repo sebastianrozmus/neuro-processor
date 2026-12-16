@@ -230,3 +230,15 @@ func TestLengthLineFollowsTheBrief(t *testing.T) {
 		t.Errorf("brief = %q", brief)
 	}
 }
+
+// A ware with no description is offered without "powiedz, do czego jest"
+// and without empty brackets (run39 review, 48).
+func TestWareWithoutDescriptionIsNotExplained(t *testing.T) {
+	wares := []Ware{{Name: "Kij Pielgrzyma", Price: 10}}
+	price := func(Ware) string { return "{cena:kij_pielgrzyma}" }
+
+	fitting := pricedWaresAsked([]string{"masz", "kij", "pielgrzyma"}, wares, price)
+	if len(fitting) != 1 || fitting[0] != "«Kij Pielgrzyma» {cena:kij_pielgrzyma}" {
+		t.Errorf("fitting = %q", fitting)
+	}
+}
