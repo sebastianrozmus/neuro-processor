@@ -18,6 +18,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"regexp"
 	"strings"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/game"
@@ -187,13 +188,43 @@ func request(in input) game.NarrateRequest {
 		Text:      in.Text,
 		Decision:  decision,
 		History:   history,
-		Lore:      in.Lore,
+		Lore:      slottedLore(in.Lore, shopWares, forms),
 		Hint:      in.Hint,
 		Role:      in.Role,
 		Slots:     slots,
 		Quiet:     in.Quiet,
 		Forbidden: in.Forbidden,
 	}
+}
+
+// pricedWare is a ware's price written out in v27 lore: "«Umowa najmu» 80
+// kapsli", "«Żołd dzienny» 12 talonów".
+var pricedWare = regexp.MustCompile(`«([^»]+)» (\d+) ([^\s,.;]+(?: [^\s,.;]+)?)`)
+
+// slottedLore puts the slot of a ware's price where v27 lore wrote it in
+// digits: the v28 card of a mercenary said "«Umowa najmu» 80 kapsli" while
+// every reply was to name the fee by its slot (run39 review, 22). Only a
+// ware with a slot, at its own price, in the currency's own words.
+func slottedLore(lore string, wares []game.Ware, forms plural.Forms) string {
+	slots := game.WareSlots(wares, forms)
+
+	return pricedWare.ReplaceAllStringFunc(lore, func(found string) string {
+		match := pricedWare.FindStringSubmatch(found)
+		for index, ware := range wares {
+			if ware.Name != match[1] || fmt.Sprint(ware.Price) != match[2] || !strings.HasPrefix(forms.Count(ware.Price)+" ", match[2]+" "+strings.Fields(match[3])[0]+" ") {
+				continue
+			}
+
+			rest := strings.TrimPrefix(match[0], "«"+match[1]+"» "+forms.Count(ware.Price))
+			if rest == match[0] {
+				continue
+			}
+
+			return "«" + match[1] + "» {" + slots[index].Name + "}" + rest
+		}
+
+		return found
+	})
 }
 
 func convert(in input) output {
