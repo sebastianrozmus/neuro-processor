@@ -1,5 +1,5 @@
 Ala atakuje (k20: 10): Szczur Polny 1 traci 3 zdrowia.
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
 Rzut obronny udany, Szczur Polny 2 traci 3 zdrowia.
 Szczur Polny 3 traci 6 zdrowia.
@@ -8,7 +8,7 @@ Szczur Polny 1 atakuje (trafienie krytyczne!): Ala traci 10 zdrowia.
 Szczur Polny 2 atakuje: Ala traci 4 zdrowia.
 Szczur Polny 3 atakuje: Ala traci 4 zdrowia.
 Ala atakuje (k20: 12): Szczur Polny 1 traci 1 zdrowia.
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
 Rzut obronny udany, Szczur Polny 2 traci 3 zdrowia.
 Rzut obronny udany, Szczur Polny 3 traci 3 zdrowia.
@@ -18,7 +18,7 @@ Szczur Polny 1 atakuje: Wiesza traci 8 zdrowia.
 Szczur Polny 2 atakuje: Wiesza traci 3 zdrowia.
 Szczur Polny 3 atakuje: Ala traci 3 zdrowia.
 Ala atakuje (k20: 19): Szczur Polny 1 traci 1 zdrowia.
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
 Rzut obronny udany, Szczur Polny 2 traci 3 zdrowia.
 Szczur Polny 3 traci 6 zdrowia.

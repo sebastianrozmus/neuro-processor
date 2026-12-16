@@ -1357,7 +1357,7 @@ func TestCompanionsFightAlongside(t *testing.T) {
 		t.Errorf("damage after one round: %d and %d", first, second)
 	}
 
-	if !logged(realm, hero, "Bogna Topór atakuje:") || !logged(realm, hero, "Wiesza rzuca: Podmuch.") {
+	if !logged(realm, hero, "Bogna Topór atakuje:") || !logged(realm, hero, "Wiesza używa: Podmuch.") {
 		t.Errorf("companions silent: %v", realm.View(hero).Log)
 	}
 
@@ -1426,7 +1426,7 @@ func TestHealerMendsTheWounded(t *testing.T) {
 		t.Errorf("the healer did not mend the hero: %d", hp)
 	}
 
-	if !logged(realm, hero, "Brat Jaromir rzuca: Opatrunek. Drużyna odzyskuje do 25 zdrowia.") {
+	if !logged(realm, hero, "Brat Jaromir używa: Opatrunek. Drużyna odzyskuje do 25 zdrowia.") {
 		t.Errorf("no healing in the log: %v", realm.View(hero).Log)
 	}
 }
@@ -1753,7 +1753,7 @@ func TestOrdersForCompanions(t *testing.T) {
 
 	// Outside a fight the healer mends the party at once; the full name
 	// and punctuation of spoken text do no harm.
-	if !realm.Order(hero, "Brat Jaromir, ulecz siebie i załogę.") || me.hp <= 10 || !logged(realm, hero, "Brat Jaromir rzuca: Opatrunek. Rany się zamykają") {
+	if !realm.Order(hero, "Brat Jaromir, ulecz siebie i załogę.") || me.hp <= 10 || !logged(realm, hero, "Brat Jaromir używa: Opatrunek. Rany się zamykają") {
 		t.Fatalf("heal outside: hp %d, log %q", me.hp, lastLog(realm, hero))
 	}
 
@@ -1791,7 +1791,7 @@ func TestOrdersForCompanions(t *testing.T) {
 	realm.Attack(hero, 0)
 
 	view := realm.View(hero)
-	if monk.order != nil || me.hp <= 10 || !logged(realm, hero, "Brat Jaromir rzuca: Opatrunek. Drużyna odzyskuje") || view.Fight.Round != 2 {
+	if monk.order != nil || me.hp <= 10 || !logged(realm, hero, "Brat Jaromir używa: Opatrunek. Drużyna odzyskuje") || view.Fight.Round != 2 {
 		t.Errorf("order in the fight: order %v, hp %d, round %d, log %q", monk.order, me.hp, view.Fight.Round, lastLog(realm, hero))
 	}
 

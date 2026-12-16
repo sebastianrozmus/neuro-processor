@@ -7,7 +7,7 @@ Szczur Polny 1 atakuje: Brat Jaromir traci 5 zdrowia.
 Szczur Polny 1 atakuje: Ala traci 6 zdrowia.
 Szczur Polny 2 atakuje: Brat Jaromir traci 7 zdrowia.
 Ala atakuje: Szczur Polny 1 traci 3 zdrowia.
-Brat Jaromir rzuca: Opatrunek. Drużyna odzyskuje do 25 zdrowia.
+Brat Jaromir używa: Opatrunek. Drużyna odzyskuje do 25 zdrowia.
 Bogna Topór atakuje: Szczur Polny 1 traci 6 zdrowia.
 Szczur Polny 1 pada.
 Szczur Polny 2 atakuje: Bogna Topór traci 7 zdrowia.

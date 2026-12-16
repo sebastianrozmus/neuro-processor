@@ -502,7 +502,7 @@ func (r *Realm) castOutside(caster *player, power world.ItemSpec) {
 	default:
 		caster.mana -= power.Cost()
 		caster.hp = min(caster.maxHP(), caster.hp+power.Power())
-		r.tell(caster, fmt.Sprintf("%s rzuca: %s. Rany się zamykają.", caster.name, power.Name))
+		r.tell(caster, fmt.Sprintf("%s używa: %s. Rany się zamykają.", caster.name, power.Name))
 	}
 }
 

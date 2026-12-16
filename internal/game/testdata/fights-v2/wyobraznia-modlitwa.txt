@@ -3,9 +3,9 @@ Ala atakuje: Okaz traci 3 zdrowia.
 Okaz atakuje: Ala traci 9 zdrowia.
 Ala atakuje: Okaz traci 3 zdrowia.
 Okaz atakuje: Ala traci 11 zdrowia.
-Ala rzuca: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
+Ala używa: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia.
-Ala rzuca: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
+Ala używa: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia.
 Ala atakuje: Okaz traci 4 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia.

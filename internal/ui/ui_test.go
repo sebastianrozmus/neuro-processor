@@ -243,7 +243,7 @@ func TestFightMenu(t *testing.T) {
 		t.Errorf("the spell did not hurt: %d -> %d", before, fight.Monsters[0].HP)
 	}
 
-	if !strings.Contains(strings.Join(game.view.Log, "\n"), "Seba rzuca: Zwój Błędnej Iskry.") {
+	if !strings.Contains(strings.Join(game.view.Log, "\n"), "Seba używa: Zwój Błędnej Iskry.") {
 		t.Errorf("no cast in the log: %v", game.view.Log)
 	}
 

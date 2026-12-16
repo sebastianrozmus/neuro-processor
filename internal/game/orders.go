@@ -222,12 +222,12 @@ func (r *Realm) healOutside(leader *player, who unit, power world.ItemSpec) {
 	}
 
 	if len(mended) == 0 {
-		r.tell(leader, fmt.Sprintf("%s rzuca: %s, ale nikt nie jest ranny.", who.label(), power.Name))
+		r.tell(leader, fmt.Sprintf("%s używa: %s, ale nikt nie jest ranny.", who.label(), power.Name))
 
 		return
 	}
 
-	r.tell(leader, fmt.Sprintf("%s rzuca: %s. Rany się zamykają (do %d zdrowia): %s.", who.label(), power.Name, healed, join(mended)))
+	r.tell(leader, fmt.Sprintf("%s używa: %s. Rany się zamykają (do %d zdrowia): %s.", who.label(), power.Name, healed, join(mended)))
 }
 
 // allies lists every companion of a player, standing or not.

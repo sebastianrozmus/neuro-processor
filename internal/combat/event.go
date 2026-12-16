@@ -133,7 +133,7 @@ func (e Event) Text() string {
 	case EvMiss:
 		return fmt.Sprintf("%s atakuje: %s. Pudło (k20: %d przeciw KP %d).", e.Actor, e.Target, e.Roll, e.Class)
 	case EvCastMiss:
-		return fmt.Sprintf("%s rzuca: %s. Pudło (k20: %d przeciw KP %d).", e.Actor, e.Power, e.Roll, e.Class)
+		return fmt.Sprintf("%s używa: %s. Pudło (k20: %d przeciw KP %d).", e.Actor, e.Power, e.Roll, e.Class)
 	case EvFalls:
 		return e.Target + " pada."
 	case EvMaul:
@@ -165,9 +165,9 @@ func (e Event) Text() string {
 	case EvFled:
 		return e.Actor + " ucieka z walki."
 	case EvBlast:
-		return fmt.Sprintf("%s rzuca: %s.", e.Actor, e.Power)
+		return fmt.Sprintf("%s używa: %s.", e.Actor, e.Power)
 	case EvHealParty:
-		return fmt.Sprintf("%s rzuca: %s. Drużyna odzyskuje do %d zdrowia.", e.Actor, e.Power, e.Amount)
+		return fmt.Sprintf("%s używa: %s. Drużyna odzyskuje do %d zdrowia.", e.Actor, e.Power, e.Amount)
 	case EvDrinkMana:
 		return fmt.Sprintf("%s używa: %s (+%d mocy).", e.Actor, e.Power, e.Amount)
 	case EvDrinkHeal:
@@ -216,7 +216,7 @@ func (e Event) hitPrefix() string {
 
 		return fmt.Sprintf("%s atakuje (k20: %d): ", e.Actor, e.Roll)
 	case HitBolt:
-		return fmt.Sprintf("%s rzuca: %s. ", e.Actor, e.Power)
+		return fmt.Sprintf("%s używa: %s. ", e.Actor, e.Power)
 	}
 
 	if e.Saved {

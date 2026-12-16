@@ -333,6 +333,11 @@ func TestFlippedFindsHitsToldAsMisses(t *testing.T) {
 			"Z popiołu wyłania się Wilk z Pobojowiska, Podkopnik pudłuje w Olę. Wilk gryzie Rotmistrza za 8.", ""},
 		// One who hit and missed may be told either way.
 		{"Ola atakuje: Goblin. Pudło. Ola atakuje: Goblin traci 5 zdrowia.", "Ola najpierw pudłuje, potem tnie za 5.", ""},
+		// A power used hits as one cast did (run39: "używa:", not "rzuca:").
+		{"Tomir używa: Schemat Harpuna. Rak Kanałowy traci 14 zdrowia. Rak Kanałowy atakuje: Tomir. Pudło.",
+			"Tomir i Rak Kanałowy pudłują.", "Tomir"},
+		// A potion drunk is no attack: one who only drank did not attack.
+		{"Ola używa: Napar (+5 zdrowia). Goblin atakuje: Ola. Pudło.", "Ola i Goblin pudłują.", "Ola"},
 	}
 
 	for _, test := range cases {

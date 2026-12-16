@@ -2,7 +2,7 @@ Szczur Polny 1 atakuje: Bogna Topór traci 5 zdrowia.
 Szczur Polny 2 atakuje: Ala traci 5 zdrowia.
 Szczur Polny 3 atakuje: Bogna Topór traci 5 zdrowia.
 Ala atakuje: Szczur Polny 1 traci 4 zdrowia.
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Szczur Polny 1 traci 6 zdrowia.
 Szczur Polny 2 traci 6 zdrowia.
 Szczur Polny 3 traci 6 zdrowia.
@@ -13,7 +13,7 @@ Szczur Polny 2 atakuje: Bogna Topór traci 6 zdrowia.
 Szczur Polny 3 atakuje: Wiesza traci 7 zdrowia.
 Ala atakuje: Szczur Polny 1 traci 4 zdrowia.
 Szczur Polny 1 pada.
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Szczur Polny 2 traci 6 zdrowia.
 Szczur Polny 3 traci 6 zdrowia.
 Bogna Topór atakuje: Szczur Polny 2 traci 6 zdrowia.

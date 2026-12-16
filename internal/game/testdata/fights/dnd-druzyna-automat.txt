@@ -1,5 +1,5 @@
 Szczur Polny 2 atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
 Rzut obronny udany, Szczur Polny 3 traci 3 zdrowia.
 Szczur Polny 3 atakuje: Ala. Pudło (k20: 6 przeciw KP 10).
@@ -7,7 +7,7 @@ Ala atakuje: Szczur Polny 2. Pudło (k20: 9 przeciw KP 12).
 Bogna Topór podchodzi.
 Szczur Polny 1 atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
 Szczur Polny 2 atakuje: Wiesza traci 3 zdrowia.
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Szczur Polny 1 traci 6 zdrowia.
 Rzut obronny udany, Szczur Polny 2 traci 3 zdrowia.
 Szczur Polny 3 traci 6 zdrowia.
@@ -16,7 +16,7 @@ Ala atakuje: Szczur Polny 1. Pudło (k20: 3 przeciw KP 12).
 Bogna Topór podchodzi.
 Szczur Polny 1 atakuje: Wiesza traci 4 zdrowia.
 Szczur Polny 2 atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
-Wiesza rzuca: Podmuch.
+Wiesza używa: Podmuch.
 Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
 Szczur Polny 2 traci 6 zdrowia.
 Rzut obronny udany, Szczur Polny 3 traci 3 zdrowia.

@@ -1,26 +1,26 @@
 Okaz zbliża się.
 Wilk atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje (k20: 14): Wilk traci 4 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia. Rzut obronny udany: jad nie działa.
 Wilk atakuje: Ala traci 11 zdrowia.
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 1 przeciw KP 16).
 Okaz atakuje: Ala traci 7 zdrowia. Rzut obronny udany: jad nie działa.
 Wilk atakuje: Ala traci 9 zdrowia.
-Stara Wiedźma rzuca: Podmuch.
+Stara Wiedźma używa: Podmuch.
 Rzut obronny udany, Okaz traci 8 zdrowia.
 Wilk traci 16 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 9 przeciw KP 16).
 Okaz atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
 Wilk atakuje: Ala traci 7 zdrowia.
 Wilk atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje (k20: 19): Okaz traci 4 zdrowia.
 Okaz atakuje: Ala traci 11 zdrowia. Jad działa!
 Wilk atakuje: Ala traci 5 zdrowia.
 Wilk atakuje: Ala. Pudło (k20: 2 przeciw KP 10).
-Stara Wiedźma rzuca: Podmuch.
+Stara Wiedźma używa: Podmuch.
 Rzut obronny udany, Okaz traci 8 zdrowia.
 Rzut obronny udany, Wilk traci 8 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 4 przeciw KP 16).
@@ -28,20 +28,20 @@ Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
 Wilk atakuje: Ala traci 6 zdrowia.
 Wilk atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 4 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala. Pudło (k20: 4 przeciw KP 10).
 Wilk atakuje: Ala traci 5 zdrowia.
 Wilk atakuje: Ala traci 9 zdrowia.
-Stara Wiedźma rzuca: Podmuch.
+Stara Wiedźma używa: Podmuch.
 Rzut obronny udany, Okaz traci 8 zdrowia.
 Rzut obronny udany, Wilk traci 8 zdrowia.
 Wilk pada.
 Ala atakuje: Okaz. Pudło (k20: 11 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 12 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 12 zdrowia. Rzut obronny udany: jad nie działa.
@@ -49,7 +49,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 12 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 13 zdrowia. Rzut obronny udany: jad nie działa.
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 7 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 11 zdrowia. Jad działa!
@@ -57,7 +57,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 13 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 11 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 9 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 9 zdrowia. Jad działa!
@@ -65,7 +65,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 13 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 13 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 12 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
@@ -77,7 +77,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 11 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia. Rzut obronny udany: jad nie działa.
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje (k20: 15): Okaz traci 3 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
@@ -91,7 +91,7 @@ Okaz atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
 Stara Wiedźma podchodzi.
 Ala atakuje (k20: 18): Okaz traci 4 zdrowia.
 Okaz atakuje (trafienie krytyczne!): Ala traci 22 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 4 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 11 zdrowia. Jad działa!
@@ -103,7 +103,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 9 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 8 zdrowia. Rzut obronny udany: jad nie działa.
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 10 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 9 zdrowia. Jad działa!
@@ -111,7 +111,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje (k20: 20, trafienie krytyczne!): Okaz traci 7 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 14 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje (k20: 19): Okaz traci 1 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 7 zdrowia. Rzut obronny udany: jad nie działa.
@@ -119,7 +119,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 2 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 14 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje (k20: 17): Okaz traci 3 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
@@ -127,7 +127,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 1 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 15 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje (k20: 20, trafienie krytyczne!): Okaz traci 4 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 14 zdrowia. Rzut obronny udany: jad nie działa.
@@ -135,7 +135,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 1 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 6 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 13 zdrowia. Jad działa!
@@ -147,7 +147,7 @@ Stara Wiedźma podchodzi.
 Ala atakuje: Okaz. Pudło (k20: 5 przeciw KP 16).
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 14 zdrowia. Jad działa!
-Stara Wiedźma rzuca: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
 Ala atakuje (k20: 15): Okaz traci 2 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 12 zdrowia. Jad działa!

@@ -170,7 +170,10 @@ func (d Decision) Limit() string {
 var (
 	// struck is an attack in a round's log, dice already dropped: who, how
 	// and what follows the colon ("Ala atakuje: Goblin traci 5 zdrowia.").
-	struck = regexp.MustCompile(`^(.+?) (atakuje|rzuca)(?: \(trafienie krytyczne!\))?: (.+)$`)
+	// A power is used ("używa:"), not cast: it may be a recipe or a manual
+	// ("rzuca: Przepis na Koktajl Mołotowa"); rounds recorded before run39
+	// cast it. A potion drunk ("używa: Napar (+5 zdrowia).") is no blow.
+	struck = regexp.MustCompile(`^(.+?) (atakuje|rzuca|używa)(?: \(trafienie krytyczne!\))?: (.+)$`)
 	// struckDown is the one who loses health in a sentence.
 	struckDown = regexp.MustCompile(`^(?:[^:]*: )?(.+?) traci \d+ zdrowia`)
 	// missed are the words a narration tells a miss with.
@@ -260,7 +263,7 @@ func strikes(scene string) (hit, miss map[string]bool, attackers, names []string
 		}
 
 		match := struck.FindStringSubmatch(sentence)
-		if match == nil {
+		if match == nil || match[2] == "używa" && strings.Contains(match[3], " (+") {
 			continue
 		}
 
