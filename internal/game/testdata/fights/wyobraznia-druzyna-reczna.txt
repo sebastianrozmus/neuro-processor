@@ -19,6 +19,6 @@ Szczur Polny 2 atakuje: Bogna Topór traci 7 zdrowia.
 Ala atakuje: Szczur Polny 2 traci 4 zdrowia.
 Brat Jaromir atakuje: Szczur Polny 2 traci 3 zdrowia.
 Szczur Polny 2 pada.
-Zwycięstwo! Łup na głowę: 33 kapsli, doświadczenie: 20.
+Zwycięstwo! Łup na głowę: 33 kapsle, doświadczenie: 20.
 Na ziemi leży: Amulet Siły.
 == koniec: Ala 39/40, Brat Jaromir 25/32, Bogna Topór 16/30

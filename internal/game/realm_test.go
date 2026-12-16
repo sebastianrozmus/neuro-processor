@@ -2385,7 +2385,7 @@ func TestCompanionsHaggleAtTheInn(t *testing.T) {
 		t.Fatalf("the legend's wage: %+v, gold %d, party %d", decision, ala.gold, len(ala.party))
 	}
 
-	if me := realm.View(hero).Me; len(me.Party) != 1 || me.Party[0].Wage != 62 || !logged(realm, hero, "Umowa: 62 kapsli za każdy dzień") {
+	if me := realm.View(hero).Me; len(me.Party) != 1 || me.Party[0].Wage != 62 || !logged(realm, hero, "Umowa: 62 kapsle za każdy dzień") {
 		t.Errorf("the view of the wage: %+v", me.Party)
 	}
 

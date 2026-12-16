@@ -165,6 +165,12 @@ func (d Decision) forms() plural.Forms {
 // guessed are the currencies whose forms had to be guessed, logged once.
 var guessed sync.Map
 
+// amount is a sum in the world's currency, the noun in its form after the
+// number: "63 muszle", not "63 muszli" (run39 review, 4).
+func (r *Realm) amount(n int) string {
+	return currencyForms(r.world.Currency, r.world.CurrencyForms).Count(n)
+}
+
 // currencyForms are the forms of a currency: as the world lists them, as
 // the table knows them, or, as a last resort, guessed, which is logged.
 func currencyForms(currency string, listed []string) plural.Forms {

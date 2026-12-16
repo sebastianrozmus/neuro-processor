@@ -40,6 +40,13 @@ func TestOf(t *testing.T) {
 		{"koron", 1, "1 koronę"},
 		{"koron", 44, "44 korony"},
 		{"Kredytów", 2, "2 kredyty"},
+		// Currencies of the run39 worlds (review, 4: "63 muszli").
+		{"muszli", 63, "63 muszle"},
+		{"krążków", 1, "1 krążek"},
+		{"racji", 24, "24 racje"},
+		{"halerzy", 2, "2 halerze"},
+		{"kun", 1, "1 kunę"},
+		{"oboli", 8, "8 oboli"},
 		// Unknown nouns: the regular -ów forms, otherwise the noun as given.
 		{"szylingów", 2, "2 szylingi"},
 		{"muszelek", 3, "3 muszelek"},

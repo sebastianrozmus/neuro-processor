@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/sebastianrozmus/neuro-processor/internal/plural"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
 )
 
@@ -204,14 +205,14 @@ func (r *Realm) questWords(job *quest, how int) string {
 
 	switch job.kind {
 	case questHunt:
-		text = fmt.Sprintf("ubij %d sztuk: %s", job.count, job.subject)
+		text = fmt.Sprintf("ubij: %s (%s)", job.subject, plural.Piece.Count(job.count))
 	case questRescue:
 		text = r.rescueText(job)
 	default:
 		text = "dotrzyj do miejsca: " + job.subject + ", i wróć"
 	}
 
-	reward := fmt.Sprintf("%d %s", job.reward, r.world.Currency)
+	reward := r.amount(job.reward)
 	switch how {
 	case rewardSlotted:
 		reward = "{" + rewardSlot(job) + "}"
@@ -352,7 +353,7 @@ func (r *Realm) payQuest(hero *player, job *quest) {
 	job.paid = true
 	hero.gold += job.reward
 	keeper := r.shopSpec(job.keeper).Keeper
-	r.tell(hero, fmt.Sprintf("%s płaci za zlecenie: %d %s.", keeper, job.reward, r.world.Currency))
+	r.tell(hero, fmt.Sprintf("%s płaci za zlecenie: %s.", keeper, r.amount(job.reward)))
 	r.witness(hero, EventQuestDone, KnownSeen, keeper)
 
 	if item, ok := r.item(job.item); ok {

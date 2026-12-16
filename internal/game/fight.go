@@ -577,7 +577,7 @@ func (r *Realm) fall(current *fight, fallen *player) {
 	fallen.pos, fallen.prev = home, home
 	fallen.shop, fallen.talks = -1, nil
 
-	r.tell(fallen, fmt.Sprintf("Budzisz się w osadzie %s. Po drodze przepadło %d %s.", r.placeAt(home).Name, lost, r.world.Currency))
+	r.tell(fallen, fmt.Sprintf("Budzisz się w osadzie %s. Po drodze przepadło: %s.", r.placeAt(home).Name, r.amount(lost)))
 }
 
 // leaveFight takes a player and their companions out of a fight.
@@ -638,7 +638,7 @@ func (r *Realm) victory(current *fight) {
 
 	// Gold is split; experience is not, so fighting together never costs.
 	share := gold / len(current.members)
-	r.tellFight(current, fmt.Sprintf("Zwycięstwo! Łup na głowę: %d %s, doświadczenie: %d.", share, r.world.Currency, xp))
+	r.tellFight(current, fmt.Sprintf("Zwycięstwo! Łup na głowę: %s, doświadczenie: %d.", r.amount(share), xp))
 
 	for _, name := range current.members {
 		// Companions saw the fight; the keepers of a settlement close by

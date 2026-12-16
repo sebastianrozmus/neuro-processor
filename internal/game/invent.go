@@ -57,7 +57,7 @@ func (r *Realm) Invent(name string, item world.ItemSpec, line string) (world.Ite
 	r.extras = append(r.extras, extra{shop: customer.shop, item: item})
 	r.trace(DescribeItem, item.ID, Trace{How: HowInvented + " (" + r.keeperName(customer.shop) + ")", Prompt: line})
 	customer.talks[customer.shop].session.Stock(ware(item))
-	r.tell(customer, fmt.Sprintf("Do świata wpada: %s (%d %s). %s", item.Name, item.Price(), r.world.Currency, Effect(item)))
+	r.tell(customer, fmt.Sprintf("Do świata wpada: %s (%s). %s", item.Name, r.amount(item.Price()), Effect(item)))
 
 	return item, true
 }

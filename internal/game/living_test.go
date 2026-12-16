@@ -114,7 +114,7 @@ func TestQuestsGrowFromFacts(t *testing.T) {
 	realm.quests = append(realm.quests, job)
 
 	do(realm, hero, "idź do zbrojowni")
-	if !logged(realm, hero, "Zlecenie od Kowal: ubij 3 sztuk: Szczur Polny. Nagroda: 45 kapsli") {
+	if !logged(realm, hero, "Zlecenie od Kowal: ubij: Szczur Polny (3 sztuki). Nagroda: 45 kapsli") {
 		t.Fatalf("the job was not offered: %v", realm.View(hero).Log)
 	}
 
@@ -468,5 +468,18 @@ func TestEventsMoveStanding(t *testing.T) {
 	do(realm, hero, "s")
 	if score := realm.standingOf(realm.players[hero], 0); score != 2 {
 		t.Errorf("standing after the event = %d", score)
+	}
+}
+
+// Sums the game tells are in the currency's own form after the number:
+// "63 muszle", not "63 muszli" (run39 review, 4).
+func TestAmountsTakeTheFormOfTheNumber(t *testing.T) {
+	realm := testRealm(t)
+	realm.world.Currency, realm.world.CurrencyForms = "muszli", nil
+
+	for n, want := range map[int]string{1: "1 muszlę", 63: "63 muszle", 65: "65 muszli", 112: "112 muszli"} {
+		if got := realm.amount(n); got != want {
+			t.Errorf("amount(%d) = %q, want %q", n, got, want)
+		}
 	}
 }

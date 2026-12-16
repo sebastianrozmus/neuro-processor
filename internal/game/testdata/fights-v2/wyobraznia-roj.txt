@@ -15,6 +15,6 @@ Okaz atakuje: Bogna Topór traci 4 zdrowia.
 Ala atakuje: Okaz traci 3 zdrowia.
 Bogna Topór atakuje: Okaz traci 6 zdrowia.
 Okaz pada.
-Zwycięstwo! Łup na głowę: 43 kapsli, doświadczenie: 25.
+Zwycięstwo! Łup na głowę: 43 kapsle, doświadczenie: 25.
 Na ziemi leży: Księga Fali.
 == koniec: Ala 22/40, Bogna Topór 13/30

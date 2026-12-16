@@ -154,6 +154,6 @@ Okaz atakuje: Ala traci 12 zdrowia. Jad działa!
 Stara Wiedźma podchodzi.
 Ala atakuje (k20: 16): Okaz traci 3 zdrowia.
 Okaz pada.
-Zwycięstwo! Łup na głowę: 122 kapsli, doświadczenie: 85.
+Zwycięstwo! Łup na głowę: 122 kapsle, doświadczenie: 85.
 Na ziemi leży: Wywar.
 == koniec: Ala 46/46, Stara Wiedźma 84/84

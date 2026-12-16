@@ -194,7 +194,7 @@ func (r *Realm) meeting(hero *player) {
 	case 1:
 		found := 5 + r.rng.Intn(16)
 		hero.gold += found
-		r.tell(hero, fmt.Sprintf("W trawie leży zgubiona sakiewka: %d %s.", found, r.world.Currency))
+		r.tell(hero, fmt.Sprintf("W trawie leży zgubiona sakiewka: %s.", r.amount(found)))
 	default:
 		hurt := min(3+r.rng.Intn(5), hero.hp-1)
 		if hurt > 0 {

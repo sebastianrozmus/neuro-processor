@@ -127,9 +127,9 @@ func (r *Realm) happen(hero *player, event world.EventSpec) {
 	if event.Gold != 0 {
 		hero.gold = max(0, hero.gold+event.Gold)
 		if event.Gold > 0 {
-			r.tell(hero, fmt.Sprintf("Zyskujesz %d %s.", event.Gold, r.world.Currency))
+			r.tell(hero, fmt.Sprintf("Zyskujesz %s.", r.amount(event.Gold)))
 		} else {
-			r.tell(hero, fmt.Sprintf("Tracisz %d %s.", -event.Gold, r.world.Currency))
+			r.tell(hero, fmt.Sprintf("Tracisz %s.", r.amount(-event.Gold)))
 		}
 	}
 

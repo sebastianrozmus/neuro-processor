@@ -191,9 +191,9 @@ func (r *Realm) innLine(town int) string {
 	for _, kind := range waiting {
 		spec := r.world.Companions[kind]
 		if spec.Legend {
-			names = append(names, fmt.Sprintf("%s (legenda, żołd %d %s dziennie)", spec.Name, spec.Wage(), r.world.Currency))
+			names = append(names, fmt.Sprintf("%s (legenda, żołd %s dziennie)", spec.Name, r.amount(spec.Wage())))
 		} else {
-			names = append(names, fmt.Sprintf("%s (%s, %d %s)", spec.Name, roleName(spec.Role), spec.Stats().Price, r.world.Currency))
+			names = append(names, fmt.Sprintf("%s (%s, %s)", spec.Name, roleName(spec.Role), r.amount(spec.Stats().Price)))
 		}
 	}
 
@@ -249,7 +249,7 @@ func (r *Realm) hire(leader *player, what string) {
 	price := max(0, spec.Stats().Price*(10-Modifier(leader.abilities[Charisma]))/10)
 
 	if leader.gold < max(price, spec.Wage()) {
-		r.tell(leader, fmt.Sprintf("%s chce %d %s, a masz %d.", spec.Name, max(price, spec.Wage()), r.world.Currency, leader.gold))
+		r.tell(leader, fmt.Sprintf("%s chce %s, a masz %d.", spec.Name, r.amount(max(price, spec.Wage())), leader.gold))
 
 		return
 	}
@@ -280,7 +280,7 @@ func (r *Realm) payWages(leader *player) {
 
 		if leader.gold >= member.wage {
 			leader.gold -= member.wage
-			r.tell(leader, fmt.Sprintf("%s bierze żołd: %d %s. Zostaje ci %d.", spec.Name, member.wage, r.world.Currency, leader.gold))
+			r.tell(leader, fmt.Sprintf("%s bierze żołd: %s. Zostaje ci %d.", spec.Name, r.amount(member.wage), leader.gold))
 			r.witness(leader, EventWagePaid, KnownSeen, spec.Name)
 
 			continue

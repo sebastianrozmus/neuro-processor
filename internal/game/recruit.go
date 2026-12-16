@@ -333,9 +333,9 @@ func (r *Realm) talkToMate(leader *player, kind int) int {
 	case len(leader.party) >= MaxParty:
 		r.tell(leader, fmt.Sprintf("Przysiadasz się do: %s. %s Drużyna jest pełna: pogadać możesz, ale najpierw kogoś odpraw.", spec.Name, spec.Description))
 	case spec.Legend:
-		r.tell(leader, fmt.Sprintf("Przysiadasz się do: %s. %s Żołd: %d %s dziennie; targuj się albo powiedz «zgoda».", spec.Name, spec.Description, ware.ListPrice, r.world.Currency))
+		r.tell(leader, fmt.Sprintf("Przysiadasz się do: %s. %s Żołd: %s dziennie; targuj się albo powiedz «zgoda».", spec.Name, spec.Description, r.amount(ware.ListPrice)))
 	default:
-		r.tell(leader, fmt.Sprintf("Przysiadasz się do: %s. %s Cena: %d %s; targuj się albo powiedz «zgoda».", spec.Name, spec.Description, ware.ListPrice, r.world.Currency))
+		r.tell(leader, fmt.Sprintf("Przysiadasz się do: %s. %s Cena: %s; targuj się albo powiedz «zgoda».", spec.Name, spec.Description, r.amount(ware.ListPrice)))
 	}
 
 	return index
@@ -354,7 +354,7 @@ func (r *Realm) recruit(leader *player, kind, wage int) {
 		spec.Name, spec.Description, spec.Name, len(leader.party)+1))
 
 	if wage > 0 {
-		r.tell(leader, fmt.Sprintf("Umowa: %d %s za każdy dzień, płatne o świcie. Gdy zabraknie, %s odchodzi.", wage, r.world.Currency, spec.Name))
+		r.tell(leader, fmt.Sprintf("Umowa: %s za każdy dzień, płatne o świcie. Gdy zabraknie, %s odchodzi.", r.amount(wage), spec.Name))
 	}
 
 	r.tellOthers(leader, fmt.Sprintf("%s najmuje towarzysza: %s.", leader.name, spec.Name))
