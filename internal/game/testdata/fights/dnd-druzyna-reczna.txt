@@ -1,7 +1,7 @@
 Szczur Polny 2 atakuje: Ala traci 4 zdrowia.
 Bogna Topór podchodzi.
 Ala atakuje (k20: 10): Szczur Polny 2 traci 4 zdrowia.
-Brat Jaromir używa: Opatrunek. Drużyna odzyskuje do 25 zdrowia.
+Brat Jaromir używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 25 zdrowia.
 Szczur Polny 1 atakuje: Ala. Pudło (k20: 6 przeciw KP 10).
 Szczur Polny 2 atakuje: Ala traci 4 zdrowia.
 Bogna Topór atakuje (k20: 16): Szczur Polny 2 traci 4 zdrowia.
@@ -23,7 +23,7 @@ Szczur Polny 2 atakuje: Bogna Topór traci 8 zdrowia.
 Bogna Topór atakuje (k20: 12): Szczur Polny 2 traci 3 zdrowia.
 Szczur Polny 2 pada.
 Ala atakuje (k20: 19): Szczur Polny 1 traci 1 zdrowia.
-Brat Jaromir używa: Opatrunek. Drużyna odzyskuje do 25 zdrowia.
+Brat Jaromir używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 25 zdrowia.
 Szczur Polny 1 atakuje: Ala traci 3 zdrowia.
 Bogna Topór atakuje: Szczur Polny 1. Pudło (k20: 4 przeciw KP 12).
 Ala atakuje (k20: 13): Szczur Polny 1 traci 4 zdrowia.

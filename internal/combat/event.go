@@ -167,7 +167,9 @@ func (e Event) Text() string {
 	case EvBlast:
 		return fmt.Sprintf("%s używa: %s.", e.Actor, e.Power)
 	case EvHealParty:
-		return fmt.Sprintf("%s używa: %s. Drużyna odzyskuje do %d zdrowia.", e.Actor, e.Power, e.Amount)
+		// Each one up to the amount, never past their most: "Drużyna
+		// odzyskuje do 13 zdrowia" read as healed to 13 (run39 review, 75).
+		return fmt.Sprintf("%s używa: %s. Każdy w drużynie odzyskuje najwyżej %d zdrowia.", e.Actor, e.Power, e.Amount)
 	case EvDrinkMana:
 		return fmt.Sprintf("%s używa: %s (+%d mocy).", e.Actor, e.Power, e.Amount)
 	case EvDrinkHeal:

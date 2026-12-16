@@ -32,7 +32,7 @@ var (
 	// sequel are the sentences of a round that tell what came of the one
 	// before rather than something new: a blow's damage, a fall, a miss,
 	// a note on a hit, a spell's effect.
-	sequel = regexp.MustCompile(`^(Pudło\b|Odpoczynek w osadzie|Kwas przeżera|Trafienie krytyczne|Jad działa!|Jad przestaje|Rzut obronny udany|Drużyna odzyskuje)|` +
+	sequel = regexp.MustCompile(`^(Pudło\b|Odpoczynek w osadzie|Kwas przeżera|Trafienie krytyczne|Jad działa!|Jad przestaje|Rzut obronny udany|Drużyna odzyskuje|Każdy w drużynie odzyskuje)|` +
 		` pada(\.| nieprzytomn| bez sił)|` +
 		// What a status or a combination does to the one just hit (run29).
 		` (jest|są) (mokr|porażon|zatru)| płon(ie|ą)\.$| zamarza(ją)?\.$| zostaj(e|ą) oplątan| traci zamach`)

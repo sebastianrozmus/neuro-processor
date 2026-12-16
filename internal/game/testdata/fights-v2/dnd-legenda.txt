@@ -1,7 +1,7 @@
 Okaz zbliża się.
 Ala atakuje: Okaz. Pudło (k20: 7 przeciw KP 16).
 Wilk atakuje: Ala traci 10 zdrowia.
-Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 40 zdrowia.
 Okaz atakuje: Ala traci 11 zdrowia. Rzut obronny udany: jad nie działa.
 Ala atakuje (k20: 14): Okaz traci 2 zdrowia.
 Wilk atakuje: Ala traci 5 zdrowia.
@@ -11,7 +11,7 @@ Rzut obronny udany, Wilk traci 8 zdrowia.
 Okaz atakuje: Ala traci 7 zdrowia. Jad działa!
 Ala atakuje (k20: 17): Okaz traci 3 zdrowia.
 Wilk atakuje: Ala traci 11 zdrowia.
-Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 40 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Okaz atakuje: Ala traci 16 zdrowia. Rzut obronny udany: jad nie działa.
 Ala atakuje: Okaz. Pudło (k20: 2 przeciw KP 16).

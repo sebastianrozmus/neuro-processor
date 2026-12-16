@@ -485,6 +485,12 @@ func (r *Realm) mateLore(leader *player, kind int, wares []Ware) string {
 	}
 
 	fmt.Fprintf(&lore, "Twoje rzemiosło: %s.\n", craft(spec))
+
+	// A healer in the party told nothing of when they heal "patched up"
+	// the hero in a talk (run39 review, 35).
+	if (spec.Role == world.RoleHealer || spec.Legend) && r.hired[kind] == leader.name {
+		lore.WriteString("Leczysz w walce albo na rozkaz gracza (polecenie «ulecz»); w rozmowie nikogo nie opatrujesz.\n")
+	}
 	fmt.Fprintf(&lore, "Świat: %s. %s\n", built.Name, built.Intro)
 	fmt.Fprintf(&lore, "Siedzisz w karczmie osady: %s. %s\n", built.PlaceAt(here).Name, built.PlaceAt(here).Description)
 	fmt.Fprintln(&lore, strings.TrimSpace(fmt.Sprintf("Dzień %d. %s", r.day, r.sky())))

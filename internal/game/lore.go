@@ -1245,9 +1245,22 @@ func (r *Realm) wounds(customer *player, text string) (string, bool) {
 		state = "jest ciężko " + hurt
 	}
 
-	cure := "Poza walką nie leczysz: poradź odpoczynek w osadzie albo miksturę."
+	// Rest is where the hero is when they sit in a settlement: told "poradź
+	// odpoczynek w osadzie" at its inn, the model sent them elsewhere
+	// (run39 review, 79).
+	rest := "odpoczynek w osadzie"
+	if r.world.At(customer.pos).Town >= 0 {
+		rest = "odpoczynek tutaj, w osadzie,"
+	}
+
+	cure := "Poza walką nie leczysz: poradź " + rest + " albo miksturę."
 	if kind, ok := r.mateOf(customer.shop); ok && r.world.Companions[kind].Role == world.RoleHealer {
-		cure = "Opatrujesz drużynę w walce; teraz możesz tylko obejrzeć rany i poradzić odpoczynek w osadzie albo miksturę."
+		// A healer mends in a fight and on the player's order («ulecz»),
+		// never by talk (run39 review, 35).
+		cure = "Leczysz w walce albo na rozkaz gracza (polecenie «ulecz»), nie w rozmowie: teraz możesz tylko obejrzeć rany i poradzić " + rest + " albo miksturę."
+		if r.hired[kind] != customer.name {
+			cure = "Opatrujesz drużynę, do której należysz; teraz możesz tylko obejrzeć rany i poradzić " + rest + " albo miksturę."
+		}
 	}
 
 	health := fmt.Sprintf("zdrowie %d z %d", customer.hp, customer.maxHP())

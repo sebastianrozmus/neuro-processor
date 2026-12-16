@@ -1,4 +1,4 @@
-Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 40 zdrowia.
 Okaz atakuje: Stara Wiedźma traci 16 zdrowia. Jad działa!
 Wilk atakuje: Stara Wiedźma traci 8 zdrowia.
 Ala atakuje: Okaz traci 3 zdrowia.
@@ -10,12 +10,12 @@ Okaz atakuje: Stara Wiedźma traci 18 zdrowia. Jad działa!
 Wilk atakuje: Stara Wiedźma traci 11 zdrowia.
 Ala atakuje: Okaz traci 3 zdrowia.
 Jad działa: Stara Wiedźma traci 3 zdrowia.
-Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 40 zdrowia.
 Okaz atakuje: Stara Wiedźma traci 16 zdrowia. Jad działa!
 Wilk atakuje: Stara Wiedźma traci 9 zdrowia.
 Ala atakuje: Okaz traci 4 zdrowia.
 Jad działa: Stara Wiedźma traci 3 zdrowia.
-Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 40 zdrowia.
 Okaz atakuje: Stara Wiedźma traci 13 zdrowia. Jad działa!
 Wilk atakuje: Stara Wiedźma traci 11 zdrowia.
 Ala atakuje: Okaz traci 3 zdrowia.
@@ -28,14 +28,14 @@ Wilk atakuje: Stara Wiedźma traci 8 zdrowia.
 Wilk atakuje: Stara Wiedźma traci 9 zdrowia.
 Ala atakuje: Okaz traci 3 zdrowia.
 Jad działa: Stara Wiedźma traci 3 zdrowia.
-Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 40 zdrowia.
 Okaz atakuje: Ala traci 12 zdrowia. Jad działa!
 Wilk atakuje: Ala traci 11 zdrowia.
 Wilk atakuje: Ala traci 11 zdrowia.
 Ala atakuje: Okaz traci 3 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
 Jad działa: Stara Wiedźma traci 3 zdrowia.
-Stara Wiedźma używa: Opatrunek. Drużyna odzyskuje do 40 zdrowia.
+Stara Wiedźma używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 40 zdrowia.
 Okaz atakuje: Ala traci 14 zdrowia. Jad działa!
 Wilk atakuje: Stara Wiedźma traci 12 zdrowia.
 Wilk atakuje: Stara Wiedźma traci 11 zdrowia.

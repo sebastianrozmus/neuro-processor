@@ -3,11 +3,11 @@ Ala atakuje (k20: 12): Okaz traci 2 zdrowia.
 Okaz atakuje: Ala traci 6 zdrowia.
 Ala atakuje (k20: 15): Okaz traci 4 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia.
-Ala używa: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
+Ala używa: Modlitwa. Każdy w drużynie odzyskuje najwyżej 15 zdrowia.
 Okaz atakuje (trafienie krytyczne!): Ala traci 11 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 2 przeciw KP 14).
 Okaz atakuje (trafienie krytyczne!): Ala traci 6 zdrowia.
-Ala używa: Modlitwa. Drużyna odzyskuje do 15 zdrowia.
+Ala używa: Modlitwa. Każdy w drużynie odzyskuje najwyżej 15 zdrowia.
 Okaz atakuje: Ala traci 11 zdrowia.
 Ala atakuje (k20: 16): Okaz traci 4 zdrowia.
 Okaz atakuje: Ala traci 8 zdrowia.

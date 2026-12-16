@@ -137,3 +137,36 @@ func TestWeatherKeepsToTheWorld(t *testing.T) {
 		}
 	}
 }
+
+// A threatened character gives way in words only: told "ustąp", a
+// mercenary joined with no deal (run39 review, 34).
+func TestFearPromisesNoDeal(t *testing.T) {
+	for _, event := range []Event{EventThreat, EventInsult} {
+		if line := stanceLines[event][stanceAfraid]; !strings.Contains(line, "niczego, czego gra nie rozstrzygnęła, nie obiecuj") {
+			t.Errorf("%s: %q", event, line)
+		}
+	}
+}
+
+// A healer in the party knows when they heal, and rest is advised where the
+// hero sits (run39 review, 35, 79).
+func TestHealerTalksOfHealingAsTheGameHeals(t *testing.T) {
+	realm := partyRealm(t)
+	hero := enlist(realm, "Ala")
+	ala := realm.players[hero]
+	ala.gold = 500
+	do(realm, hero, "s", "s", "najmij jaromira")
+
+	kind := ala.party[0].kind
+	ala.shop = realm.mateTalk(kind)
+	ala.hp = 5
+
+	if lore := realm.mateLore(ala, kind, nil); !strings.Contains(lore, "Leczysz w walce albo na rozkaz gracza") {
+		t.Errorf("the healer's lore: %s", lore)
+	}
+
+	hint, ok := realm.wounds(ala, "jestem ranna, opatrzysz mnie?")
+	if !ok || !strings.Contains(hint, "na rozkaz gracza") || !strings.Contains(hint, "odpoczynek tutaj, w osadzie") {
+		t.Errorf("wounds: %q", hint)
+	}
+}

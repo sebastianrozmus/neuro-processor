@@ -536,11 +536,13 @@ var stanceLines = map[Event]map[stance]string{
 	EventInsult: {
 		stanceAmused:   "Lubisz, gdy ktoś ci odpyskuje — odpłać się tym samym, ze śmiechem.",
 		stanceOffended: "Ta obelga uraziła twoją dumę — odpowiedz chłodno i nie ustępuj.",
-		stanceAfraid:   "Boisz się go — nie zadzieraj i raczej ustąp.",
+		stanceAfraid:   "Boisz się go — nie zadzieraj i raczej ustąp, ale niczego, czego gra nie rozstrzygnęła, nie obiecuj.",
 	},
+	// "Ustąp" alone had a threatened mercenary join with no deal (run39
+	// review, 34): the game settles a sale or a hire, not the brief.
 	EventThreat: {
 		stanceOffended: "Groźba cię nie rusza, tylko złości — odpowiedz twardo.",
-		stanceAfraid:   "Groźba cię przestraszyła — ustąp, ale z niechęcią.",
+		stanceAfraid:   "Groźba cię przestraszyła — ustąp w słowach, ale niczego, czego gra nie rozstrzygnęła, nie obiecuj: ani zgody na najem, ani towaru.",
 	},
 	EventApology: {
 		stanceNone: "Przyjmujesz przeprosiny.",

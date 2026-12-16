@@ -1426,7 +1426,7 @@ func TestHealerMendsTheWounded(t *testing.T) {
 		t.Errorf("the healer did not mend the hero: %d", hp)
 	}
 
-	if !logged(realm, hero, "Brat Jaromir używa: Opatrunek. Drużyna odzyskuje do 25 zdrowia.") {
+	if !logged(realm, hero, "Brat Jaromir używa: Opatrunek. Każdy w drużynie odzyskuje najwyżej 25 zdrowia.") {
 		t.Errorf("no healing in the log: %v", realm.View(hero).Log)
 	}
 }
@@ -1791,7 +1791,7 @@ func TestOrdersForCompanions(t *testing.T) {
 	realm.Attack(hero, 0)
 
 	view := realm.View(hero)
-	if monk.order != nil || me.hp <= 10 || !logged(realm, hero, "Brat Jaromir używa: Opatrunek. Drużyna odzyskuje") || view.Fight.Round != 2 {
+	if monk.order != nil || me.hp <= 10 || !logged(realm, hero, "Brat Jaromir używa: Opatrunek. Każdy w drużynie odzyskuje") || view.Fight.Round != 2 {
 		t.Errorf("order in the fight: order %v, hp %d, round %d, log %q", monk.order, me.hp, view.Fight.Round, lastLog(realm, hero))
 	}
 
