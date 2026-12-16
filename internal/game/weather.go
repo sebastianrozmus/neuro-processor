@@ -112,7 +112,60 @@ func (r *Realm) sky() string {
 		return ""
 	}
 
-	return "Pora roku: " + r.season() + ", pogoda: " + string(r.weather) + "."
+	return "Pora roku: " + r.season() + ", pogoda: " + r.weatherWord() + "."
+}
+
+// climateWords are the folded stems an intro tells a world's usual sky by,
+// when its card names none: "od czterdziestu dni leje", "burze pyłowe".
+var climateWords = []struct {
+	weather Weather
+	stems   []string
+}{
+	{WeatherRain, []string{"deszcz", "leje", "ulew", "mzawk", "monsun"}},
+	{WeatherSnow, []string{"snieg", "sniez", "mroz", "zamiec", "zamieci"}},
+	{WeatherHeat, []string{"pustyn", "upal", "skwar", "piask", "piach", "pylow", "pyl ", "marsjan", "wydm"}},
+	{WeatherFog, []string{"mgl"}},
+}
+
+// climate is the sky a world is known for: as its card says, or as its
+// intro tells; empty for a world that says nothing of it.
+func (r *Realm) climate() Weather {
+	if usual := Weather(strings.ToLower(strings.TrimSpace(r.world.Weather))); slices.Contains([]Weather{WeatherClear, WeatherFog, WeatherRain, WeatherHeat, WeatherSnow}, usual) {
+		return usual
+	}
+
+	// Stems open a word: "zaleje" is no rain.
+	intro := " " + Fold(r.world.Intro) + " "
+	for _, climate := range climateWords {
+		for _, stem := range climate.stems {
+			if strings.Contains(intro, " "+stem) {
+				return climate.weather
+			}
+		}
+	}
+
+	return ""
+}
+
+// usually words what the sky of a climate usually does.
+var usually = map[Weather]string{WeatherRain: "pada", WeatherFog: "wisi mgła", WeatherSnow: "sypie śnieg"}
+
+// weatherWord names the day's weather so that it does not contradict the
+// world: the day the dice give clear sky in a city where "it has not
+// stopped raining for years" is a break in the rain, and the snow of
+// winter on Mars a dust storm (run39 review, 27, 43). The rules play the
+// weather rolled; only its name changes.
+func (r *Realm) weatherWord() string {
+	climate := r.climate()
+
+	switch {
+	case r.weather == WeatherSnow && climate == WeatherHeat:
+		return "burza pyłowa"
+	case r.weather == WeatherClear && usually[climate] != "":
+		return "przejaśnienie, choć zwykle " + usually[climate]
+	}
+
+	return string(r.weather)
 }
 
 // slow reports whether the weather makes every step take two hours.
@@ -136,6 +189,10 @@ func (r *Realm) weatherNote() string {
 	case WeatherHeat:
 		return "Upał: moc nie wraca w marszu."
 	case WeatherSnow:
+		if r.climate() == WeatherHeat {
+			return "Burza pyłowa: każdy krok zajmuje dwie godziny, a nocą drogi są puste i groźne."
+		}
+
 		return "Śnieżyca: każdy krok zajmuje dwie godziny, a nocą drogi są puste i groźne."
 	}
 

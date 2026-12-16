@@ -502,7 +502,7 @@ func (r *Realm) newDay(hero *player) {
 	if r.world.Skyless {
 		r.tell(hero, fmt.Sprintf("Zaczyna się dzień %d.", hero.day))
 	} else {
-		r.tell(hero, fmt.Sprintf("Zaczyna się dzień %d (%s). Pogoda: %s.", hero.day, r.season(), r.weather))
+		r.tell(hero, fmt.Sprintf("Zaczyna się dzień %d (%s). Pogoda: %s.", hero.day, r.season(), r.weatherWord()))
 	}
 	r.payWages(hero)
 	r.fire(hero, onDay, "")

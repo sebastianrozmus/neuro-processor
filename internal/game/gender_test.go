@@ -111,3 +111,29 @@ func TestDeedLinesTellThePast(t *testing.T) {
 		t.Errorf("a first offer is called pushy: %q", line)
 	}
 }
+
+// The weather the rules roll is named so as not to contradict the world:
+// clear sky in a city of endless rain is a break in it, snow on Mars a
+// dust storm (run39 review, 27, 43).
+func TestWeatherKeepsToTheWorld(t *testing.T) {
+	cases := []struct {
+		intro, usual string
+		weather      Weather
+		want         string
+	}{
+		{"W megamieście deszcz nie przestaje padać od lat.", "deszcz", WeatherClear, "pogoda: przejaśnienie, choć zwykle pada."},
+		{"Od czterdziestu dni nad Dorzeczem leje bez przerwy.", "", WeatherClear, "pogoda: przejaśnienie, choć zwykle pada."},
+		{"Burze pyłowe odcinają marsjańskie osady od szlaków.", "", WeatherSnow, "pogoda: burza pyłowa."},
+		{"Rzeka zaleje wioskę, jeśli nikt nie naprawi tamy.", "", WeatherClear, "pogoda: pogodnie."},
+		{"Zwykły świat.", "", WeatherRain, "pogoda: deszcz."},
+	}
+
+	for _, test := range cases {
+		realm := testRealm(t)
+		realm.world.Intro, realm.world.Weather, realm.weather = test.intro, test.usual, test.weather
+
+		if got := realm.sky(); !strings.HasSuffix(got, test.want) {
+			t.Errorf("sky(%q) = %q, want …%q", test.intro, got, test.want)
+		}
+	}
+}
