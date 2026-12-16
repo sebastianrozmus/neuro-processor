@@ -206,3 +206,27 @@ func TestAFactAboutTheSpeakerIsTheirOwn(t *testing.T) {
 		t.Error("a fact about the mill is about the keeper")
 	}
 }
+
+// A brief that asks for one sentence is not closed by "od jednego do
+// trzech zdań" (run39 review, 60).
+func TestLengthLineFollowsTheBrief(t *testing.T) {
+	request := NarrateRequest{
+		Merchant: Merchant{Name: "Jagna"},
+		Decision: Decision{Outcome: OutcomeChat, Mood: MoodCalm, Format: FormatV28},
+		Hint:     "Gracz tylko się wita. Odpowiedz jednym krótkim zdaniem: odwzajemnij powitanie po swojemu i zapytaj, czego chce. Nic więcej.",
+	}
+
+	if brief := request.Brief(); !strings.HasSuffix(brief, "Długość odpowiedzi: jedno zdanie.") || strings.Contains(brief, "do trzech") {
+		t.Errorf("brief = %q", brief)
+	}
+
+	request.Hint = "Gracz mówi o swojej stracie. Odpowiedz po swojemu, najwyżej dwoma zdaniami."
+	if brief := request.Brief(); !strings.HasSuffix(brief, "Długość odpowiedzi: od jednego do dwóch zdań.") {
+		t.Errorf("brief = %q", brief)
+	}
+
+	request.Hint = ""
+	if brief := request.Brief(); !strings.HasSuffix(brief, request.Decision.Limit()) {
+		t.Errorf("brief = %q", brief)
+	}
+}

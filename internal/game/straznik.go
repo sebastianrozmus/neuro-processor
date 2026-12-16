@@ -86,7 +86,28 @@ func (r NarrateRequest) Brief() string {
 		hint += " " + slots
 	}
 
-	return r.decision().BriefFor(r.Role) + hint + " " + r.Decision.Limit()
+	brief := r.decision().BriefFor(r.Role) + hint
+
+	return brief + " " + fitLimit(brief, r.Decision)
+}
+
+// fitLimit is the length line of a brief that does not contradict what
+// the brief itself asks: "Odpowiedz jednym krótkim zdaniem" closed by "od
+// jednego do trzech zdań" left the model to pick (run39 review, 60). The
+// v27 limit stays as the run23 model learnt it.
+func fitLimit(brief string, d Decision) string {
+	if !d.v28() || d.Outcome == OutcomeScene {
+		return d.Limit()
+	}
+
+	switch {
+	case strings.Contains(brief, "jednym krótkim zdaniem") || strings.Contains(brief, "jednym zdaniem"):
+		return "Długość odpowiedzi: " + counts[1] + "."
+	case strings.Contains(brief, "najwyżej dwoma zdaniami") || strings.Contains(brief, "najwyżej dwoma krótkimi zdaniami"):
+		return "Długość odpowiedzi: od " + countsOf[1] + " do " + countsOf[2] + " zdań."
+	}
+
+	return d.Limit()
 }
 
 // decision is the request's decision as the speaker words it: the mood in
