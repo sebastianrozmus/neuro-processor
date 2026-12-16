@@ -118,7 +118,7 @@ func (r *Realm) caseLore(customer *player, index int) string {
 	fmt.Fprintf(&lore, "Jesteś teraz w miejscu: %s. Dzień %d, pora: %s.\n", r.placeAt(customer.pos).Name, customer.day, r.hourName(customer))
 
 	if built.Case != nil {
-		fmt.Fprintf(&lore, "Twój rozmówca to %s, %s; %s %s. Sprawa: %s\n", customer.name, gendered(she, "detektyw", "detektywka"), gendered(she, "wynajął go", "wynajęła ją"), built.Case.Client, built.Goal)
+		fmt.Fprintf(&lore, "Twój rozmówca to %s, %s; %s %s. Sprawa: %s\n", called(customer.name), gendered(she, "detektyw", "detektywka"), hiredBy(she, built.Case.Client), built.Case.Client, built.Goal)
 	}
 
 	var others []string
@@ -443,3 +443,10 @@ func (r *Realm) hoursLeft(hero *player) int {
 const InvestigationHelp = "Polecenia: idź na północ / południe / wschód / zachód (albo n, s, e, w) · rozejrzyj się · zbadaj X (rzeczy kryją poszlaki) · podnieś X · użyj X na Y · otwórz X · daj X Y · " +
 	"rozmawiaj z Y (rozmowa prowadzona przez model; Esc kończy) · czekaj (mija godzina, ludzie zmieniają miejsca) · śledź Y (pójdziesz za nim, gdy wyjdzie) · " +
 	"dziennik (zebrane poszlaki) · oskarżam Y (koniec sprawy, gdy masz dowody; trzy pomyłki i zleceniodawca rezygnuje) · plecak · zapisz · pomoc · wyjdź."
+
+// hiredBy words who hired the detective: the verb in the client's gender,
+// the pronoun in the detective's ("wynajęła go sołtyska", not "wynajęła ją"
+// for a detective because she is a woman).
+func hiredBy(detectiveFeminine bool, client string) string {
+	return gendered(speech.Female("", client, ""), "wynajął", "wynajęła") + " " + gendered(detectiveFeminine, "go", "ją")
+}

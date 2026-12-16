@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/sebastianrozmus/neuro-processor/internal/speech"
 	"github.com/sebastianrozmus/neuro-processor/internal/world"
@@ -104,7 +106,7 @@ func (r *Realm) lore(customer *player, wares []Ware) string {
 	}
 
 	fmt.Fprintf(&lore, "Twój rozmówca: %s, %s. Broń: %s. Pancerz: %s.",
-		customer.name, condition(customer), orNothing(customer.weapon), orNothing(customer.armor))
+		called(customer.name), condition(customer), orNothing(customer.weapon), orNothing(customer.armor))
 
 	if town := r.townOf(customer); town >= 0 {
 		score := r.standingOf(customer, town)
@@ -154,6 +156,17 @@ func bearing(from, to world.Point) string {
 	}
 
 	return fmt.Sprintf("kierunek %s, %s", direction, distance)
+}
+
+// called is a player's name as the lore writes it, capitalised: a nick typed
+// "seba" was copied lower-case into replies.
+func called(name string) string {
+	first, size := utf8.DecodeRuneInString(name)
+	if first == utf8.RuneError {
+		return name
+	}
+
+	return string(unicode.ToUpper(first)) + name[size:]
 }
 
 // condition words how the hero looks, in the hero's gender: the model
@@ -1170,12 +1183,14 @@ func (r *Realm) wounds(customer *player, text string) (string, bool) {
 		return "", false
 	}
 
-	state := "jest ranny"
+	// In the hero's gender: "Gracz jest ciężko ranny" was copied to Kasia.
+	hurt := gendered(speech.Feminine(customer.name), "ranny", "ranna")
+	state := "jest " + hurt
 	switch limit := customer.maxHP(); {
 	case customer.hp >= limit:
 		state = "nie ma żadnych ran"
 	case customer.hp*3 < limit:
-		state = "jest ciężko ranny"
+		state = "jest ciężko " + hurt
 	}
 
 	cure := "Poza walką nie leczysz: poradź odpoczynek w osadzie albo miksturę."

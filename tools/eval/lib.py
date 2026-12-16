@@ -127,7 +127,8 @@ def detective_system(c):
         f"Nie prowadzisz sklepu. Jesteś: {c['name']}. {c['persona']}",
         f"Miasteczko: {c['town']}. {c['town_desc']}",
         f"Miejsce i pora dnia: {c['place']}.",
-        f"Twój rozmówca to {c['hero']}, detektyw; wynajął go {c['client']}. Sprawa: {c['case']}.",
+        f"Twój rozmówca to {c['hero']}, {'detektywka' if feminine(c['hero']) else 'detektyw'}; "
+        f"{'wynajęła' if feminine(c['client']) else 'wynajął'} {'ją' if feminine(c['hero']) else 'go'} {c['client']}. Sprawa: {c['case']}.",
         f"Kto gdzie jest: {c['where']}.",
         *[f"Wiesz: {k}. {v}" for k, v in c["facts"]],
         "Nie wiesz nic o: " + ", ".join(f"{t} (wie o tym {w})" for t, w in c["unknown"]) + ".",
@@ -152,9 +153,31 @@ def unknown(c):
     return "Nie wiesz nic o: " + ", ".join(f"{t} (wie o tym {w})" for t, w in c["unknown"]) + ". Jeśli gracz o to pyta, odeślij go do tej osoby."
 
 
+# Men's names ending in -a; any other name ending in -a is a woman's.
+MEN_IN_A = {"kuba", "barnaba", "bonawentura", "kosma", "jarema", "zawisza", "boryna"}
+
+
+def feminine(name, given=None):
+    """A hero's gender: as the scenario says (given), else by the first name ("Nora", "Mira")."""
+    if given is not None:
+        return given
+    first = (name.split() or [""])[0].lower()
+    return first.endswith("a") and first not in MEN_IN_A
+
+
+def in_gender(text, she):
+    """'poobijany', 'ciężko ranny' in a woman's form; 'w dobrym zdrowiu' stays."""
+    if not she:
+        return text
+    return " ".join(w[:-1] + "a" if w.endswith(("any", "ony")) else w for w in text.split())
+
+
 def hero(c):
     h = c["hero"]
-    return f"Twój rozmówca: {h['name']}, {h['health']}. Broń: {h['weapon']}. Pancerz: {h['armor']}. Opinia o nim w osadzie: {h['rep']}; traktuj go odpowiednio."
+    she = feminine(h["name"], h.get("female"))
+    about, treat = ("niej", "ją") if she else ("nim", "go")
+    return (f"Twój rozmówca: {h['name']}, {in_gender(h['health'], she)}. Broń: {h['weapon']}. Pancerz: {h['armor']}. "
+            f"Opinia o {about} w osadzie: {h['rep']}; traktuj {treat} odpowiednio.")
 
 
 def gm_system(f, heroes, enemies):

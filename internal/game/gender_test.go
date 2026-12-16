@@ -32,3 +32,55 @@ func TestMoodFollowsTheSpeakersGender(t *testing.T) {
 		}
 	}
 }
+
+// The client hires, the detective is hired: each word in its own gender
+// (run39 review, 20: "wynajął go" said of Marta).
+func TestHiredByTakesBothGenders(t *testing.T) {
+	cases := []struct {
+		she    bool
+		client string
+		want   string
+	}{
+		{false, "sołtys Kazimierz", "wynajął go"},
+		{true, "sołtys Kazimierz", "wynajął ją"},
+		{true, "Wdowa Halina", "wynajęła ją"},
+		{false, "Wdowa Halina", "wynajęła go"},
+	}
+
+	for _, test := range cases {
+		if got := hiredBy(test.she, test.client); got != test.want {
+			t.Errorf("hiredBy(%t, %q) = %q, want %q", test.she, test.client, got, test.want)
+		}
+	}
+}
+
+// A heroine's wounds are told in her gender (run39 review, 8).
+func TestWoundsInTheHerosGender(t *testing.T) {
+	realm := testRealm(t)
+	hero := realm.players[enlist(realm, "Kasia")]
+	hero.hp = 1
+
+	if hint, ok := realm.wounds(hero, "ale mnie boli ramię"); !ok || !strings.Contains(hint, "jest ciężko ranna") {
+		t.Errorf("wounds = %q, %t", hint, ok)
+	}
+}
+
+// A nick typed lower-case is a name in the lore, and a lower-case
+// heroine's name still tells her gender (run39 review, 69).
+func TestPlayersNameIsCapitalisedInTheLore(t *testing.T) {
+	if got := called("kasia"); got != "Kasia" {
+		t.Errorf("called = %q", got)
+	}
+
+	if got := called("żaneta"); got != "Żaneta" {
+		t.Errorf("called = %q", got)
+	}
+
+	realm := testRealm(t)
+	hero := realm.players[enlist(realm, "kasia")]
+	hero.hp = 1
+
+	if lore := realm.lore(hero, nil); !strings.Contains(lore, "Twój rozmówca: Kasia, ciężko ranna.") {
+		t.Errorf("lore: %s", lore)
+	}
+}
