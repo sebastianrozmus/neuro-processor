@@ -138,7 +138,7 @@ CUES = [
     ("zabawa", re.compile(r"odpłać się tym samym, ze śmiechem|Żart cię bawi|możesz odpowiedzieć żartem")),
     ("strach", re.compile(r"Boisz się go|Groźba cię przestraszyła|nie zadzieraj i raczej ustąp")),
     ("uraza", re.compile(r"uraziła twoją dumę|Odpowiedz urażon[ya]|Groźba cię nie rusza, tylko złości|jeszcze się gniewasz")),
-    ("chlod", re.compile(r"Nie bawią cię takie żarty|Natarczywe targowanie cię drażni|Komplementy budzą twoją nieufność")),
+    ("chlod", re.compile(r"Nie bawią cię takie żarty|Natarczywe targowanie cię drażni|Zbijanie ceny twojego towaru cię drażni|Komplementy budzą twoją nieufność")),
 ]
 LAUGH = re.compile(r"\b(ha(ha)+|he(he)+|cha cha|hi(hi)+|haha\w*|śmieszn\w*|zabawn\w*|rozbawi\w*|rozśmiesz\w*|dobre!|niezł\w+ (żart|dowcip)|"
                    r"żartowni\w*|uśmiech\w*|rechocz\w*|chichocz\w*|ubaw\w*|śmieję|śmiech\w*|kpiarz\w*|pyskat\w*|języczek|zuch)\b", re.I)

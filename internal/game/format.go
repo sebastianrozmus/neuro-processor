@@ -630,6 +630,9 @@ func (d Decision) brief28() string {
 		brief = "Gracz pyta, co masz na sprzedaż. " + d.waresBrief28()
 	case outcome == OutcomeChat && d.Aside:
 		brief = "Gracz nie składa oferty, tylko rozmawia albo o coś pyta. Odpowiedz w swojej roli na to, co powiedział. W tej kwestii niczego nie sprzedajesz."
+	case outcome == OutcomeChat && d.Closed:
+		brief = "Gracz nie składa oferty, tylko rozmawia albo o coś pyta. Odpowiedz ciekawie, w swojej roli, na to, co powiedział. " +
+			"Kram jest zamknięty: o towarze możesz pogadać, ale nic nie sprzedajesz i zapraszasz rano. Nie podawaj żadnych kwot."
 	case outcome == OutcomeChat:
 		brief = "Gracz nie składa oferty, tylko rozmawia albo o coś pyta. Odpowiedz ciekawie, w swojej roli, na to, co powiedział. " +
 			"Jeśli pyta o towar, możesz polecić coś ze swojego towaru i podać jego cenę slotem z listy. W tej kwestii niczego nie sprzedajesz."

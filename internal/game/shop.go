@@ -192,8 +192,10 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 	session.Gold, session.Owned = customer.gold, r.owned(customer)
 
 	// After hours nothing changes hands: a deal proposed at the inn is
-	// only talk.
-	afterHours := customer.inn && (intent.Action == ActionOffer || intent.Action == ActionAccept || intent.Action == ActionSell)
+	// only talk, and so is a question about a price (the lore says the
+	// keeper does not trade after hours; briefed to name the price, the
+	// model did, run39 review, 10).
+	afterHours := customer.inn && (intent.Action == ActionOffer || intent.Action == ActionAccept || intent.Action == ActionSell || intent.Action == ActionAsk)
 	if afterHours {
 		intent.Action = ActionChat
 	}
@@ -248,6 +250,7 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 	}
 
 	decision := session.Apply(intent)
+	decision.Closed = customer.inn
 	town := r.townOf(customer)
 
 	// An insult or a threat leaves the keeper offended whatever their

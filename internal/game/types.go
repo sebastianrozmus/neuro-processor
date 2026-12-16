@@ -221,6 +221,9 @@ type Decision struct {
 	// Feeling is what the speaker feels and knows about the player, for a
 	// v28 brief (1–2 sentences); empty says nothing.
 	Feeling string
+	// Closed marks a keeper met at the inn in the evening: the stall is
+	// shut, nothing is sold and no price is named (v28 brief).
+	Closed bool
 	// masculine is the speaker's gender, for the mood the brief names
 	// (NarrateRequest.decision): "obrażony" for a man.
 	masculine bool

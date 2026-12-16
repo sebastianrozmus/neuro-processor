@@ -84,3 +84,30 @@ func TestPlayersNameIsCapitalisedInTheLore(t *testing.T) {
 		t.Errorf("lore: %s", lore)
 	}
 }
+
+// Deeds from before the talk are told as past, in the speaker's gender: a
+// mercenary left unpaid walked out, and owes nothing now (run39 review, 33).
+func TestDeedLinesTellThePast(t *testing.T) {
+	greedy := temper{greed: 0.9}
+
+	cases := []struct {
+		event    Event
+		feminine bool
+		want     string
+	}{
+		{EventWageUnpaid, true, "Gracz nie zapłacił ci kiedyś żołdu, więc odeszłaś z jego drużyny"},
+		{EventWageUnpaid, false, "więc odszedłeś z jego drużyny"},
+		{EventQuestDone, false, "Gracz wykonał już kiedyś twoje zlecenie — jesteś mu wdzięczny."},
+		{EventGenerous, true, "Gracz kupił już kiedyś u ciebie bez targowania"},
+	}
+
+	for _, test := range cases {
+		if got := deedLine(test.event, KnownSeen, greedy, test.feminine); !strings.Contains(got, test.want) {
+			t.Errorf("deedLine(%s) = %q, want %q", test.event, got, test.want)
+		}
+	}
+
+	if line := stanceLines[EventHaggle][stanceCold]; strings.Contains(line, "Natarczyw") {
+		t.Errorf("a first offer is called pushy: %q", line)
+	}
+}

@@ -119,7 +119,7 @@ func react(in *input) *game.Reaction {
 		return nil
 	}
 
-	reaction := game.React(in.Traits, in.Relation, game.Event(in.Event), in.Deeds, speech.Feminine(in.Name), game.Mood(in.Decision.Mood))
+	reaction := game.React(in.Traits, in.Relation, game.Event(in.Event), in.Deeds, speech.FeminineOf(in.Name, in.Persona), game.Mood(in.Decision.Mood))
 	in.Decision.Feeling, in.Decision.Mood = reaction.Feeling, string(reaction.Mood)
 
 	return &reaction

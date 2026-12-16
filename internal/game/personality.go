@@ -555,7 +555,9 @@ var stanceLines = map[Event]map[stance]string{
 		stanceCold:   "Nie bawią cię takie żarty.",
 	},
 	EventHaggle: {
-		stanceCold: "Natarczywe targowanie cię drażni.",
+		// Said at the first offer too: "natarczywe" made the model scold a
+		// haggling that never happened ("znowu?", run39 review, 23).
+		stanceCold: "Zbijanie ceny twojego towaru cię drażni.",
 	},
 }
 
@@ -588,13 +590,17 @@ func deedLine(event Event, how Knowledge, t temper, feminine bool) string {
 		}
 
 		return line + "."
+	// Deeds from before this talk are told as such: "Gracz nie zapłacił ci
+	// żołdu" to a mercenary not yet hired had the model claim arrears, and
+	// a plain "zapłacił bez targowania" a purchase in this very talk (run39
+	// review, 13, 33, 50).
 	case EventQuestDone:
-		return "Gracz wykonał twoje zlecenie — jesteś mu " + grateful + "."
+		return "Gracz wykonał już kiedyś twoje zlecenie — jesteś mu " + grateful + "."
 	case EventWageUnpaid:
-		return "Gracz nie zapłacił ci żołdu — nie ufasz mu."
+		return "Gracz nie zapłacił ci kiedyś żołdu, więc " + gendered(feminine, "odszedłeś", "odeszłaś") + " z jego drużyny — nie ufasz mu."
 	case EventGenerous:
 		if t.greed >= 0.6 {
-			return "Gracz zapłacił bez targowania — lubisz takich klientów."
+			return "Gracz kupił już kiedyś u ciebie bez targowania — lubisz takich klientów."
 		}
 	case EventSpared:
 		if t.honor >= 0.6 {

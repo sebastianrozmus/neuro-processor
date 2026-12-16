@@ -712,13 +712,18 @@ func (r *Realm) hint(customer *player, text string, decision Decision, wares []W
 	// it does not ask his price, which he gives when asked.
 
 	if (decision.Outcome == OutcomeChat || decision.Outcome == OutcomeUnclear) && !mate {
-		if fitting := pricedWaresAsked(words, wares, r.priceOf); len(fitting) > 0 && decision.Outcome == OutcomeUnclear {
+		if fitting := pricedWaresAsked(words, wares, r.priceOf); len(fitting) > 0 && (decision.Outcome == OutcomeUnclear || customer.inn) {
 			// The brief forbids any sum here, so the wares go without
-			// their prices: "który, bo mam dwa?" and no price list.
+			// their prices: "który, bo mam dwa?" and no price list. At
+			// the inn the stall is shut: no price either.
 			for index, ware := range fitting {
 				if name, _, found := strings.Cut(ware, "» "); found {
 					fitting[index] = name + "»"
 				}
+			}
+
+			if customer.inn {
+				return "Gracz pyta o twój towar. Pasuje: " + join(fitting) + ". Powiedz, do czego jest, ale ceny nie podawaj: kram jest zamknięty, zaproś rano.", nil, false
 			}
 
 			return "Gracz mówi o twoim towarze, ale nie wiadomo o którym: " + join(fitting) + ". Zapytaj, o którą z tych rzeczy mu chodzi.", nil, false

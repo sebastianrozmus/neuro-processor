@@ -316,6 +316,17 @@ func TestKeepersKeepHours(t *testing.T) {
 		t.Errorf("a deal went through after hours: %+v, gold %d, hint %q", decision, ala.gold, request.Hint)
 	}
 
+	// A price asked at the inn is talk too, and the v28 brief names no sum
+	// and invites the player back in the morning (run39 review, 10, 15).
+	format := realm.format
+	realm.SetFormat(FormatV28, nil)
+	decision, request, _ = realm.Haggle(hero, "ile za to?", Intent{Action: ActionAsk, ItemID: shop.Wares[0].ID})
+	if brief := request.Brief(); decision.Outcome != OutcomeChat || !decision.Closed || !strings.Contains(brief, "Kram jest zamknięty") || strings.Contains(brief, "{cena") {
+		t.Errorf("a price named after hours: %+v, brief %q", decision, brief)
+	}
+
+	realm.SetFormat(format, nil)
+
 	// Over the table the keeper picks up what the neighbours know.
 	realm.add("Młyn", "W młynie nocą świeci światło.", "", 1)
 	known := len(realm.knownBy(0))
