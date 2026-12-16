@@ -67,7 +67,7 @@ func TestVictoryLoreListsTheFallen(t *testing.T) {
 
 	current := &fight{pos: pos, beaten: realm.monsters[realm.world.Index(pos)]}
 	realm.monsters[realm.world.Index(pos)] = nil
-	lore := realm.sceneLore(current, nil)
+	lore := realm.sceneLore(current, nil, nil)
 
 	for _, want := range []string{"- Szczur Kablowy 1 (", "- Szczur Kablowy 2 (", "pokonany"} {
 		if !strings.Contains(lore, want) {
@@ -125,4 +125,57 @@ func TestTargetByNumber(t *testing.T) {
 
 func rat(id int) *monster {
 	return &monster{id: id, name: "Szczur Kablowy", hp: 10, maxHP: 10}
+}
+
+// A long round is told in parts, each with the state it left: a rat that
+// falls in the last part still fights in the first, and a hero who falls is
+// "pokonana" in her own gender, not "zdrowie 0/40" (run39 review, 1 and 17).
+func TestRoundPartsAreToldWithTheirOwnState(t *testing.T) {
+	realm := testRealm(t)
+	hero := enlist(realm, "Ala")
+	pos := realm.players[hero].pos
+	first, second := rat(1), rat(2)
+	realm.monsters[realm.world.Index(pos)] = []*monster{first, second}
+	realm.foeName(pos, first)
+
+	current := &fight{pos: pos, members: []string{hero}}
+	ala := realm.players[hero]
+
+	steps := []struct {
+		line        string
+		rat, heroHP int
+	}{
+		{"Szczur Kablowy 2 atakuje: Ala traci 3 zdrowia.", 10, 37},
+		{"Ala atakuje: Szczur Kablowy 2 traci 4 zdrowia.", 6, 37},
+		{"Szczur Kablowy 1 atakuje: Ala. Pudło.", 6, 37},
+		{"Szczur Kablowy 2 atakuje: Ala traci 37 zdrowia.", 6, 0},
+		{"Ala pada bez sił.", 6, 0},
+		{"Szczur Kablowy 1 atakuje: Szczur Kablowy 2 traci 6 zdrowia. Szczur Kablowy 2 pada.", 0, 0},
+	}
+
+	for _, step := range steps {
+		second.hp, ala.hp = step.rat, step.heroHP
+		realm.tellFight(current, step.line)
+	}
+
+	parts := RoundParts(strings.Join(current.events, " "))
+	if len(parts) != 2 {
+		t.Fatalf("parts = %q", parts)
+	}
+
+	sights := partSights(current, parts)
+	early, late := realm.sceneLore(current, nil, sights[0]), realm.sceneLore(current, nil, sights[1])
+
+	if !strings.Contains(early, "Szczur Kablowy 2 (galareta), zdrowie 6/") || strings.Contains(early, "pokonan") || !strings.Contains(early, "- Ala, bohaterka, poziom 1, zdrowie 37/") {
+		t.Errorf("the first part is told with another state:\n%s", early)
+	}
+
+	if !strings.Contains(late, "- Ala, bohaterka, poziom 1, pokonana") || !strings.Contains(late, "Szczur Kablowy 2 (galareta), pokonany") {
+		t.Errorf("the fallen heroine is not told as such:\n%s", late)
+	}
+
+	// A moment staged outside a fight has no sights: the state as it is now.
+	if got := partSights(&fight{events: []string{"Ala oszczędza: Szczur."}}, []string{"Ala oszczędza: Szczur."}); got[0] != nil {
+		t.Errorf("sights of an unwatched moment = %v", got)
+	}
 }

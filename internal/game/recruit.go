@@ -60,7 +60,7 @@ func (r *Realm) mateSpec(kind int) world.ShopSpec {
 	return world.ShopSpec{
 		Name:      "Karczma",
 		Keeper:    spec.Name,
-		Persona:   fmt.Sprintf("%s, %s. %s O swojej służbie i jej cenie mówisz wprost, o walce ze znawstwem, a poza tym tak, jak każe twój charakter.", spec.Name, roleName(spec.Role), spec.Description),
+		Persona:   fmt.Sprintf("%s, %s. %s O swojej służbie i jej cenie mówisz wprost, o walce ze znawstwem, a poza tym tak, jak każe twój charakter.", spec.Name, genderedRole(spec), spec.Description),
 		Greeting:  greeting,
 		Sentences: spec.Sentences,
 	}
@@ -203,7 +203,7 @@ func hireWare(kind int, spec world.CompanionSpec) Item {
 
 	return Item{
 		ID: fmt.Sprintf("%s%d", hirePrefix, kind), Name: HireName,
-		Description: fmt.Sprintf("%s dołącza do drużyny jako %s.", spec.Name, roleName(spec.Role)),
+		Description: fmt.Sprintf("%s dołącza do drużyny jako %s.", spec.Name, genderedRole(spec)),
 		Aliases:     []string{"umow", "najem", "sluzb", "wynaj"},
 		ListPrice:   spec.Stats().Price, MinPrice: max(1, spec.Stats().Price*hireFloorPercent/100),
 	}
@@ -450,7 +450,7 @@ func (r *Realm) mateLore(leader *player, kind int, wares []Ware) string {
 
 	var lore strings.Builder
 
-	fmt.Fprintf(&lore, "Nie prowadzisz sklepu. Jesteś: %s, %s. %s\n", spec.Name, roleName(spec.Role), spec.Description)
+	fmt.Fprintf(&lore, "Nie prowadzisz sklepu. Jesteś: %s, %s. %s\n", spec.Name, genderedRole(spec), spec.Description)
 
 	switch {
 	case len(wares) > 0 && r.slotted():
@@ -471,7 +471,7 @@ func (r *Realm) mateLore(leader *player, kind int, wares []Ware) string {
 		var others []string
 		for _, member := range leader.party {
 			if member.kind != kind {
-				others = append(others, member.spec().Name+", "+roleName(member.spec().Role))
+				others = append(others, member.spec().Name+", "+genderedRole(member.spec()))
 			}
 		}
 

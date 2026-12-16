@@ -3,6 +3,7 @@ package game
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -66,7 +67,7 @@ func (r *Realm) narrateRound(current *fight, members []string) {
 			trace.Default.AddEvent(trace.Event{Kind: "mistrz_runda_pominieta", Text: fmt.Sprintf("round=%d events=%d", current.round, len(current.events))})
 		}
 
-		current.events = nil
+		current.events, current.sights = nil, nil
 
 		return
 	}
@@ -76,18 +77,19 @@ func (r *Realm) narrateRound(current *fight, members []string) {
 	// with blows missed or turned into misses.
 	parts := RoundParts(strings.Join(current.events, " "))
 	requests := make([]NarrateRequest, 0, len(parts))
-	lore, guarded := r.sceneLore(current, members), r.fighters(members)
+	guarded := r.fighters(members)
+	sights := partSights(current, parts)
 
-	for _, part := range parts {
+	for index, part := range parts {
 		requests = append(requests, NarrateRequest{
 			Merchant: Merchant{Name: MasterName, Persona: masterPersona, Currency: r.world.Currency},
-			Lore:     lore,
+			Lore:     r.sceneLore(current, members, sights[index]),
 			Decision: Decision{Outcome: OutcomeScene, Scene: part, Part: len(parts) > 1, Currency: r.world.Currency},
 			Guarded:  guarded,
 		})
 	}
 
-	current.events, current.narrating = nil, true
+	current.events, current.sights, current.narrating = nil, nil, true
 	master, record := r.master, r.record
 
 	go func() {
@@ -165,9 +167,81 @@ func narratePart(master Narrator, request NarrateRequest) (string, error) {
 	return Narrate(ctx, master, request)
 }
 
-// sceneLore words the state of a fight for the game master.
-func (r *Realm) sceneLore(current *fight, members []string) string {
+// sight is the state of a fight right after one line of a round: who of
+// the heroes still fights and everyone's health.
+type sight struct {
+	members []string
+	hp      map[any]int
+}
+
+// sightOf notes the state of a fight as it is now.
+func (r *Realm) sightOf(current *fight) sight {
+	hp := map[any]int{}
+
+	for _, name := range current.members {
+		if hero := r.players[name]; hero != nil {
+			hp[hero] = hero.hp
+
+			for _, member := range hero.party {
+				hp[member] = member.hp
+			}
+		}
+	}
+
+	for _, foe := range slices.Concat(r.monsters[r.world.Index(current.pos)], current.beaten) {
+		hp[foe] = foe.hp
+	}
+
+	return sight{members: slices.Clone(current.members), hp: hp}
+}
+
+// partSights is the state each part of a round left: the sight after the
+// last line the part tells. A part is told with it, so a monster that falls
+// only in a later part still fights in this one. Nil where the lines were
+// not watched (a moment staged outside a fight): the state as it is now.
+func partSights(current *fight, parts []string) []*sight {
+	sights := make([]*sight, len(parts))
+	if len(current.sights) != len(current.events) {
+		return sights
+	}
+
+	line, said, told := -1, 0, 0
+
+	for index, part := range parts {
+		told += len(roundSentences(part))
+
+		for line+1 < len(current.events) && said+len(roundSentences(current.events[line+1])) <= told {
+			line++
+			said += len(roundSentences(current.events[line]))
+		}
+
+		if line >= 0 {
+			sights[index] = &current.sights[line]
+		}
+	}
+
+	return sights
+}
+
+// sceneLore words the state of a fight for the game master: as seen, after
+// the events it is told with, or as it is now when seen is nil. The state
+// follows the events, so a monster with 1 health left that lost 5 had 6.
+func (r *Realm) sceneLore(current *fight, members []string, seen *sight) string {
 	var lore strings.Builder
+
+	health := func(who any, now int) int {
+		if seen != nil {
+			if hp, ok := seen.hp[who]; ok {
+				return hp
+			}
+		}
+
+		return now
+	}
+
+	if seen != nil {
+		members = seen.members
+	}
 
 	place := r.placeAt(current.pos)
 	fmt.Fprintf(&lore, "Świat: %s. Miejsce walki: %s. %s\n", r.world.Name, place.Name, place.Description)
@@ -183,12 +257,14 @@ func (r *Realm) sceneLore(current *fight, members []string) string {
 			continue
 		}
 
-		fmt.Fprintf(&lore, "- %s, poziom %d, zdrowie %d/%d, broń: %s, pancerz: %s\n",
-			hero.name, hero.level, max(hero.hp, 0), hero.maxHP(), orNothing(hero.weapon), orNothing(hero.armor))
+		she := speech.Feminine(hero.name)
+		fmt.Fprintf(&lore, "- %s, %s, poziom %d, %s, broń: %s, pancerz: %s\n",
+			hero.name, gendered(she, "bohater", "bohaterka"), hero.level, fighterState(health(hero, hero.hp), hero.maxHP(), she), orNothing(hero.weapon), orNothing(hero.armor))
 
 		for _, member := range hero.party {
 			spec := member.spec()
-			fmt.Fprintf(&lore, "- %s, %s w drużynie %s, zdrowie %d/%d\n", spec.Name, roleName(spec.Role), hero.name, max(member.hp, 0), member.maxHealth())
+			mate := mateFeminine(spec)
+			fmt.Fprintf(&lore, "- %s, %s w drużynie %s, %s\n", spec.Name, genderedRole(spec), hero.name, fighterState(health(member, member.hp), member.maxHealth(), mate))
 		}
 	}
 
@@ -200,8 +276,8 @@ func (r *Realm) sceneLore(current *fight, members []string) string {
 	}
 
 	for _, foe := range foes {
-		state := fmt.Sprintf("zdrowie %d/%d", max(foe.hp, 0), foe.maxHP)
-		if foe.hp <= 0 {
+		state := fmt.Sprintf("zdrowie %d/%d", max(health(foe, foe.hp), 0), foe.maxHP)
+		if health(foe, foe.hp) <= 0 {
 			state = "pokonany"
 		}
 
@@ -209,6 +285,16 @@ func (r *Realm) sceneLore(current *fight, members []string) string {
 	}
 
 	return lore.String()
+}
+
+// fighterState words the health of a hero or a companion: one with none
+// left has fallen, in their gender.
+func fighterState(hp, most int, she bool) string {
+	if hp <= 0 {
+		return gendered(she, "pokonany", "pokonana")
+	}
+
+	return fmt.Sprintf("zdrowie %d/%d", hp, most)
 }
 
 // describeShape words what kind of creature a monster is.

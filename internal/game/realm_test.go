@@ -3,6 +3,7 @@ package game
 import (
 	"context"
 	"fmt"
+	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
@@ -715,7 +716,7 @@ func TestSaveAndRestore(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if want := dir + "/zatopione-krypty.json"; path != want {
+	if want := filepath.Join(dir, "zatopione-krypty.json"); path != want {
 		t.Errorf("path = %s, want %s", path, want)
 	}
 
@@ -738,7 +739,9 @@ func TestSaveAndRestore(t *testing.T) {
 	}
 
 	before, after := realm.View(ala), restored.View(ala)
+	// The log is not saved, and neither is the count of its lines.
 	before.Log, after.Log = nil, nil
+	before.Told, after.Told = 0, 0
 	before.Others, after.Others = nil, nil
 
 	// Fights are not saved: the resumed one opens anew, with the monsters'
@@ -1208,7 +1211,7 @@ func TestGameMasterNarratesRounds(t *testing.T) {
 		t.Errorf("request = %+v", request.Decision)
 	}
 
-	for _, want := range []string{"Miejsce walki: Las.", "- Ala, poziom 1, zdrowie", "- Szczur Polny 1 (bestia), zdrowie", "- Szczur Polny 2 (bestia), zdrowie", "broń: brak"} {
+	for _, want := range []string{"Miejsce walki: Las.", "- Ala, bohaterka, poziom 1, zdrowie", "- Szczur Polny 1 (bestia), zdrowie", "- Szczur Polny 2 (bestia), zdrowie", "broń: brak"} {
 		if !strings.Contains(request.Lore, want) {
 			t.Errorf("lore misses %q:\n%s", want, request.Lore)
 		}
@@ -2297,7 +2300,7 @@ func TestCompanionsHaggleAtTheInn(t *testing.T) {
 
 	// The model is told who it plays.
 	_, narrate, _ := realm.Haggle(hero, "co umiesz?", Intent{Action: ActionChat})
-	if !strings.Contains(narrate.Lore, "Nie prowadzisz sklepu. Jesteś: Bogna Topór, wojownik") || !strings.Contains(narrate.Role, "najemnikiem") || !strings.Contains(narrate.Lore, "Twoja służba kosztuje") {
+	if !strings.Contains(narrate.Lore, "Nie prowadzisz sklepu. Jesteś: Bogna Topór, wojowniczka") || !strings.Contains(narrate.Role, "najemnikiem") || !strings.Contains(narrate.Lore, "Twoja służba kosztuje") {
 		t.Errorf("lore for a mercenary: %q / %q", narrate.Lore, narrate.Role)
 	}
 
@@ -2415,7 +2418,7 @@ func TestStyleCardReachesTheKeepersAndTheMaster(t *testing.T) {
 		t.Errorf("keeper lore misses the style card:\n%s", request.Lore)
 	}
 
-	if lore := realm.sceneLore(&fight{pos: realm.players[hero].pos}, []string{hero}); !strings.Contains(lore, "Styl opowieści: Kosmiczny western lat 90.") {
+	if lore := realm.sceneLore(&fight{pos: realm.players[hero].pos}, []string{hero}, nil); !strings.Contains(lore, "Styl opowieści: Kosmiczny western lat 90.") {
 		t.Errorf("master lore misses the style card:\n%s", lore)
 	}
 

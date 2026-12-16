@@ -565,3 +565,20 @@ func roleName(role world.Role) string {
 
 	return "wojownik"
 }
+
+// genderedRole is a companion's role in their gender: "uzdrowicielka" tells the
+// game master and the companion themself who Sierżant Okoye is.
+func genderedRole(spec world.CompanionSpec) string {
+	if !mateFeminine(spec) {
+		return roleName(spec.Role)
+	}
+
+	switch spec.Role {
+	case world.RoleHealer:
+		return "uzdrowicielka"
+	case world.RoleMage:
+		return "magini"
+	}
+
+	return "wojowniczka"
+}

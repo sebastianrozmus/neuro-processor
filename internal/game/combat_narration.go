@@ -94,7 +94,7 @@ func (r *Realm) momentNarrator(current *fight, members []string) (combat.CombatN
 			return nil, 0
 		}
 
-		return &masterMoments{master: r.master, lore: r.sceneLore(current, members), guarded: r.fighters(members), currency: r.world.Currency}, momentTimeoutLLM
+		return &masterMoments{master: r.master, lore: r.sceneLore(current, members, nil), guarded: r.fighters(members), currency: r.world.Currency}, momentTimeoutLLM
 	case NarrationSmall:
 		return combat.Small{}, momentTimeoutSmall
 	}
@@ -107,7 +107,7 @@ func (r *Realm) momentNarrator(current *fight, members []string) (combat.CombatN
 // players already read the template, so a failure costs nothing.
 func (r *Realm) narrateMoment(current *fight, members []string) {
 	moments := current.moments
-	current.moments, current.events = nil, nil
+	current.moments, current.events, current.sights = nil, nil, nil
 
 	events := make([]combat.Event, len(moments))
 	for index, kept := range moments {

@@ -40,8 +40,12 @@ type fight struct {
 	// queue is the order of this round's turns; turn points at the current.
 	queue []actor
 	turn  int
-	// events are the rules' lines of the current round, for the master.
+	// events are the rules' lines of the current round, for the master;
+	// sights the state of the fight right after each of them, so that a
+	// part of a long round is told with the state it left, not the one
+	// the whole round did (a rat "pokonany" while it still bit).
 	events    []string
+	sights    []sight
 	narrating bool
 	// beaten are the monsters of a won fight, cleared from the tile before
 	// the last round is told: the master still sees them, as fallen.
@@ -588,7 +592,7 @@ func (r *Realm) leaveFight(current *fight, leaving *player) {
 // disband ends a fight nobody is left in; the monsters recover.
 func (r *Realm) disband(current *fight) {
 	current.stopTimer()
-	current.events = nil
+	current.events, current.sights = nil, nil
 	delete(r.fights, current.pos)
 
 	for _, foe := range r.monsters[r.world.Index(current.pos)] {
@@ -765,6 +769,7 @@ func (r *Realm) tellFight(current *fight, text string) {
 // fighters another wording of it (a template), without the numbers of twins.
 func (r *Realm) tellFightShown(current *fight, text, shown string) {
 	current.events = append(current.events, text)
+	current.sights = append(current.sights, r.sightOf(current))
 	if r.fightTap != nil {
 		r.fightTap(text)
 	}
