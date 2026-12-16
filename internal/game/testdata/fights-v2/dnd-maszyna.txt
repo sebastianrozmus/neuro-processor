@@ -3,7 +3,7 @@ Okaz atakuje: Ala traci 4 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 10 przeciw KP 16).
 Okaz atakuje: Ala traci 5 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 6 przeciw KP 16).
-Okaz atakuje: Ala traci 11 zdrowia. Trafienie krytyczne!
+Okaz atakuje (trafienie krytyczne!): Ala traci 11 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 12 przeciw KP 16).
 Okaz atakuje: Ala traci 10 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 10 przeciw KP 16).

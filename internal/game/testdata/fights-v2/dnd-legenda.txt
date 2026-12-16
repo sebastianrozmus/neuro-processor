@@ -20,6 +20,6 @@ Stara Wiedźma rzuca: Podmuch.
 Rzut obronny udany, Okaz traci 8 zdrowia.
 Rzut obronny udany, Wilk traci 8 zdrowia.
 Jad działa: Ala traci 3 zdrowia.
-Okaz atakuje: Ala traci 23 zdrowia. Trafienie krytyczne!
+Okaz atakuje (trafienie krytyczne!): Ala traci 23 zdrowia.
 Ala pada bez sił.
 == koniec: Ala 20/40, Stara Wiedźma 80/80

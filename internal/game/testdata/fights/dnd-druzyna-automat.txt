@@ -25,7 +25,7 @@ Szczur Polny 3 atakuje: Ala. Pudło (k20: 1 przeciw KP 10).
 Ala atakuje: Szczur Polny 1. Pudło (k20: 4 przeciw KP 12).
 Bogna Topór podchodzi.
 Szczur Polny 1 atakuje: Wiesza traci 4 zdrowia.
-Szczur Polny 1 atakuje: Wiesza traci 14 zdrowia. Trafienie krytyczne!
+Szczur Polny 1 atakuje (trafienie krytyczne!): Wiesza traci 14 zdrowia.
 Wiesza pada nieprzytomna. Odpoczynek w osadzie postawi ją na nogi.
 Szczur Polny 2 atakuje: Ala. Pudło (k20: 3 przeciw KP 10).
 Szczur Polny 3 atakuje: Ala traci 3 zdrowia.

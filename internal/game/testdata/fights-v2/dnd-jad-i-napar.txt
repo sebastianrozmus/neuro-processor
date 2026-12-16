@@ -18,7 +18,7 @@ Okaz atakuje: Ala traci 9 zdrowia. Rzut obronny udany: jad nie działa.
 Ala atakuje (k20: 17): Okaz traci 2 zdrowia.
 Okaz atakuje: Ala. Pudło (k20: 5 przeciw KP 10).
 Ala atakuje (k20: 19): Okaz traci 1 zdrowia.
-Okaz atakuje: Ala traci 9 zdrowia. Trafienie krytyczne! Jad działa!
+Okaz atakuje (trafienie krytyczne!): Ala traci 9 zdrowia. Jad działa!
 Jad działa: Ala traci 3 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 8 przeciw KP 14).
 Okaz atakuje: Ala traci 8 zdrowia.

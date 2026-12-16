@@ -1,7 +1,7 @@
 Szczur Polny 2 atakuje: Ala traci 3 zdrowia.
 Ala atakuje (k20: 10): Szczur Polny 2 traci 3 zdrowia.
 Szczur Polny 1 atakuje: Ala traci 6 zdrowia.
-Szczur Polny 2 atakuje: Ala traci 10 zdrowia. Trafienie krytyczne!
+Szczur Polny 2 atakuje (trafienie krytyczne!): Ala traci 10 zdrowia.
 Ala atakuje (k20: 12): Szczur Polny 1 traci 2 zdrowia.
 Szczur Polny 1 atakuje: Ala traci 8 zdrowia.
 Szczur Polny 2 atakuje: Ala traci 3 zdrowia.

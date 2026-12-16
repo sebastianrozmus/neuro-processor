@@ -4,7 +4,7 @@ Ala atakuje: Szef. Pudło (k20: 8 przeciw KP 18).
 Szef atakuje: Ala traci 16 zdrowia.
 Bogna Topór podchodzi.
 Ala atakuje (k20: 18): Szef traci 2 zdrowia.
-Szef atakuje: Ala traci 13 zdrowia. Trafienie krytyczne!
+Szef atakuje (trafienie krytyczne!): Ala traci 13 zdrowia.
 Bogna Topór podchodzi.
 Ala atakuje: Szef. Pudło (k20: 4 przeciw KP 18).
 Szef atakuje: Ala traci 19 zdrowia.

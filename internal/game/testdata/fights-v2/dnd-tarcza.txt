@@ -1,7 +1,7 @@
 Ala atakuje (k20: 13): Okaz traci 3 zdrowia.
 Okaz atakuje: Ala traci 10 zdrowia.
 Ala atakuje (k20: 17): Okaz traci 1 zdrowia (tarcza).
-Okaz atakuje: Ala traci 11 zdrowia. Trafienie krytyczne!
+Okaz atakuje (trafienie krytyczne!): Ala traci 11 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 12 przeciw KP 15).
 Okaz atakuje: Ala traci 10 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 10 przeciw KP 15).

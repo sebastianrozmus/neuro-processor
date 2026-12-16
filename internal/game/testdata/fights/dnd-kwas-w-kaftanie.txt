@@ -8,7 +8,7 @@ Okaz atakuje: Ala traci 7 zdrowia. Kwas przeżera zbroję.
 Ala atakuje: Okaz. Pudło (k20: 5 przeciw KP 10).
 Okaz atakuje: Ala traci 6 zdrowia. Kwas przeżera zbroję.
 Ala atakuje: Okaz. Pudło (k20: 2 przeciw KP 10).
-Okaz atakuje: Ala traci 9 zdrowia. Kwas przeżera zbroję. Trafienie krytyczne!
+Okaz atakuje (trafienie krytyczne!): Ala traci 9 zdrowia. Kwas przeżera zbroję.
 Ala atakuje (k20: 9): Okaz traci 3 zdrowia.
 Okaz atakuje: Ala traci 8 zdrowia. Kwas przeżera zbroję.
 Ala pada bez sił.

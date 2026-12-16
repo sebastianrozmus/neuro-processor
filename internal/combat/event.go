@@ -137,6 +137,12 @@ func (e Event) Text() string {
 	case EvFalls:
 		return e.Target + " pada."
 	case EvMaul:
+		// A critical blow is the attacker's, as a hero's is: "Trafienie
+		// krytyczne!" after the damage was read as nobody's.
+		if e.Crit {
+			return fmt.Sprintf("%s atakuje (trafienie krytyczne!): %s traci %d zdrowia.%s", e.Actor, e.Target, e.Amount, e.Note)
+		}
+
 		return fmt.Sprintf("%s atakuje: %s traci %d zdrowia.%s", e.Actor, e.Target, e.Amount, e.Note)
 	case EvKnockedOut:
 		if e.Female {

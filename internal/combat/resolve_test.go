@@ -393,3 +393,13 @@ func TestFightSeedsDiffer(t *testing.T) {
 		t.Errorf("%d distinct seeds of 102", len(seeds))
 	}
 }
+
+// A monster's critical blow is its own, as a hero's is: a bare "Trafienie
+// krytyczne!" after the damage was read as nobody's (run39 review, 65).
+func TestCriticalMaulNamesTheAttacker(t *testing.T) {
+	event := Event{Kind: EvMaul, Actor: "Okaz", Target: "Ala", Amount: 11, Note: " Jad działa!", Crit: true}
+
+	if got, want := event.Text(), "Okaz atakuje (trafienie krytyczne!): Ala traci 11 zdrowia. Jad działa!"; got != want {
+		t.Errorf("text = %q, want %q", got, want)
+	}
+}

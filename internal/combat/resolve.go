@@ -933,7 +933,7 @@ func (r *resolver) unleash(foe *Unit) {
 // saving throw.
 func (r *resolver) maul(foe, struck *Unit, share int, heavy bool) {
 	s := r.s
-	damage, note := 0, ""
+	damage, note, critical := 0, "", false
 
 	if r.dodges(struck, foe) {
 		return
@@ -963,7 +963,7 @@ func (r *resolver) maul(foe, struck *Unit, share int, heavy bool) {
 		count, sides, plus := MonsterDice(foe)
 		if crit {
 			count *= 2
-			note += " Trafienie krytyczne!"
+			critical = true
 		}
 
 		for range count {
@@ -1010,7 +1010,7 @@ func (r *resolver) maul(foe, struck *Unit, share int, heavy bool) {
 		}
 	}
 
-	r.emit(Event{Kind: EvMaul, Actor: foe.Ref.Name, Target: struck.Ref.Name, ActorID: foe.ID, TargetID: struck.ID, Amount: damage, Note: extra + note, Element: element, Combo: combo})
+	r.emit(Event{Kind: EvMaul, Actor: foe.Ref.Name, Target: struck.Ref.Name, ActorID: foe.ID, TargetID: struck.ID, Amount: damage, Note: extra + note, Element: element, Combo: combo, Crit: critical})
 
 	if struck.HP <= 0 {
 		r.down(struck)

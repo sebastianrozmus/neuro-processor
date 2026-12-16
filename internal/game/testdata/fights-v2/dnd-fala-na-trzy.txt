@@ -3,7 +3,7 @@ Ala rzuca: Księga Fali.
 Rzut obronny udany, Szczur Polny 1 traci 3 zdrowia.
 Rzut obronny udany, Szczur Polny 3 traci 3 zdrowia.
 Szczur Polny 1 atakuje: Ala traci 6 zdrowia.
-Szczur Polny 3 atakuje: Ala traci 10 zdrowia. Trafienie krytyczne!
+Szczur Polny 3 atakuje (trafienie krytyczne!): Ala traci 10 zdrowia.
 Szczur Polny 2 atakuje: Ala traci 4 zdrowia.
 Ala rzuca: Księga Fali.
 Szczur Polny 1 traci 6 zdrowia.

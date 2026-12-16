@@ -264,7 +264,7 @@ func (r *Realm) sceneLore(current *fight, members []string, seen *sight) string 
 		for _, member := range hero.party {
 			spec := member.spec()
 			mate := mateFeminine(spec)
-			fmt.Fprintf(&lore, "- %s, %s w drużynie %s, %s\n", spec.Name, genderedRole(spec), hero.name, fighterState(health(member, member.hp), member.maxHealth(), mate))
+			fmt.Fprintf(&lore, "- %s, %s (drużyna: %s), %s\n", spec.Name, genderedRole(spec), hero.name, fighterState(health(member, member.hp), member.maxHealth(), mate))
 		}
 	}
 

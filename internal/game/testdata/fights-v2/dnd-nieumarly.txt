@@ -4,7 +4,7 @@ Okaz zrasta się: odzyskuje 3 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 10 przeciw KP 14).
 Okaz atakuje: Ala traci 5 zdrowia.
 Ala atakuje: Okaz. Pudło (k20: 6 przeciw KP 14).
-Okaz atakuje: Ala traci 11 zdrowia. Trafienie krytyczne!
+Okaz atakuje (trafienie krytyczne!): Ala traci 11 zdrowia.
 Ala atakuje (k20: 12): Okaz traci 2 zdrowia.
 Okaz atakuje: Ala traci 9 zdrowia.
 Okaz zrasta się: odzyskuje 2 zdrowia.
