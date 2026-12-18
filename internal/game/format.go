@@ -288,7 +288,7 @@ func (r NarrateRequest) slots() []Slot {
 // offered are the slots the brief lists: none for a line that is to name
 // no amount at all, and none of money for one that is to name no price
 // unasked (a mercenary's small talk), though the lore may name his fee by
-// its slot.
+// its slot. Asked about the fee, the mercenary is offered its slot.
 func (r NarrateRequest) offered() []Slot {
 	brief := r.Decision.BriefFor(r.Role)
 	if r.Quiet || strings.Contains(brief, "Nie podawaj żadnych kwot") {
@@ -296,7 +296,7 @@ func (r NarrateRequest) offered() []Slot {
 	}
 
 	slots := r.slots()
-	if unasked(brief+" "+r.Hint, false) {
+	if unasked(brief+" "+r.Hint, false, r.Text) {
 		slots = slices.DeleteFunc(slots, func(slot Slot) bool { return slot.Money })
 	}
 

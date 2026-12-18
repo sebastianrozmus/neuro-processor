@@ -119,7 +119,7 @@ func TestGuardReport(t *testing.T) {
 			// to name none.
 			report["asks_any"] = strings.Contains(gra, "nie pytaj") && strings.Contains(reply, "?")
 			report["asks"] = strings.Contains(gra, "nie pytaj") && asks(reply, said)
-			report["unasked"] = unasked(gra, false) && priceIn(reply, currency)
+			report["unasked"] = unasked(gra, false, said) && priceIn(reply, currency)
 			report["currency"] = currency
 			report["denies"] = contradicts(reply, bio, speaker)
 			report["denies_self"] = contradicts(reply, earlier, speaker)

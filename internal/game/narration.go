@@ -293,11 +293,26 @@ var soft = []string{reasonNames, reasonStrangers, reasonUnasked, reasonAsks, rea
 // price and no sum: a mercenary or a witness in small talk, a companion
 // in the party, a deal too unclear to price. A shopkeeper's small talk is
 // none of them: the brief lets them recommend a ware with its price.
-var unaskedPhrases = []string{"Nie podawaj żadnych kwot", "O cenie służby mów tylko, gdy o nią pyta", "nie proponujesz najmu ani zapłaty", "niczym nie handlujesz"}
+var unaskedPhrases = []string{"Nie podawaj żadnych kwot", askedPhrase, "nie proponujesz najmu ani zapłaty", "niczym nie handlujesz"}
 
-// unasked reports a brief after which a price is one nobody asked for.
-func unasked(brief string, quiet bool) bool {
-	return quiet || slices.ContainsFunc(unaskedPhrases, func(phrase string) bool { return strings.Contains(brief, phrase) })
+// askedPhrase is the one of unaskedPhrases that holds only until the
+// player asks: a mercenary asked his fee in small talk answers with it.
+const askedPhrase = "O cenie służby mów tylko, gdy o nią pyta"
+
+// unasked reports a brief after which a price is one nobody asked for. said
+// is what the player said: a brief that lets the speaker name his fee when
+// asked ("O cenie służby mów tylko, gdy o nią pyta") holds no ban for a
+// line answering "jaka stawka?" or "ile bierzesz za dzień?".
+func unasked(brief string, quiet bool, said string) bool {
+	if quiet {
+		return true
+	}
+
+	asked := feeAsked(said)
+
+	return slices.ContainsFunc(unaskedPhrases, func(phrase string) bool {
+		return strings.Contains(brief, phrase) && !(phrase == askedPhrase && asked)
+	})
 }
 
 // priceIn reports whether a line names a sum of money: a number, in digits
@@ -559,9 +574,9 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 			reason = reasonSlots
 		case !numbersOK(written, allowed, known):
 			reason = reasonNumbers
-		case v28 && unasked(brief, request.Quiet) && usesMoney(raw, slots):
+		case v28 && unasked(brief, request.Quiet, request.Text) && usesMoney(raw, slots):
 			reason = reasonUnaskedSlot
-		case unasked(brief, request.Quiet) && priceIn(written, request.Merchant.Currency):
+		case unasked(brief, request.Quiet, request.Text) && priceIn(written, request.Merchant.Currency):
 			reason = reasonUnasked
 		case !namesOK(text, request.Required) || !namesIntact(text, request.Guarded):
 			reason = reasonNames

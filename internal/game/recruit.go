@@ -415,6 +415,31 @@ func wageAsked(folded string) bool {
 	return priceAsked(strings.Fields(folded)) || hasPhrase(folded, wageWords)
 }
 
+// feeWords ask what a mercenary's service costs, besides wageWords and
+// "ile" with a word of paying: "co chcesz za wyprawę?", "jaka cena?".
+var feeWords = []string{"co chcesz za", "czego chcesz za", "co bierzesz za", "co bierzecie za", "jaka cena", "jaka jest cena", "jaka twoja cena", "ile chcesz", "ile kosztuje", "ile kosztujesz", "ile bierzesz", "ile bierzecie", "ile liczysz", "ile liczycie", "ile sobie liczysz", "ile sobie liczycie", "ile sobie zyczysz"}
+
+// feeAsked reports a player line that asks the price of the speaker's
+// service, with no sum and no offer in it: "jaka stawka?", "Ileż to
+// bierzecie za dzień służby?", "za ile poszłabyś ze mną?". It is what
+// lets a mercenary in small talk name his fee, which his brief allows
+// only when asked.
+func feeAsked(text string) bool {
+	words := strings.Fields(Fold(text))
+	for index, word := range words {
+		if word == "ilez" {
+			words[index] = "ile"
+		}
+	}
+
+	folded := strings.Join(words, " ")
+	if wageAsked(folded) {
+		return true
+	}
+
+	return hasPhrase(folded, feeWords) && !strings.ContainsAny(folded, "0123456789") && !hasPhrase(folded, giveWords)
+}
+
 // wageHint answers a companion in the party asked about their pay: the
 // deal stands, paid once at the hire, or for a legend at every dawn. No
 // sum, no haggling, and no shrug: the pay is settled, not nothing to them.

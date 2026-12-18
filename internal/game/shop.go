@@ -356,8 +356,8 @@ func (r *Realm) Haggle(name, text string, intent Intent) (Decision, NarrateReque
 
 		// Small talk with a mercenary is not about the fee: quoting it
 		// anyway ("dołączam za 85 koron" to "dołącz za darmo") earns the
-		// model a second try.
-		if request.Role == RoleMercenary && decision.Outcome == OutcomeChat {
+		// model a second try. Asked about it ("jaka stawka?"), he answers.
+		if request.Role == RoleMercenary && decision.Outcome == OutcomeChat && !feeAsked(text) {
 			for _, ware := range session.Wares() {
 				request.Forbidden = append(request.Forbidden, ware.Price)
 			}
