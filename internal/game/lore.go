@@ -1,4 +1,4 @@
-﻿package game
+package game
 
 import (
 	"fmt"
@@ -1297,7 +1297,7 @@ var (
 	titleStems = []string{"brat", "bracie", "siostr", "ojc", "ojciec", "matk", "matce", "mama", "mame", "mamy", "tata", "tate", "taty",
 		// also a keeper's name ("Babka Smolna", "Ciotka Wydra"), so only as one's own
 		"babci", "babcia", "babcie", "babk", "dziadek", "dziadka", "dziadkiem", "ciotk", "ciocia", "ciocie", "ciotce", "wujek", "wujka", "wuj", "stryj"}
-	ownWords   = []string{"twoj", "twoja", "twoje", "twoi", "twojego", "twojej", "twoim", "twoich", "twojemu", "masz", "macie", "ma"}
+	ownWords = []string{"twoj", "twoja", "twoje", "twoi", "twojego", "twojej", "twoim", "twoich", "twojemu", "masz", "macie", "ma"}
 	// lifeVerbs may follow a word of kin without making it a name: "twoja
 	// matka jeszcze żyje?".
 	lifeVerbs = []string{"gdzie", "teraz", "jeszcze", "zyje", "zyja", "umarl", "umarla", "mieszka", "pochodzi", "robi", "robil", "robila",

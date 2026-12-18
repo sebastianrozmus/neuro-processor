@@ -739,6 +739,8 @@ func TestSaveAndRestore(t *testing.T) {
 
 	before, after := realm.View(ala), restored.View(ala)
 	before.Log, after.Log = nil, nil
+	// Told counts the lines of the log, which is not saved either.
+	before.Told, after.Told = 0, 0
 	before.Others, after.Others = nil, nil
 
 	// Fights are not saved: the resumed one opens anew, with the monsters'

@@ -35,25 +35,25 @@ func TestCurrencyAloneIsNoSumFromRun21(t *testing.T) {
 // in a second talk.
 func TestMorePrivateQuestionsFromRun21(t *testing.T) {
 	for text, want := range map[string]bool{
-		"twój brat dalej pilnuje pomp?":           true,
-		"twoja mama dalej przy mieście?":          true,
-		"jak miał na imię ten twój brat? jasiek?": true,
-		"ten twój brat, malwin?":                  true,
-		"masz babcię u kopistów?":                 true,
-		"a twoja ciotka czym się zajmuje?":        true,
-		"z dna studni jesteś?":                    true,
-		"ty z gór jesteś, co?":                    true,
-		"gdzieś ty się wychował?":                 true,
-		"urodziła się pani w szklarni?":           true,
-		"kto panią uczył nitować?":                true,
-		"kto pana uczył kuć?":                     true,
-		"z kim jesteś?":                           false,
-		"jesteś z nami?":                          false,
-		"z czego jesteś zrobiony?":                false,
-		"ile za miecz z brązu?":                   false,
-		"ma Babka Smolna coś na kaszel?":          false,
-		"o matce grzybni co wiesz?":               false,
-		"kto uczył smoka latać?":                  false,
+		"twój brat dalej pilnuje pomp?":            true,
+		"twoja mama dalej przy mieście?":           true,
+		"jak miał na imię ten twój brat? jasiek?":  true,
+		"ten twój brat, malwin?":                   true,
+		"masz babcię u kopistów?":                  true,
+		"a twoja ciotka czym się zajmuje?":         true,
+		"z dna studni jesteś?":                     true,
+		"ty z gór jesteś, co?":                     true,
+		"gdzieś ty się wychował?":                  true,
+		"urodziła się pani w szklarni?":            true,
+		"kto panią uczył nitować?":                 true,
+		"kto pana uczył kuć?":                      true,
+		"z kim jesteś?":                            false,
+		"jesteś z nami?":                           false,
+		"z czego jesteś zrobiony?":                 false,
+		"ile za miecz z brązu?":                    false,
+		"ma Babka Smolna coś na kaszel?":           false,
+		"o matce grzybni co wiesz?":                false,
+		"kto uczył smoka latać?":                   false,
 		"moja ciotka mieszka w Ambarze, znasz ją?": false,
 	} {
 		if got := Private(text); got != want {
@@ -103,9 +103,9 @@ func TestCountedThingsAreNoSumFromRun21(t *testing.T) {
 	}
 
 	for text, amount := range map[string]int{
-		"sprzedam kaftan za 30":        30,
+		"sprzedam kaftan za 30":         30,
 		"kupisz skórzany kaftan za 25?": 25,
-		"sprzedam kaftan, 35 kapsli":   35,
+		"sprzedam kaftan, 35 kapsli":    35,
 	} {
 		got := Read(InterpretRequest{Text: text, Wares: wares, Owned: owned, Currency: "kapsli"})
 		if got.Intent.Action != ActionSell || got.Intent.Amount != amount || got.Intent.ItemID != "item-4" {

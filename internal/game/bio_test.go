@@ -228,13 +228,13 @@ func TestLearnSelfSkipsWhatTheCardSays(t *testing.T) {
 	// already holds, told again in other words: the Mind is shown the card
 	// and still notes it, so the engine checks.
 	for fact, line := range map[string]string{
-		"Bogna wychowała się u babki Dobrawy.":                                "[spokój] Babka Dobrawa. Ogień też, ale babka pierwsza.",
-		"Bogna ma starszego brata.":                                           "[smutek] Starszego. Kurtka po nim.",
-		"Bogna ma czterdzieści lat.":                                          "[spokój] Czterdzieści. Babka mówi, że sto, bo tyle widziałam.",
-		"Bogna ma 40 lat według metryki.":                                     "[spokój] 40, według metryki.",
-		"Mąż Bogny, flisak Roman, utonął w Narwi przy pierwszej odwilży.":     "[smutek] Miałam. Roman, flisak. Utonął w Narwi przy pierwszej odwilży.",
-		"Bogna była drwalką.":                                                 "[spokój] Drwalką. Widać?",
-		"Bogna jest drwalką spod Turni.":                                      "[spokój] Drwalką, spod Turni, jak każdy tu.",
+		"Bogna wychowała się u babki Dobrawy.":                            "[spokój] Babka Dobrawa. Ogień też, ale babka pierwsza.",
+		"Bogna ma starszego brata.":                                       "[smutek] Starszego. Kurtka po nim.",
+		"Bogna ma czterdzieści lat.":                                      "[spokój] Czterdzieści. Babka mówi, że sto, bo tyle widziałam.",
+		"Bogna ma 40 lat według metryki.":                                 "[spokój] 40, według metryki.",
+		"Mąż Bogny, flisak Roman, utonął w Narwi przy pierwszej odwilży.": "[smutek] Miałam. Roman, flisak. Utonął w Narwi przy pierwszej odwilży.",
+		"Bogna była drwalką.":                                             "[spokój] Drwalką. Widać?",
+		"Bogna jest drwalką spod Turni.":                                  "[spokój] Drwalką, spod Turni, jak każdy tu.",
 	} {
 		if kept := realm.LearnSelf(hero, "Bogna Topór", []string{fact}, line); len(kept) != 0 {
 			t.Errorf("a fact from the card kept: %q", kept)
@@ -244,11 +244,11 @@ func TestLearnSelfSkipsWhatTheCardSays(t *testing.T) {
 	// What the card does not say is new: a sister, the grandmother still
 	// alive, the husband's boat, another age.
 	for fact, line := range map[string]string{
-		"Bogna ma młodszą siostrę Jagnę.":           "[spokój] Siostrę mam, Jagnę, młodszą.",
-		"Babka Bogny, Dobrawa, jeszcze żyje.":        "[spokój] Babka Dobrawa jeszcze żyje, w Przysiółku.",
-		"Brat Bogny ma na imię Ścibor.":             "[smutek] Ścibor. Tak miał na imię.",
-		"Bogna ma trzydzieści lat.":                 "[spokój] Trzydzieści, choć wyglądam na więcej.",
-		"Roman zostawił Bognie łódź.":               "[smutek] Łódź po Romanie jeszcze mam.",
+		"Bogna ma młodszą siostrę Jagnę.":     "[spokój] Siostrę mam, Jagnę, młodszą.",
+		"Babka Bogny, Dobrawa, jeszcze żyje.": "[spokój] Babka Dobrawa jeszcze żyje, w Przysiółku.",
+		"Brat Bogny ma na imię Ścibor.":       "[smutek] Ścibor. Tak miał na imię.",
+		"Bogna ma trzydzieści lat.":           "[spokój] Trzydzieści, choć wyglądam na więcej.",
+		"Roman zostawił Bognie łódź.":         "[smutek] Łódź po Romanie jeszcze mam.",
 	} {
 		if kept := realm.LearnSelf(hero, "Bogna Topór", []string{fact}, line); len(kept) != 1 {
 			t.Errorf("a new fact dropped as the card's: %q (%q)", fact, kept)
