@@ -868,38 +868,18 @@ func (r *Realm) LearnSelf(name, speaker string, facts []string, line string) []s
 		return nil
 	}
 
-	_, line = speech.SplitMood(line)
-	hero := strings.Fields(Fold(customer.name))
-	money := []string{"zold", "najem", "najm", "umow", "zaplat", "cena", "cene", "ceny"}
-
 	// The question the line answered grounds a fact of the kin it asked
 	// about: "Nie żyje, dawno" to "a mąż żyje?" is about the husband,
 	// though the line has no word for him.
+	_, bare := speech.SplitMood(line)
 	said := ""
-	if current := customer.talks[customer.shop]; current != nil && current.noted.reply == line {
+	if current := customer.talks[customer.shop]; current != nil && current.noted.reply == bare {
 		said = current.noted.said
 	}
 
 	var kept []string
-	card := r.cardOf(speaker)
 
-	for _, fact := range facts[:min(len(facts), maxBioNoted)] {
-		text := bioSentence(fact)
-		folded := strings.Fields(Fold(text))
-
-		switch {
-		case text == "" || len(text) > maxBioText || !BioGrounded(text, line, speaker) && !kinAsked(said, text):
-			continue
-		case slices.ContainsFunc(folded, func(word string) bool { return slices.Contains(hero, word) }):
-			continue
-		case cardSays(text, card, strings.Fields(Fold(speaker))):
-			continue
-		case slices.ContainsFunc(folded, func(word string) bool {
-			return slices.ContainsFunc(money, func(stem string) bool { return strings.HasPrefix(word, stem) })
-		}), priced(folded, r.world.Currency):
-			continue
-		}
-
+	for _, text := range SelfFacts(facts, SelfLine{Speaker: speaker, Line: line, Said: said, Hero: customer.name, Card: r.cardOf(speaker), Currency: r.world.Currency}) {
 		if r.remember(speaker, text, r.day, customer.name) {
 			kept = append(kept, text)
 			r.tell(customer, "Zapamiętujesz: "+speaker+" o sobie: "+text)
@@ -907,6 +887,71 @@ func (r *Realm) LearnSelf(name, speaker string, facts []string, line string) []s
 	}
 
 	return kept
+}
+
+// SelfLine is what the game knows of a line when it weighs the facts the
+// Mind noted of its speaker: who said it, to what, before whom, and what
+// the speaker's card already holds.
+type SelfLine struct {
+	Speaker  string
+	Line     string
+	Said     string
+	Hero     string
+	Card     string
+	Currency string
+}
+
+// SelfFacts are the facts of a line that pass the game's filters, tidied
+// into sentences, in the order given and at most maxBioNoted of them
+// weighed: grounded in the line (or the kin the player asked about), not
+// of the hero, not on the card already, of no pay and no price. Which of
+// them are new to what the speaker said before is the memory's to say
+// (KnownSelf). Exported for the tools that judge the Mind on recorded
+// lines the way the game takes its notes (tools/umyslgra).
+func SelfFacts(facts []string, at SelfLine) []string {
+	_, line := speech.SplitMood(at.Line)
+	hero := strings.Fields(Fold(at.Hero))
+	money := []string{"zold", "najem", "najm", "umow", "zaplat", "cena", "cene", "ceny"}
+	skip := strings.Fields(Fold(at.Speaker))
+
+	var kept []string
+
+	for _, fact := range facts[:min(len(facts), maxBioNoted)] {
+		text := bioSentence(fact)
+		folded := strings.Fields(Fold(text))
+
+		switch {
+		case text == "" || len(text) > maxBioText || !BioGrounded(text, line, at.Speaker) && !kinAsked(at.Said, text):
+			continue
+		case slices.ContainsFunc(folded, func(word string) bool { return slices.Contains(hero, word) }):
+			continue
+		case cardSays(text, at.Card, skip):
+			continue
+		case slices.ContainsFunc(folded, func(word string) bool {
+			return slices.ContainsFunc(money, func(stem string) bool { return strings.HasPrefix(word, stem) })
+		}), priced(folded, at.Currency):
+			continue
+		}
+
+		kept = append(kept, text)
+	}
+
+	return kept
+}
+
+// KnownSelf reports a fact that adds nothing to those told before: the
+// same fact in the same or fewer words, as remember finds it.
+func KnownSelf(text string, before []string) bool {
+	words := strings.Fields(bioKey(text))
+	if len(words) == 0 {
+		return true
+	}
+
+	return slices.ContainsFunc(before, func(fact string) bool {
+		known := strings.Fields(bioKey(fact))
+
+		return !slices.ContainsFunc(words, func(word string) bool { return !slices.Contains(known, word) })
+	})
 }
 
 // priced reports a folded fact that names a sum of money: a number and the
