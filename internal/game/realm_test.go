@@ -2306,6 +2306,11 @@ func TestCompanionsHaggleAtTheInn(t *testing.T) {
 		t.Errorf("the fee is allowed in small talk: %v", narrate.Forbidden)
 	}
 
+	// Asked about it in small talk, he may name it.
+	if _, asked, _ := realm.Haggle(hero, "jaka stawka?", Intent{Action: ActionChat}); asked.Decision.Outcome != OutcomeChat || slices.Contains(asked.Forbidden, price) {
+		t.Errorf("the fee is forbidden when asked: %v", asked.Forbidden)
+	}
+
 	// A low offer is countered; taking the counter seals the deal.
 	low := price * 38 / 100
 	decision, _, _ := realm.Haggle(hero, fmt.Sprintf("dam %d", low), Intent{Action: ActionOffer, Amount: low})
