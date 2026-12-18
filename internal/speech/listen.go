@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"syscall"
@@ -37,7 +38,22 @@ type Listener struct {
 	mu  sync.Mutex
 	cmd *exec.Cmd
 	out string
-	err *bytes.Buffer
+	// stop is the file whose appearance ends the recording: Windows cannot
+	// send another process SIGINT.
+	stop string
+	// hint is what is said in the game now, for the model to expect.
+	hint string
+	err  *bytes.Buffer
+}
+
+// Hint gives the recogniser the words the player is likely to say: the
+// names of the people, things and places on the screen. Whisper hears a
+// lone "kot" as "CUT" without them.
+func (l *Listener) Hint(words string) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	l.hint = words
 }
 
 // Available reports whether the listener's interpreter exists.
@@ -61,10 +77,20 @@ func (l *Listener) Start() error {
 		return err
 	}
 
-	l.out = filepath.Join(l.Dir, fmt.Sprintf("heard-%d.txt", time.Now().UnixNano()))
+	stamp := time.Now().UnixNano()
+	l.out = filepath.Join(l.Dir, fmt.Sprintf("heard-%d.txt", stamp))
+	l.stop = filepath.Join(l.Dir, fmt.Sprintf("stop-%d", stamp))
 	l.err = &bytes.Buffer{}
 
-	cmd := exec.Command(l.Python, "-", "--out", l.out)
+	args := []string{"-", "--out", l.out, "--stop", l.stop}
+	if strings.TrimSpace(l.hint) != "" {
+		hint := filepath.Join(l.Dir, fmt.Sprintf("hint-%d.txt", stamp))
+		if err := os.WriteFile(hint, []byte(l.hint), 0o644); err == nil {
+			args = append(args, "--hint", hint)
+		}
+	}
+
+	cmd := exec.Command(l.Python, args...)
 	cmd.Stdin = strings.NewReader(listener)
 	cmd.Stderr = l.err
 
@@ -129,7 +155,7 @@ func (l *Listener) await(cmd *exec.Cmd, stdout io.Reader) error {
 		_ = cmd.Process.Kill()
 		_ = cmd.Wait()
 
-		return errors.New("mikrofon nie odpowiada; sprawdź zgodę na mikrofon dla Terminala w Ustawieniach systemowych")
+		return errors.New("mikrofon nie odpowiada; sprawdź zgodę na mikrofon w ustawieniach systemu")
 	}
 }
 
@@ -145,7 +171,7 @@ func (l *Listener) Recording() bool {
 // while the model works, so callers run it off the interface's loop.
 func (l *Listener) Stop() (string, error) {
 	l.mu.Lock()
-	cmd, out, stderr := l.cmd, l.out, l.err
+	cmd, out, stop, stderr := l.cmd, l.out, l.stop, l.err
 	l.cmd = nil
 	l.mu.Unlock()
 
@@ -154,7 +180,14 @@ func (l *Listener) Stop() (string, error) {
 	}
 
 	defer os.Remove(out)
-	_ = cmd.Process.Signal(syscall.SIGINT)
+	defer os.Remove(stop)
+	defer removeHints(l.Dir)
+
+	// The stop file works everywhere; SIGINT is quicker where it exists.
+	_ = os.WriteFile(stop, nil, 0o644)
+	if runtime.GOOS != "windows" {
+		_ = cmd.Process.Signal(syscall.SIGINT)
+	}
 
 	done := make(chan error, 1)
 	go func() { done <- cmd.Wait() }()
@@ -180,6 +213,14 @@ func (l *Listener) Stop() (string, error) {
 	}
 
 	return strings.TrimSpace(string(text)), nil
+}
+
+// removeHints deletes the hint files the recordings left.
+func removeHints(dir string) {
+	paths, _ := filepath.Glob(filepath.Join(dir, "hint-*.txt"))
+	for _, path := range paths {
+		_ = os.Remove(path)
+	}
 }
 
 func lastLine(text string) string {

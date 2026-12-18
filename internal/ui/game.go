@@ -551,11 +551,15 @@ func withMood(line string, mood speech.Emotion) string {
 func (g Game) pushToTalk() (tea.Model, tea.Cmd) {
 	switch {
 	case g.ear == nil:
-		g.realm.Tell(g.name, "Rozpoznawanie mowy nie jest skonfigurowane: uruchom tools/avatar/setup.sh (opis w README).")
+		g.realm.Tell(g.name, "Rozpoznawanie mowy nie jest skonfigurowane: uruchom tools/speech/setup-hearing (opis w README).")
 		g.refresh()
 
 		return g, nil
 	case !g.ear.Recording():
+		if hinted, ok := g.ear.(interface{ Hint(string) }); ok {
+			hinted.Hint(g.heardWords())
+		}
+
 		if err := g.ear.Start(); err != nil {
 			g.realm.Tell(g.name, "Mikrofon nie działa: "+err.Error())
 			g.refresh()
@@ -576,6 +580,31 @@ func (g Game) pushToTalk() (tea.Model, tea.Cmd) {
 
 		return heardMsg{text: text, err: err}
 	}
+}
+
+// heardWords lists what the player is likely to say now, for the speech
+// recogniser to expect: who they talk to, the wares, the party, the people
+// and places around. Whisper hears a lone "kot" as "CUT" without them.
+func (g Game) heardWords() string {
+	var words []string
+
+	if shop := g.view.Shop; shop != nil {
+		words = append(words, shop.Keeper)
+		for _, ware := range shop.Wares {
+			words = append(words, ware.Name)
+		}
+	}
+
+	for _, mate := range g.view.Me.Party {
+		words = append(words, mate.Name)
+	}
+
+	words = append(words, g.view.People...)
+	if g.view.Place.Name != "" {
+		words = append(words, g.view.Place.Name)
+	}
+
+	return strings.Join(words, ", ")
 }
 
 // dictate puts recognised speech into whichever line the player is typing.
