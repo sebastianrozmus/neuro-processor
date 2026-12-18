@@ -30,3 +30,15 @@ Historia jak w grze: wcześniejsze kwestie gracza bez [GRA], model widzi własne
 
 ## Wyniki (17.10.2026)
 `out/*.checked.jsonl`, raport `out/report.html`; opis w `tools/model/MODELE.md`.
+
+## Pomiar „po osłonach” (audyt 2, 18.12.2026)
+- `oslony.py` — osłony gry w Pythonie: naprawy `tidy`/`tidy28`, echo 4 słów silnika, odwzorowanie flag check28v3 na powody
+  silnika (twarde / miękkie / niełapane), korekty dosłownie z `narration.go`/`format.go` (sprawdza je `test_oslony.py`) i jedna
+  reguła kwot v27/v28 (odpowiedź na pytanie o cenę nie jest błędem).
+- `run.py --po-oslonach --format v27|v28` — kwestię, którą gra by odrzuciła, model pisze drugi raz z korektą gry po bloku [GRA];
+  historia dostaje kwestię pokazaną. W wierszu: `reply` (pierwsza próba, T surowe jak dotąd), `retry`, `final`, `outcome`.
+- `po_oslonach.py devt` — tabela: T v3, T z regułą kwot, ponowienia (restarty), widoczne błędy i gotowce; bez drugiej próby
+  w pliku — granice, z `ŚCIEŻKA+INNE_ZIARNO` — ślepe ponowienie innym ziarnem jako szacunek.
+- Umysł jak w grze: `go run ./tools/umyslgra -dev dev-v2.jsonl run23=dev-run23.jsonl …` — fakty przez filtry `LearnSelf`
+  (`game.SelfFacts`, `game.KnownSelf`), bez progu P([]), pary McNemara względem pierwszego modelu.
+- Testy: `python3 -B tools/eval/test_oslony.py`, `go test ./tools/umyslgra ./internal/game -run SelfFacts`.
