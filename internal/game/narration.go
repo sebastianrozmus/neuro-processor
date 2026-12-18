@@ -235,6 +235,10 @@ var ErrInconsistent = errors.New("narrator contradicted the rules")
 type Attempt struct {
 	Text   string `json:"text"`
 	Reason string `json:"reason"`
+	// repeats is how many runs of four words the line said before; of
+	// lines refused for soft reasons alone, the one that repeats least is
+	// spoken.
+	repeats int
 }
 
 // Rejection is the error of a reply that was refused on every attempt:
@@ -621,7 +625,7 @@ func NarrateReply(ctx context.Context, narrator Narrator, request NarrateRequest
 			return finish(line), nil
 		}
 
-		refused = append(refused, Attempt{Text: raw, Reason: reason})
+		refused = append(refused, Attempt{Text: raw, Reason: reason, repeats: repeats(raw, history, 4)})
 		request.Correction = correction
 		if v28 {
 			request.Correction = v28Correction(request.offered())
@@ -875,8 +879,8 @@ func namesOnly(attempts []Attempt) bool {
 
 // kept picks the refused line that is spoken anyway: one that only got a
 // name wrong or made one up is still better than a canned line. A mangled
-// name keeps the first try, since the journal has the name right; a
-// made-up one the last, which heard the correction.
+// name keeps the first try, since the journal has the name right; else the
+// try that repeats the speaker least, the last one on a tie.
 func kept(attempts []Attempt) (string, bool) {
 	if len(attempts) == 0 {
 		return "", false
@@ -892,7 +896,40 @@ func kept(attempts []Attempt) (string, bool) {
 		return attempts[0].Text, true
 	}
 
-	return attempts[len(attempts)-1].Text, true
+	// A line said twice is what players notice most: of the tries, the
+	// one that repeats fewest of the speaker's earlier words is spoken,
+	// the last one when they repeat as much (it heard the correction).
+	best := len(attempts) - 1
+	for index, attempt := range attempts {
+		if attempt.repeats < attempts[best].repeats {
+			best = index
+		}
+	}
+
+	return attempts[best].Text, true
+}
+
+// repeats counts the runs of n words of a line that the speaker's own
+// earlier lines hold, as echo finds them.
+func repeats(text string, history []Line, n int) int {
+	said := map[string]bool{}
+
+	for _, line := range history {
+		if !line.Player {
+			for _, phrase := range phrases(line.Text, n) {
+				said[phrase] = true
+			}
+		}
+	}
+
+	count := 0
+	for _, phrase := range phrases(text, n) {
+		if said[phrase] {
+			count++
+		}
+	}
+
+	return count
 }
 
 // commonCapitals are folded words written with a capital letter in the
