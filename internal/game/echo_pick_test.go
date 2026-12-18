@@ -13,7 +13,7 @@ func TestKeptLineRepeatsLeast(t *testing.T) {
 		{Player: true, Text: "co słychać?"},
 		{Text: "[spokój] Kuźnia stygnie, a węgiel drożeje z każdym dniem. Synowie poszli na ryby nad starą młynówkę."},
 	}
-	request := NarrateRequest{Merchant: Merchant{Name: "Gotfryd"}, Text: "a co u synów?", Decision: Decision{Outcome: OutcomeChat}, History: history}
+	request := NarrateRequest{Merchant: Merchant{Name: "Bonifacy"}, Text: "a co u synów?", Decision: Decision{Outcome: OutcomeChat}, History: history}
 
 	// The second try, though corrected, repeats more than the first.
 	narrator := &scriptedNarrator{replies: []string{

@@ -6,11 +6,11 @@ import (
 )
 
 func TestParse(t *testing.T) {
-	user := "Mówiący: Gotfryd Żarno\nKarta: Gotfryd Żarno, Kuźnia. Syn Kuba.\n\nCo już o sobie mówił:\n- Gotfryd pochodzi z gór.\n- Gotfryd ma psa.\n\n" +
-		"Gracz powiedział:\na kto pana uczyl?\n\nKwestia mówiącego:\nStary Mikołaj. Bił po łapach."
+	user := "Mówiący: Kalikst Kadź\nKarta: Kalikst Kadź, Garbarnia. Córka Teodozja.\n\nCo już o sobie mówił:\n- Kalikst urodził się nad zatoką.\n- Kalikst trzyma kozę.\n\n" +
+		"Gracz powiedział:\ngdzie sie pan tego wyuczyl?\n\nKwestia mówiącego:\nU wuja w Brzegu. Ciężka szkoła."
 	p := parse(user)
-	if p.speaker != "Gotfryd Żarno" || p.card != "Gotfryd Żarno, Kuźnia. Syn Kuba." || p.said != "a kto pana uczyl?" || p.line != "Stary Mikołaj. Bił po łapach." ||
-		!slices.Equal(p.before, []string{"Gotfryd pochodzi z gór.", "Gotfryd ma psa."}) {
+	if p.speaker != "Kalikst Kadź" || p.card != "Kalikst Kadź, Garbarnia. Córka Teodozja." || p.said != "gdzie sie pan tego wyuczyl?" || p.line != "U wuja w Brzegu. Ciężka szkoła." ||
+		!slices.Equal(p.before, []string{"Kalikst urodził się nad zatoką.", "Kalikst trzyma kozę."}) {
 		t.Errorf("parse = %+v", p)
 	}
 

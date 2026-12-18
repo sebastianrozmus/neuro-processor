@@ -409,22 +409,37 @@ func cardRetells(fact, card string, skip []string) bool {
 		})
 	}
 
-	if tells(fact) && !tells(card) {
+	if tells(fact) && !tells(cardOf(fact, card, skip)) {
 		return false
 	}
 
-	var content []string
+	// Who the fact is of is not what it says of them: a son the card names
+	// and his name are on the card, his smoking out the bees is not. On
+	// dev-v2 the engine dropped such new facts of kin the card names, as
+	// their kin and names made up the share ("Kunegunda ma syna Witka,
+	// który odymia z nią pszczoły": 3 of 4 words on the card). So the
+	// names and kin the card holds are left out of it; kin the card has not
+	// ("Hipolit ma kuźnię po ojcu") is still a word of the fact.
+	names := namesIn(fact)
+	var content, who []string
 	for _, word := range bioContent(fact, skip) {
 		if slices.ContainsFunc(skip, func(name string) bool { return formOf(word, name) }) ||
 			slices.ContainsFunc(retellWords, func(stem string) bool { return strings.HasPrefix(word, stem) }) {
 			continue
 		}
 
+		if (kinFamily(word) >= 0 || slices.Contains(names, word)) && known(word) {
+			who = append(who, word)
+
+			continue
+		}
+
 		content = append(content, word)
 	}
 
+	// A fact of no more than who is who on the card is the card.
 	if len(content) == 0 {
-		return false
+		return len(who) > 0
 	}
 
 	told := 0
@@ -435,6 +450,62 @@ func cardRetells(fact, card string, skip []string) bool {
 	}
 
 	return float64(told) >= minRetold*float64(len(content))
+}
+
+// cardOf is what a card tells of those a fact names: the sentences of the
+// card with a name of the fact in them, other than the speaker's, or the
+// whole card if the fact names nobody else the card does. A card where
+// the speaker is an orphan says nothing of the death of the canon who
+// taught her ("Kanonik Prokop nie żyje"); one where "żona Marianna
+// zmarła" says Marianna is dead.
+func cardOf(fact, card string, skip []string) string {
+	named := namesIn(card)
+	var names []string
+
+	for _, word := range strings.Fields(fact) {
+		first, _ := utf8.DecodeRuneInString(strings.TrimLeft(word, "„«\"("))
+		folded := strings.Fields(Fold(word))
+
+		if unicode.IsUpper(first) && len(folded) > 0 && !slices.Contains(skip, folded[0]) &&
+			!slices.ContainsFunc(skip, func(name string) bool { return formOf(folded[0], name) }) &&
+			slices.ContainsFunc(named, func(name string) bool { return folded[0] == name || formOf(folded[0], name) }) {
+			names = append(names, folded[0])
+		}
+	}
+
+	if len(names) == 0 {
+		return card
+	}
+
+	var told []string
+	for _, sentence := range strings.FieldsFunc(card, func(r rune) bool { return r == '.' || r == '!' || r == '?' }) {
+		if slices.ContainsFunc(strings.Fields(Fold(sentence)), func(word string) bool {
+			return slices.ContainsFunc(names, func(name string) bool { return word == name || formOf(word, name) || formOf(name, word) })
+		}) {
+			told = append(told, sentence)
+		}
+	}
+
+	return strings.Join(told, ". ")
+}
+
+// namesIn lists the folded words of a text written with a capital
+// letter where no sentence begins: the names in it. "Wnuczka" opening a
+// fact is no name, "Iwonka" after a comma is.
+func namesIn(text string) []string {
+	var names []string
+	start := true
+
+	for _, word := range strings.Fields(text) {
+		first, _ := utf8.DecodeRuneInString(strings.TrimLeft(word, "„«\"("))
+		if folded := strings.Fields(Fold(word)); !start && unicode.IsUpper(first) && len(folded) > 0 {
+			names = append(names, folded[0])
+		}
+
+		start = strings.ContainsAny(word[len(word)-1:], ".!?:")
+	}
+
+	return names
 }
 
 // ageWords are the folded beginnings of the Polish words for an age
